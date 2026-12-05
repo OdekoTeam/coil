@@ -492,7 +492,7 @@ class ActiveRecord::Associations::Association
   # source://activerecord//lib/active_record/associations/association.rb#198
   def async_load_target; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#237
+  # source://activerecord//lib/active_record/associations/association.rb#249
   def collection?; end
 
   # source://activerecord//lib/active_record/associations/association.rb#227
@@ -582,67 +582,82 @@ class ActiveRecord::Associations::Association
   # source://activerecord//lib/active_record/associations/association.rb#102
   def target=(target); end
 
+  # source://activerecord//lib/active_record/associations/association.rb#235
+  def violates_strict_loading?; end
+
   private
 
-  # source://activerecord//lib/active_record/associations/association.rb#300
+  # source://activerecord//lib/active_record/associations/association.rb#430
+  def active_record_primary_key_values(record); end
+
+  # source://activerecord//lib/active_record/associations/association.rb#434
+  def association_primary_key_values(record); end
+
+  # source://activerecord//lib/active_record/associations/association.rb#302
   def association_scope; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#383
+  # source://activerecord//lib/active_record/associations/association.rb#385
   def build_record(attributes); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#398
+  # source://activerecord//lib/active_record/associations/association.rb#400
   def enqueue_destroy_association(options); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#244
+  # source://activerecord//lib/active_record/associations/association.rb#256
   def ensure_klass_exists!; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#248
+  # source://activerecord//lib/active_record/associations/association.rb#260
   def find_target(async: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#320
+  # source://activerecord//lib/active_record/associations/association.rb#322
   def find_target?; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#370
+  # source://activerecord//lib/active_record/associations/association.rb#372
   def foreign_key_for?(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#332
+  # source://activerecord//lib/active_record/associations/association.rb#334
   def foreign_key_present?; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#406
+  # source://activerecord//lib/active_record/associations/association.rb#426
+  def foreign_key_values(record); end
+
+  # source://activerecord//lib/active_record/associations/association.rb#408
   def inversable?(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#350
+  # source://activerecord//lib/active_record/associations/association.rb#352
   def inverse_association_for(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#359
+  # source://activerecord//lib/active_record/associations/association.rb#361
   def inverse_reflection_for(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#365
+  # source://activerecord//lib/active_record/associations/association.rb#367
   def invertible_for?(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#411
+  # source://activerecord//lib/active_record/associations/association.rb#413
   def matches_foreign_key?(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#339
+  # source://activerecord//lib/active_record/associations/association.rb#422
+  def owner_foreign_key_matches_record?(record); end
+
+  # source://activerecord//lib/active_record/associations/association.rb#341
   def raise_on_type_mismatch!(record); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#316
+  # source://activerecord//lib/active_record/associations/association.rb#418
+  def record_foreign_key_matches_owner?(record); end
+
+  # source://activerecord//lib/active_record/associations/association.rb#318
   def scope_for_create; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#391
+  # source://activerecord//lib/active_record/associations/association.rb#393
   def skip_statement_cache?(scope); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#276
+  # source://activerecord//lib/active_record/associations/association.rb#288
   def skip_strict_loading(&block); end
 
-  # source://activerecord//lib/active_record/associations/association.rb#380
+  # source://activerecord//lib/active_record/associations/association.rb#382
   def stale_state; end
 
-  # source://activerecord//lib/active_record/associations/association.rb#312
+  # source://activerecord//lib/active_record/associations/association.rb#314
   def target_scope; end
-
-  # source://activerecord//lib/active_record/associations/association.rb#284
-  def violates_strict_loading?; end
 end
 
 # source://activerecord//lib/active_record/associations/association_scope.rb#5
@@ -887,22 +902,22 @@ class ActiveRecord::Associations::Builder::BelongsTo < ::ActiveRecord::Associati
     # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#28
     def add_counter_cache_callbacks(model, reflection); end
 
-    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#104
+    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#113
     def add_default_callbacks(model, reflection); end
 
-    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#110
+    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#119
     def add_destroy_callbacks(model, reflection); end
 
-    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#80
+    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#89
     def add_touch_callbacks(model, reflection); end
 
     # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#21
     def define_callbacks(model, reflection); end
 
-    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#153
+    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#168
     def define_change_tracking_methods(model, reflection); end
 
-    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#122
+    # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#131
     def define_validations(model, reflection); end
 
     # source://activerecord//lib/active_record/associations/builder/belongs_to.rb#5
@@ -1059,37 +1074,37 @@ end
 
 # source://activerecord//lib/active_record/associations/collection_association.rb#30
 class ActiveRecord::Associations::CollectionAssociation < ::ActiveRecord::Associations::Association
-  # source://activerecord//lib/active_record/associations/collection_association.rb#281
+  # source://activerecord//lib/active_record/associations/collection_association.rb#285
   def add_to_target(record, skip_callbacks: T.unsafe(nil), replace: T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#117
+  # source://activerecord//lib/active_record/associations/collection_association.rb#121
   def build(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#316
+  # source://activerecord//lib/active_record/associations/collection_association.rb#320
   def collection?; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#127
+  # source://activerecord//lib/active_record/associations/collection_association.rb#131
   def concat(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#186
+  # source://activerecord//lib/active_record/associations/collection_association.rb#190
   def delete(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#150
+  # source://activerecord//lib/active_record/associations/collection_association.rb#154
   def delete_all(dependent = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#195
+  # source://activerecord//lib/active_record/associations/collection_association.rb#199
   def destroy(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#172
+  # source://activerecord//lib/active_record/associations/collection_association.rb#176
   def destroy_all; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#232
+  # source://activerecord//lib/active_record/associations/collection_association.rb#236
   def empty?; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#94
+  # source://activerecord//lib/active_record/associations/collection_association.rb#98
   def find(*args); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#308
+  # source://activerecord//lib/active_record/associations/collection_association.rb#312
   def find_from_target?; end
 
   # source://activerecord//lib/active_record/associations/collection_association.rb#51
@@ -1098,10 +1113,10 @@ class ActiveRecord::Associations::CollectionAssociation < ::ActiveRecord::Associ
   # source://activerecord//lib/active_record/associations/collection_association.rb#62
   def ids_writer(ids); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#258
+  # source://activerecord//lib/active_record/associations/collection_association.rb#262
   def include?(record); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#272
+  # source://activerecord//lib/active_record/associations/collection_association.rb#276
   def load_target; end
 
   # source://activerecord//lib/active_record/associations/collection_association.rb#31
@@ -1110,25 +1125,25 @@ class ActiveRecord::Associations::CollectionAssociation < ::ActiveRecord::Associ
   # source://activerecord//lib/active_record/associations/collection_association.rb#31
   def nested_attributes_target=(_arg0); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#304
+  # source://activerecord//lib/active_record/associations/collection_association.rb#308
   def null_scope?; end
 
   # source://activerecord//lib/active_record/associations/collection_association.rb#34
   def reader; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#242
+  # source://activerecord//lib/active_record/associations/collection_association.rb#246
   def replace(other_array); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#87
+  # source://activerecord//lib/active_record/associations/collection_association.rb#91
   def reset; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#298
+  # source://activerecord//lib/active_record/associations/collection_association.rb#302
   def scope; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#209
+  # source://activerecord//lib/active_record/associations/collection_association.rb#213
   def size; end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#285
+  # source://activerecord//lib/active_record/associations/collection_association.rb#289
   def target=(record); end
 
   # source://activerecord//lib/active_record/associations/collection_association.rb#46
@@ -1136,49 +1151,49 @@ class ActiveRecord::Associations::CollectionAssociation < ::ActiveRecord::Associ
 
   private
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#354
+  # source://activerecord//lib/active_record/associations/collection_association.rb#358
   def _create_record(attributes, raise = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#492
+  # source://activerecord//lib/active_record/associations/collection_association.rb#496
   def callback(method, record); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#498
+  # source://activerecord//lib/active_record/associations/collection_association.rb#502
   def callbacks_for(callback_name); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#438
+  # source://activerecord//lib/active_record/associations/collection_association.rb#442
   def concat_records(records, raise = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#385
+  # source://activerecord//lib/active_record/associations/collection_association.rb#389
   def delete_or_destroy(records, method); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#414
+  # source://activerecord//lib/active_record/associations/collection_association.rb#418
   def delete_records(records, method); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#521
+  # source://activerecord//lib/active_record/associations/collection_association.rb#525
   def find_by_scan(*args); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#507
+  # source://activerecord//lib/active_record/associations/collection_association.rb#511
   def include_in_memory?(record); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#377
+  # source://activerecord//lib/active_record/associations/collection_association.rb#381
   def insert_record(record, validate = T.unsafe(nil), raise = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#335
+  # source://activerecord//lib/active_record/associations/collection_association.rb#339
   def merge_target_lists(persisted, memory); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#399
+  # source://activerecord//lib/active_record/associations/collection_association.rb#403
   def remove_records(existing_records, records, method); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#430
+  # source://activerecord//lib/active_record/associations/collection_association.rb#434
   def replace_common_records_in_memory(new_target, original_target); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#457
+  # source://activerecord//lib/active_record/associations/collection_association.rb#461
   def replace_on_target(record, skip_callbacks, replace:, inversing: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#418
+  # source://activerecord//lib/active_record/associations/collection_association.rb#422
   def replace_records(new_target, original_target); end
 
-  # source://activerecord//lib/active_record/associations/collection_association.rb#321
+  # source://activerecord//lib/active_record/associations/collection_association.rb#325
   def transaction(&block); end
 end
 
@@ -1187,40 +1202,40 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#32
   def initialize(klass, association, **_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1049
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1053
   def <<(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#980
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#984
   def ==(other); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def _select!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def all(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def and(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def and!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def annotate(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def annotate!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def annotate_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def annotate_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1053
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1057
   def append(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def arel(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#318
@@ -1229,13 +1244,13 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#724
   def calculate(operation, column_name); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1066
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1070
   def clear; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1054
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1058
   def concat(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def construct_join_dependency(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#349
@@ -1244,16 +1259,16 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#365
   def create!(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def create_with(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def create_with!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def create_with_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def create_with_value=(arg); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#620
@@ -1268,181 +1283,181 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#501
   def destroy_all; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def distinct(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def distinct!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def distinct_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def distinct_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def eager_load(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def eager_load!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def eager_load_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def eager_load_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#831
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#835
   def empty?; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def except(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def excluding(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def excluding!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extending(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extending!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extending_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extending_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extensions(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def extract_associated(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#138
   def find(*args); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def from(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def from!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def from_clause(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def from_clause=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def group(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def group!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def group_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def group_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def having(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def having!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def having_clause(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def having_clause=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def in_order_of(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#927
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#931
   def include?(record); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def includes(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def includes!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def includes_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def includes_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def insert(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def insert!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def insert_all(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def insert_all!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1118
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1122
   def inspect; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def invert_where(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def invert_where!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def joins(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def joins!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def joins_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def joins_values=(arg); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#259
   def last(limit = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def left_joins(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def left_outer_joins(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def left_outer_joins!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def left_outer_joins_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def left_outer_joins_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def limit(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def limit!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def limit_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def limit_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def load_async(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#44
@@ -1454,230 +1469,233 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#53
   def loaded?; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def lock(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def lock!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def lock_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def lock_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def merge(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def merge!(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#321
   def new(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def none(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def none!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def null_relation?(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def offset(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def offset!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def offset_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def offset_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def only(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def optimizer_hints(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def optimizer_hints!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def optimizer_hints_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def optimizer_hints_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def or(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def or!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def order(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def order!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def order_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def order_values=(arg); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#728
   def pluck(*column_names); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def preload(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def preload!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def preload_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def preload_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1056
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1060
   def prepend(*args); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1123
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1127
   def pretty_print(pp); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#944
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#948
   def proxy_association; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1052
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1056
   def push(*records); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def readonly(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def readonly!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def readonly_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def readonly_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1024
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1028
   def records; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def references(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def references!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def references_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def references_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def regroup(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def regroup!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1085
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1089
   def reload; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reorder(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reorder!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reordering_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reordering_value=(arg); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#391
   def replace(other_array); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reselect(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reselect!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1106
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1110
   def reset; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1112
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1116
   def reset_scope; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reverse_order(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reverse_order!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reverse_order_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def reverse_order_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def rewhere(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#949
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#953
   def scope; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def scoping(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def select_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def select_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#782
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#786
   def size; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def skip_preloading!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def skip_query_cache!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def skip_query_cache_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def skip_query_cache_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def spawn(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def strict_loading(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def strict_loading!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def strict_loading_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def strict_loading_value=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def structurally_compatible?(*_arg0, **_arg1, &_arg2); end
+
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
+  def table_name_qualified_unscope_values(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#289
   def take(limit = T.unsafe(nil)); end
@@ -1685,78 +1703,78 @@ class ActiveRecord::Associations::CollectionProxy < ::ActiveRecord::Relation
   # source://activerecord//lib/active_record/associations/collection_proxy.rb#40
   def target; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def uniq!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def unscope(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def unscope!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def unscope_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def unscope_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def upsert(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1129
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1133
   def upsert_all(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def where(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def where!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def where_clause(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def where_clause=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with_recursive(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with_recursive!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with_values(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def with_values=(arg); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1155
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1159
   def without(*_arg0, **_arg1, &_arg2); end
 
   private
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1176
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1180
   def exec_queries; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1172
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1176
   def find_from_target?; end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1163
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1167
   def find_nth_from_last(index); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1158
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1162
   def find_nth_with_limit(index, limit); end
 
-  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1168
+  # source://activerecord//lib/active_record/associations/collection_proxy.rb#1172
   def null_scope?; end
 end
 
@@ -1825,12 +1843,12 @@ module ActiveRecord::Associations::ForeignAssociation
   # source://activerecord//lib/active_record/associations/foreign_association.rb#5
   def foreign_key_present?; end
 
-  # source://activerecord//lib/active_record/associations/foreign_association.rb#13
+  # source://activerecord//lib/active_record/associations/foreign_association.rb#15
   def nullified_owner_attributes; end
 
   private
 
-  # source://activerecord//lib/active_record/associations/foreign_association.rb#22
+  # source://activerecord//lib/active_record/associations/foreign_association.rb#24
   def set_owner_attributes(record); end
 end
 
@@ -1965,7 +1983,7 @@ class ActiveRecord::Associations::HasOneAssociation < ::ActiveRecord::Associatio
 
   private
 
-  # source://activerecord//lib/active_record/associations/has_one_association.rb#133
+  # source://activerecord//lib/active_record/associations/has_one_association.rb#134
   def _create_record(attributes, raise_error = T.unsafe(nil), &block); end
 
   # source://activerecord//lib/active_record/associations/has_one_association.rb#119
@@ -1980,7 +1998,7 @@ class ActiveRecord::Associations::HasOneAssociation < ::ActiveRecord::Associatio
   # source://activerecord//lib/active_record/associations/has_one_association.rb#91
   def set_new_record(record); end
 
-  # source://activerecord//lib/active_record/associations/has_one_association.rb#125
+  # source://activerecord//lib/active_record/associations/has_one_association.rb#126
   def transaction_if(value, &block); end
 end
 
@@ -2038,28 +2056,28 @@ class ActiveRecord::Associations::JoinDependency
   # source://activerecord//lib/active_record/associations/join_dependency.rb#168
   def aliases; end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#228
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#227
   def build(associations, base_klass); end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#244
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#243
   def construct(ar_parent, parent, row, seen, model_cache, strict_loading_value); end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#280
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#279
   def construct_model(record, node, row, model_cache, id, strict_loading_value); end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#223
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#222
   def find_reflection(klass, name); end
 
   # source://activerecord//lib/active_record/associations/join_dependency.rb#166
   def join_root_alias; end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#190
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#189
   def make_constraints(parent, child, join_type); end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#184
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#183
   def make_join_constraints(join_root, join_type); end
 
-  # source://activerecord//lib/active_record/associations/join_dependency.rb#214
+  # source://activerecord//lib/active_record/associations/join_dependency.rb#213
   def walk(left, right, join_type); end
 
   class << self
@@ -2594,7 +2612,7 @@ class ActiveRecord::Associations::Preloader::ThroughAssociation < ::ActiveRecord
   def through_scope; end
 end
 
-# source://activerecord//lib/active_record/associations/singular_association.rb#6
+# source://activerecord//lib/active_record/associations/singular_association.rb#5
 class ActiveRecord::Associations::SingularAssociation < ::ActiveRecord::Associations::Association
   # source://activerecord//lib/active_record/associations/singular_association.rb#29
   def build(attributes = T.unsafe(nil), &block); end
@@ -2806,25 +2824,25 @@ module ActiveRecord::AttributeMethods
 
   private
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#499
+  # source://activerecord//lib/active_record/attribute_methods.rb#501
   def attribute_method?(attr_name); end
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#519
+  # source://activerecord//lib/active_record/attribute_methods.rb#521
   def attributes_for_create(attribute_names); end
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#508
+  # source://activerecord//lib/active_record/attribute_methods.rb#510
   def attributes_for_update(attribute_names); end
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#503
+  # source://activerecord//lib/active_record/attribute_methods.rb#505
   def attributes_with_values(attribute_names); end
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#527
+  # source://activerecord//lib/active_record/attribute_methods.rb#529
   def format_for_inspect(name, value); end
 
   # source://activerecord//lib/active_record/attribute_methods.rb#475
   def method_missing(name, *_arg1, **_arg2, &_arg3); end
 
-  # source://activerecord//lib/active_record/attribute_methods.rb#543
+  # source://activerecord//lib/active_record/attribute_methods.rb#545
   def pk_attribute?(name); end
 
   # source://activerecord//lib/active_record/attribute_methods.rb#465
@@ -5217,10 +5235,10 @@ module ActiveRecord::Calculations
   # source://activerecord//lib/active_record/relation/calculations.rb#430
   def all_attributes?(column_names); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#675
+  # source://activerecord//lib/active_record/relation/calculations.rb#680
   def build_count_subquery(relation, column_name, distinct); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#668
+  # source://activerecord//lib/active_record/relation/calculations.rb#673
   def build_count_subquery?(operation, column_name, distinct); end
 
   # source://activerecord//lib/active_record/relation/calculations.rb#465
@@ -5235,7 +5253,7 @@ module ActiveRecord::Calculations
   # source://activerecord//lib/active_record/relation/calculations.rb#434
   def has_include?(column_name); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#615
+  # source://activerecord//lib/active_record/relation/calculations.rb#620
   def lookup_cast_type_from_join_dependencies(name, join_dependencies = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/calculations.rb#479
@@ -5247,16 +5265,16 @@ module ActiveRecord::Calculations
   # source://activerecord//lib/active_record/relation/calculations.rb#469
   def possible_aggregation?(column_names); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#658
+  # source://activerecord//lib/active_record/relation/calculations.rb#663
   def select_for_count; end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#640
+  # source://activerecord//lib/active_record/relation/calculations.rb#645
   def type_cast_calculated_value(value, operation, type); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#623
+  # source://activerecord//lib/active_record/relation/calculations.rb#628
   def type_cast_pluck_values(result, columns); end
 
-  # source://activerecord//lib/active_record/relation/calculations.rb#610
+  # source://activerecord//lib/active_record/relation/calculations.rb#615
   def type_for(field, &block); end
 end
 
@@ -5277,7 +5295,7 @@ class ActiveRecord::Calculations::ColumnAliasTracker
   def truncate(name); end
 end
 
-# source://activerecord//lib/active_record/callbacks.rb#278
+# source://activerecord//lib/active_record/callbacks.rb#277
 module ActiveRecord::Callbacks
   extend ::ActiveSupport::Concern
   include GeneratedInstanceMethods
@@ -5290,24 +5308,24 @@ module ActiveRecord::Callbacks
   mixes_in_class_methods ::ActiveSupport::Callbacks::ClassMethods
   mixes_in_class_methods ::ActiveSupport::DescendantsTracker
 
-  # source://activerecord//lib/active_record/callbacks.rb#419
+  # source://activerecord//lib/active_record/callbacks.rb#418
   def destroy; end
 
-  # source://activerecord//lib/active_record/callbacks.rb#435
+  # source://activerecord//lib/active_record/callbacks.rb#434
   def increment!(attribute, by = T.unsafe(nil), touch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/callbacks.rb#431
+  # source://activerecord//lib/active_record/callbacks.rb#430
   def touch(*_arg0, **_arg1); end
 
   private
 
-  # source://activerecord//lib/active_record/callbacks.rb#444
+  # source://activerecord//lib/active_record/callbacks.rb#443
   def _create_record; end
 
-  # source://activerecord//lib/active_record/callbacks.rb#448
+  # source://activerecord//lib/active_record/callbacks.rb#447
   def _update_record; end
 
-  # source://activerecord//lib/active_record/callbacks.rb#440
+  # source://activerecord//lib/active_record/callbacks.rb#439
   def create_or_update(**_arg0); end
 
   module GeneratedClassMethods
@@ -5320,10 +5338,10 @@ module ActiveRecord::Callbacks
   end
 end
 
-# source://activerecord//lib/active_record/callbacks.rb#281
+# source://activerecord//lib/active_record/callbacks.rb#280
 ActiveRecord::Callbacks::CALLBACKS = T.let(T.unsafe(nil), Array)
 
-# source://activerecord//lib/active_record/callbacks.rb#288
+# source://activerecord//lib/active_record/callbacks.rb#287
 module ActiveRecord::Callbacks::ClassMethods
   include ::ActiveModel::Callbacks
 end
@@ -5366,17 +5384,17 @@ end
 # source://activerecord//lib/active_record/coders/json.rb#7
 class ActiveRecord::Coders::JSON
   # source://activerecord//lib/active_record/coders/json.rb#10
-  def initialize(options = T.unsafe(nil)); end
+  def initialize(encode_options: T.unsafe(nil), decode_options: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/coders/json.rb#15
+  # source://activerecord//lib/active_record/coders/json.rb#16
   def dump(obj); end
 
-  # source://activerecord//lib/active_record/coders/json.rb#19
+  # source://activerecord//lib/active_record/coders/json.rb#20
   def load(json); end
 end
 
 # source://activerecord//lib/active_record/coders/json.rb#8
-ActiveRecord::Coders::JSON::DEFAULT_OPTIONS = T.let(T.unsafe(nil), Hash)
+ActiveRecord::Coders::JSON::DEFAULT_ENCODE_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # source://activerecord//lib/active_record/coders/yaml_column.rb#7
 class ActiveRecord::Coders::YAMLColumn < ::ActiveRecord::Coders::ColumnSerializer
@@ -5482,7 +5500,7 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#34
   def _run_checkout_callbacks!(&block); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#705
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#710
   def active?; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#398
@@ -5491,7 +5509,7 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#637
   def add_enum_value(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#652
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#657
   def advisory_locks_enabled?; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#46
@@ -5503,34 +5521,34 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#611
   def async_enabled?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#910
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#915
   def build_insert_sql(insert); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#881
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#886
   def case_insensitive_comparison(attribute, value); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#877
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#882
   def case_sensitive_comparison(attribute, value); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#690
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#695
   def check_all_foreign_keys_valid!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#925
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#930
   def check_version; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#843
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#848
   def clean!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#795
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#800
   def clear_cache!(new_connection: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#897
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#902
   def close; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#838
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#843
   def connect!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#698
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#703
   def connected?; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#377
@@ -5548,22 +5566,25 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#625
   def create_enum(*_arg0, **_arg1, &_arg2); end
 
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#653
+  def create_or_find_by_lock; end
+
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#645
   def create_virtual_table(*_arg0); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#407
   def database_exists?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#921
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#926
   def database_version; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#901
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#906
   def default_index_type?(index); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#237
   def default_timezone; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#873
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#878
   def default_uniqueness_comparison(attribute, value); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#38
@@ -5572,13 +5593,13 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#617
   def disable_extension(name, **_arg1); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#683
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#688
   def disable_referential_integrity; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#768
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#773
   def discard!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#751
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#756
   def disconnect!; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#629
@@ -5605,22 +5626,22 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#329
   def expire(update_idle = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#671
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#676
   def extensions; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#385
   def force_retirement; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#660
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#665
   def get_advisory_lock(lock_id); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#918
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#923
   def get_database_version; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#48
   def in_use?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#676
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#681
   def index_algorithms; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#38
@@ -5680,13 +5701,13 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#245
   def preventing_writes?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#865
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#870
   def raw_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#711
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#716
   def reconnect!(restore_transactions: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#667
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#672
   def release_advisory_lock(lock_id); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#633
@@ -5698,10 +5719,10 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#217
   def replica?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#808
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#813
   def requires_reloading?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#780
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#785
   def reset!; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#38
@@ -5728,7 +5749,7 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#320
   def schema_cache; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#932
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#937
   def schema_version; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#362
@@ -5857,7 +5878,7 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#557
   def supports_virtual_columns?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#789
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#794
   def throw_away!; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#38
@@ -5875,10 +5896,10 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#280
   def valid_type?(type); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#851
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#856
   def verified?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#815
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#820
   def verify!; end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#225
@@ -5889,85 +5910,85 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
 
   private
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1160
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1172
   def any_raw_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1263
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1275
   def arel_visitor; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1289
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1301
   def attempt_configure_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1149
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1161
   def backoff(counter); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1274
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1286
   def build_result(columns:, rows:, column_types: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1267
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1279
   def build_statement_pool; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#891
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#896
   def can_perform_case_insensitive_comparison_for?(column); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1249
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1261
   def collector; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1238
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1250
   def column_for(table_name, column_name); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1244
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1256
   def column_for_attribute(attribute); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1285
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1297
   def configure_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1296
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1308
   def default_prepared_statements; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1177
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1189
   def extended_type_map_key; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1224
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1236
   def instrumenter; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1135
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1147
   def invalidate_transaction(exception); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1205
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1217
   def log(sql, name = T.unsafe(nil), binds = T.unsafe(nil), type_casted_binds = T.unsafe(nil), async: T.unsafe(nil), allow_retry: T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1153
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1165
   def reconnect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1017
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1022
   def reconnect_can_restore_state?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1130
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1142
   def retryable_connection_error?(exception); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1142
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1154
   def retryable_query_error?(exception); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1228
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1240
   def translate_exception(exception, message:, sql:, binds:); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1193
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1205
   def translate_exception_class(native_error, sql, binds); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1183
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1195
   def type_map; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1169
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1181
   def valid_raw_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1125
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1137
   def verified!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1300
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1312
   def warning_ignored?(warning); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1054
+  # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1059
   def with_raw_connection(allow_retry: T.unsafe(nil), materialize_transactions: T.unsafe(nil)); end
 
   class << self
@@ -5998,13 +6019,13 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#128
     def dbconsole(config, options = T.unsafe(nil)); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#944
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#949
     def extended_type_map(default_timezone:); end
 
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#99
     def find_cmd_and_exec(commands, *args); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#937
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#942
     def register_class_with_precision(mapping, key, klass, **kwargs); end
 
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#72
@@ -6013,7 +6034,7 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#62
     def type_cast_config_to_integer(config); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#952
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#957
     def valid_type?(type); end
 
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#80
@@ -6027,19 +6048,19 @@ class ActiveRecord::ConnectionAdapters::AbstractAdapter
     # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#33
     def __class_attr___callbacks=(new_value); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1008
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1013
     def extract_limit(sql_type); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1004
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1009
     def extract_precision(sql_type); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#997
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1002
     def extract_scale(sql_type); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#957
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#962
     def initialize_type_map(m); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#990
+    # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#995
     def register_class_with_limit(mapping, key, klass); end
   end
 end
@@ -6053,7 +6074,7 @@ ActiveRecord::ConnectionAdapters::AbstractAdapter::COMMENT_REGEX = T.let(T.unsaf
 # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#90
 ActiveRecord::ConnectionAdapters::AbstractAdapter::DEFAULT_READ_QUERY = T.let(T.unsafe(nil), Array)
 
-# source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1014
+# source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1019
 ActiveRecord::ConnectionAdapters::AbstractAdapter::EXTENDED_TYPE_MAPS = T.let(T.unsafe(nil), Concurrent::Map)
 
 # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#212
@@ -6062,7 +6083,7 @@ ActiveRecord::ConnectionAdapters::AbstractAdapter::MAX_JITTER = T.let(T.unsafe(n
 # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#41
 ActiveRecord::ConnectionAdapters::AbstractAdapter::SIMPLE_INT = T.let(T.unsafe(nil), Regexp)
 
-# source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1013
+# source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#1018
 ActiveRecord::ConnectionAdapters::AbstractAdapter::TYPE_MAP = T.let(T.unsafe(nil), ActiveRecord::Type::TypeMap)
 
 # source://activerecord//lib/active_record/connection_adapters/abstract_adapter.rb#261
@@ -6356,6 +6377,9 @@ class ActiveRecord::ConnectionAdapters::Column
   def bigint?; end
 
   # source://activerecord//lib/active_record/connection_adapters/column.rb#10
+  def cast_type; end
+
+  # source://activerecord//lib/active_record/connection_adapters/column.rb#10
   def collation; end
 
   # source://activerecord//lib/active_record/connection_adapters/column.rb#10
@@ -6415,14 +6439,9 @@ class ActiveRecord::ConnectionAdapters::Column
   # source://activerecord//lib/active_record/connection_adapters/column.rb#109
   def virtual?; end
 
-  protected
-
-  # source://activerecord//lib/active_record/connection_adapters/column.rb#114
-  def cast_type; end
-
   private
 
-  # source://activerecord//lib/active_record/connection_adapters/column.rb#117
+  # source://activerecord//lib/active_record/connection_adapters/column.rb#114
   def deduplicated; end
 end
 
@@ -6706,268 +6725,268 @@ class ActiveRecord::ConnectionAdapters::ConnectionPool
   include ::ActiveRecord::ConnectionAdapters::QueryCache::ConnectionPoolConfiguration
   include ::MonitorMixin
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#251
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#253
   def initialize(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#342
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#344
   def activate; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#346
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#348
   def activated?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#422
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#424
   def active_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#419
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#421
   def active_connection?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def async_executor; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#239
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#241
   def automatic_reconnect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#239
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#241
   def automatic_reconnect=(_arg0); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#658
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#667
   def checkin(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#630
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#639
   def checkout(checkout_timeout = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1274
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1286
   def checkout_and_verify(connection); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#239
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#241
   def checkout_timeout; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#239
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#241
   def checkout_timeout=(_arg0); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#588
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#597
   def clear_reloadable_connections(raise_on_acquisition_timeout = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#612
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#621
   def clear_reloadable_connections!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#490
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#492
   def connected?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#410
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#412
   def connection_descriptor; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#505
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#507
   def connections; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def db_config; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#555
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#563
   def discard!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#567
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#576
   def discarded?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#515
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#517
   def disconnect(raise_on_acquisition_timeout = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#546
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#554
   def disconnect!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#727
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#736
   def flush(minimum_idle = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#766
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#775
   def flush!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#310
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#312
   def inspect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#338
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#340
   def internal_metadata; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#825
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#836
   def keep_alive(threshold = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def keepalive; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#355
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#357
   def lease_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#571
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#580
   def maintainable?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def max_age; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def max_connections; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#326
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#328
   def migration_context; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#330
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#332
   def migrations_paths; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def min_connections; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#883
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#894
   def new_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#857
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#868
   def num_available_in_queue; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#853
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#864
   def num_waiting_in_queue; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#362
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#364
   def permanent_lease?; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#366
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#368
   def pin_connection!(lock_thread); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def pool_config; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#891
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#902
   def pool_transaction_isolation_level; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#896
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#907
   def pool_transaction_isolation_level=(isolation_level); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#810
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#819
   def preconnect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#776
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#785
   def prepopulate; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#704
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#713
   def reap; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def reaper; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#577
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#586
   def reaper_lock(&block); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#841
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#852
   def recycle!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#431
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#433
   def release_connection(existing_lease = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#672
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#681
   def remove(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#797
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#806
   def retire_old_connections(max_age = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def role; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#878
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#889
   def schedule_query(future_result); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#317
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#319
   def schema_cache; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#334
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#336
   def schema_migration; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#243
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#245
   def schema_reflection(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#321
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#323
   def schema_reflection=(schema_reflection); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#243
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#245
   def server_version(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#240
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#242
   def shard; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#241
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#243
   def size; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#864
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#875
   def stat; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#382
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#384
   def unpin_connection!; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#450
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#452
   def with_connection(prevent_permanent_checkout: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#471
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#473
   def with_pool_transaction_isolation_level(isolation_level, transaction_open, &block); end
 
   private
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1156
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1167
   def acquire_connection(checkout_timeout); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1258
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1270
   def adopt_connection(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1047
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1058
   def attempt_to_checkout_all_existing_connections(raise_on_acquisition_timeout = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#906
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#917
   def build_async_executor; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1024
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1035
   def bulk_make_new_connections(num_new_conns_needed); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1096
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1107
   def checkout_for_exclusive_access(checkout_timeout); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#987
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#998
   def checkout_for_maintenance(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1269
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1281
   def checkout_new_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#902
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#913
   def connection_lease; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1282
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1294
   def name_inspect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1211
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1223
   def release(conn, owner_thread = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1206
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1218
   def remove_connection_from_thread_cache(conn, owner_thread = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1015
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1026
   def remove_from_maintenance(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1004
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1015
   def return_from_maintenance(conn); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#940
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#951
   def sequential_maintenance(candidate_selector, &maintenance_work); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1286
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1298
   def shard_inspect; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1221
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1233
   def try_to_checkout_new_connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1191
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1202
   def try_to_queue_for_background_connection(checkout_timeout); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1038
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1049
   def with_exclusively_acquired_all_connections(raise_on_acquisition_timeout = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1116
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#1127
   def with_new_connections_blocked; end
 
   class << self
-    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#231
+    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#233
     def install_executor_hooks(executor = T.unsafe(nil)); end
   end
 end
@@ -7006,44 +7025,44 @@ class ActiveRecord::ConnectionAdapters::ConnectionPool::ConnectionLeasingQueue <
   def internal_poll(timeout); end
 end
 
-# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#211
+# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#213
 module ActiveRecord::ConnectionAdapters::ConnectionPool::ExecutorHooks
   class << self
-    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#217
+    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#219
     def complete(_); end
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#213
+    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#215
     def run; end
   end
 end
 
-# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#157
+# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#159
 class ActiveRecord::ConnectionAdapters::ConnectionPool::Lease
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#160
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#162
   def initialize; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#172
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#174
   def clear(connection); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#158
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#160
   def connection; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#158
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#160
   def connection=(_arg0); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#165
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#167
   def release; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#158
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#160
   def sticky; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#158
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#160
   def sticky=(_arg0); end
 end
 
-# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#185
+# source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#187
 class ActiveRecord::ConnectionAdapters::ConnectionPool::LeaseRegistry < ::ObjectSpace::WeakKeyMap
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#186
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool.rb#188
   def [](context); end
 end
 
@@ -7111,11 +7130,14 @@ class ActiveRecord::ConnectionAdapters::ConnectionPool::Reaper
   # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#34
   def pool; end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#110
+  # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#127
   def run; end
 
   class << self
     # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#56
+    def discard_pool(pool); end
+
+    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#73
     def pools(refs = T.unsafe(nil)); end
 
     # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#46
@@ -7123,7 +7145,7 @@ class ActiveRecord::ConnectionAdapters::ConnectionPool::Reaper
 
     private
 
-    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#66
+    # source://activerecord//lib/active_record/connection_adapters/abstract/connection_pool/reaper.rb#83
     def spawn_thread(frequency); end
   end
 end
@@ -7379,64 +7401,64 @@ module ActiveRecord::ConnectionAdapters::DatabaseStatements
 
   private
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#590
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#602
   def affected_rows(raw_result); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#747
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#759
   def arel_from_relation(relation); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#622
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#634
   def build_fixture_sql(fixtures, table_name); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#664
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#676
   def build_fixture_statements(fixture_set); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#671
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#683
   def build_truncate_statement(table_name); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#675
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#687
   def build_truncate_statements(table_names); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#586
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#598
   def cast_result(raw_result); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#681
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#693
   def combine_multi_statements(total_sql); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#616
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#628
   def execute_batch(statements, name = T.unsafe(nil), **kwargs); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#755
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#767
   def extract_table_ref_from_insert_sql(sql); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#582
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#594
   def handle_warnings(raw_result, sql); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#611
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#623
   def internal_execute(sql, name = T.unsafe(nil), binds = T.unsafe(nil), prepare: T.unsafe(nil), async: T.unsafe(nil), allow_retry: T.unsafe(nil), materialize_transactions: T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#734
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#746
   def last_inserted_id(result); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#578
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#590
   def perform_query(raw_connection, sql, binds, type_casted_binds, prepare:, notification_payload:, batch:); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#594
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#606
   def preprocess_query(sql); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#567
   def raw_execute(sql, name = T.unsafe(nil), binds = T.unsafe(nil), prepare: T.unsafe(nil), async: T.unsafe(nil), allow_retry: T.unsafe(nil), materialize_transactions: T.unsafe(nil), batch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#738
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#750
   def returning_column_values(result); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#686
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#698
   def select(sql, name = T.unsafe(nil), binds = T.unsafe(nil), prepare: T.unsafe(nil), async: T.unsafe(nil), allow_retry: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#742
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#754
   def single_value_from_rows(rows); end
 
-  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#717
+  # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#729
   def sql_for_insert(sql, pk, binds, returning); end
 
   # source://activerecord//lib/active_record/connection_adapters/abstract/database_statements.rb#17
@@ -7617,9 +7639,9 @@ class ActiveRecord::ConnectionAdapters::IndexDefinition
   def concise_options(options); end
 end
 
-# source://activerecord//lib/active_record/connection_adapters/column.rb#128
+# source://activerecord//lib/active_record/connection_adapters/column.rb#125
 class ActiveRecord::ConnectionAdapters::NullColumn < ::ActiveRecord::ConnectionAdapters::Column
-  # source://activerecord//lib/active_record/connection_adapters/column.rb#129
+  # source://activerecord//lib/active_record/connection_adapters/column.rb#126
   def initialize(name, **_arg1); end
 end
 
@@ -9779,13 +9801,13 @@ module ActiveRecord::CounterCache
 
   private
 
-  # source://activerecord//lib/active_record/counter_cache.rb#225
+  # source://activerecord//lib/active_record/counter_cache.rb#227
   def _create_record(attribute_names = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#251
+  # source://activerecord//lib/active_record/counter_cache.rb#253
   def _foreign_keys_equal?(fkey1, fkey2); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#235
+  # source://activerecord//lib/active_record/counter_cache.rb#237
   def destroy_row; end
 
   module GeneratedClassMethods
@@ -9805,22 +9827,22 @@ end
 
 # source://activerecord//lib/active_record/counter_cache.rb#13
 module ActiveRecord::CounterCache::ClassMethods
-  # source://activerecord//lib/active_record/counter_cache.rb#207
+  # source://activerecord//lib/active_record/counter_cache.rb#209
   def counter_cache_column?(name); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#203
+  # source://activerecord//lib/active_record/counter_cache.rb#205
   def decrement_counter(counter_name, id, by: T.unsafe(nil), touch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#173
+  # source://activerecord//lib/active_record/counter_cache.rb#175
   def increment_counter(counter_name, id, by: T.unsafe(nil), touch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#211
+  # source://activerecord//lib/active_record/counter_cache.rb#213
   def load_schema!; end
 
   # source://activerecord//lib/active_record/counter_cache.rb#37
   def reset_counters(id, *counters, touch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/counter_cache.rb#140
+  # source://activerecord//lib/active_record/counter_cache.rb#142
   def update_counters(id, counters); end
 end
 
@@ -10027,7 +10049,7 @@ class ActiveRecord::DatabaseConfigurations::HashConfig < ::ActiveRecord::Databas
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#69
   def _database=(database); end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#130
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#137
   def adapter; end
 
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#112
@@ -10039,10 +10061,10 @@ class ActiveRecord::DatabaseConfigurations::HashConfig < ::ActiveRecord::Databas
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#65
   def database; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#190
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#197
   def database_tasks?; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#140
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#147
   def default_schema_cache_path(db_dir = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#57
@@ -10054,7 +10076,7 @@ class ActiveRecord::DatabaseConfigurations::HashConfig < ::ActiveRecord::Databas
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#125
   def keepalive; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#148
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#155
   def lazy_schema_cache_path; end
 
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#95
@@ -10081,7 +10103,7 @@ class ActiveRecord::DatabaseConfigurations::HashConfig < ::ActiveRecord::Databas
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#84
   def pool(*args, **_arg1, &block); end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#152
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#159
   def primary?; end
 
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#104
@@ -10093,33 +10115,33 @@ class ActiveRecord::DatabaseConfigurations::HashConfig < ::ActiveRecord::Databas
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#47
   def replica?; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#136
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#143
   def schema_cache_path; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#172
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#179
   def schema_dump(format = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#184
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#191
   def schema_format; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#160
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#167
   def seeds?; end
 
   # source://activerecord//lib/active_record/database_configurations/hash_config.rb#61
   def socket; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#194
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#201
   def use_metadata_table?; end
 
   private
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#208
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#215
   def default_reaping_frequency; end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#199
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#206
   def schema_file_type(format); end
 
-  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#214
+  # source://activerecord//lib/active_record/database_configurations/hash_config.rb#221
   def validate_configuration!; end
 end
 
@@ -10136,13 +10158,13 @@ class ActiveRecord::DatabaseConfigurations::UrlConfig < ::ActiveRecord::Database
 
   private
 
-  # source://activerecord//lib/active_record/database_configurations/url_config.rb#79
+  # source://activerecord//lib/active_record/database_configurations/url_config.rb#81
   def build_url_hash; end
 
-  # source://activerecord//lib/active_record/database_configurations/url_config.rb#60
+  # source://activerecord//lib/active_record/database_configurations/url_config.rb#62
   def parse_query_cache; end
 
-  # source://activerecord//lib/active_record/database_configurations/url_config.rb#71
+  # source://activerecord//lib/active_record/database_configurations/url_config.rb#73
   def to_boolean!(configuration_hash, key); end
 end
 
@@ -11147,10 +11169,13 @@ module ActiveRecord::Encryption::EncryptedFixtures
 
   private
 
+  # source://activerecord//lib/active_record/encryption/encrypted_fixtures.rb#32
+  def encrypt(model_class, attribute_name, clean_value); end
+
   # source://activerecord//lib/active_record/encryption/encrypted_fixtures.rb#14
   def encrypt_fixture_data(fixture, model_class); end
 
-  # source://activerecord//lib/active_record/encryption/encrypted_fixtures.rb#26
+  # source://activerecord//lib/active_record/encryption/encrypted_fixtures.rb#23
   def process_preserved_original_columns(fixture, model_class); end
 end
 
@@ -11996,46 +12021,49 @@ module ActiveRecord::FinderMethods
 
   private
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#668
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#682
   def _order_columns; end
 
   # source://activerecord//lib/active_record/relation/finder_methods.rb#458
   def apply_join_dependency(eager_loading: T.unsafe(nil)); end
 
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#589
+  def cast_primary_key(id); end
+
   # source://activerecord//lib/active_record/relation/finder_methods.rb#439
   def construct_relation_for_exists(conditions); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#637
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#651
   def find_last(limit); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#599
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#613
   def find_nth(index); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#623
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#637
   def find_nth_from_last(index); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#604
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#618
   def find_nth_with_limit(index, limit); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#521
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#522
   def find_one(id); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#542
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#543
   def find_some(ids); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#568
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#573
   def find_some_ordered(ids); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#583
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#597
   def find_take; end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#591
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#605
   def find_take_with_limit(limit); end
 
   # source://activerecord//lib/active_record/relation/finder_methods.rb#492
   def find_with_ids(*ids); end
 
-  # source://activerecord//lib/active_record/relation/finder_methods.rb#641
+  # source://activerecord//lib/active_record/relation/finder_methods.rb#655
   def ordered_relation; end
 
   # source://activerecord//lib/active_record/relation/finder_methods.rb#488
@@ -12574,13 +12602,13 @@ module ActiveRecord::Inheritance
 
   private
 
-  # source://activerecord//lib/active_record/inheritance.rb#359
+  # source://activerecord//lib/active_record/inheritance.rb#364
   def ensure_proper_type; end
 
-  # source://activerecord//lib/active_record/inheritance.rb#343
+  # source://activerecord//lib/active_record/inheritance.rb#348
   def initialize_dup(other); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#349
+  # source://activerecord//lib/active_record/inheritance.rb#354
   def initialize_internals_callback; end
 
   module GeneratedClassMethods
@@ -12646,33 +12674,36 @@ module ActiveRecord::Inheritance::ClassMethods
 
   protected
 
-  # source://activerecord//lib/active_record/inheritance.rb#242
+  # source://activerecord//lib/active_record/inheritance.rb#247
   def compute_type(type_name); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#270
+  # source://activerecord//lib/active_record/inheritance.rb#240
+  def reload_schema_from_cache(*_arg0); end
+
+  # source://activerecord//lib/active_record/inheritance.rb#275
   def set_base_class; end
 
   private
 
-  # source://activerecord//lib/active_record/inheritance.rb#299
+  # source://activerecord//lib/active_record/inheritance.rb#304
   def discriminate_class_for_record(record); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#311
+  # source://activerecord//lib/active_record/inheritance.rb#316
   def find_sti_class(type_name); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#287
+  # source://activerecord//lib/active_record/inheritance.rb#292
   def inherited(subclass); end
 
   # source://activerecord//lib/active_record/inheritance.rb#234
   def initialize_clone(other); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#331
+  # source://activerecord//lib/active_record/inheritance.rb#336
   def subclass_from_attributes(attrs); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#322
+  # source://activerecord//lib/active_record/inheritance.rb#327
   def type_condition(table = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/inheritance.rb#307
+  # source://activerecord//lib/active_record/inheritance.rb#312
   def using_single_table_inheritance?(record); end
 end
 
@@ -13175,19 +13206,19 @@ class ActiveRecord::LogSubscriber < ::ActiveSupport::LogSubscriber
   # source://activerecord//lib/active_record/log_subscriber.rb#80
   def colorize_payload_name(name, payload_name); end
 
-  # source://activerecord//lib/active_record/log_subscriber.rb#113
+  # source://activerecord//lib/active_record/log_subscriber.rb#125
   def debug(progname = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/log_subscriber.rb#133
+  # source://activerecord//lib/active_record/log_subscriber.rb#145
   def filter(name, value); end
 
-  # source://activerecord//lib/active_record/log_subscriber.rb#121
+  # source://activerecord//lib/active_record/log_subscriber.rb#133
   def log_query_source; end
 
-  # source://activerecord//lib/active_record/log_subscriber.rb#109
+  # source://activerecord//lib/active_record/log_subscriber.rb#121
   def logger; end
 
-  # source://activerecord//lib/active_record/log_subscriber.rb#129
+  # source://activerecord//lib/active_record/log_subscriber.rb#141
   def query_source_location; end
 
   # source://activerecord//lib/active_record/log_subscriber.rb#65
@@ -13702,10 +13733,10 @@ class ActiveRecord::Migration::CommandRecorder
   # source://activerecord//lib/active_record/migration/command_recorder.rb#117
   def inverse_of(command, args, &block); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#282
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#284
   def invert_add_belongs_to(args, &block); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#283
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#285
   def invert_remove_belongs_to(args, &block); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#97
@@ -13773,25 +13804,28 @@ class ActiveRecord::Migration::CommandRecorder
 
   private
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#339
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#349
   def invert_add_check_constraint(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#300
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#302
+  def invert_add_column(args); end
+
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#309
   def invert_add_foreign_key(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#361
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#371
   def invert_add_unique_constraint(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#319
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#329
   def invert_change_column_comment(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#285
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#287
   def invert_change_column_default(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#295
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#297
   def invert_change_column_null(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#329
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#339
   def invert_change_table_comment(args); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#210
@@ -13800,49 +13834,49 @@ class ActiveRecord::Migration::CommandRecorder
   # source://activerecord//lib/active_record/migration/command_recorder.rb#194
   def invert_disable_index(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#375
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#385
   def invert_drop_enum(args); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#217
   def invert_drop_table(args, &block); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#402
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#412
   def invert_drop_virtual_table(args); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#189
   def invert_enable_index(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#347
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#357
   def invert_remove_check_constraint(args); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#241
   def invert_remove_column(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#246
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#248
   def invert_remove_columns(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#356
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#366
   def invert_remove_exclusion_constraint(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#305
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#314
   def invert_remove_foreign_key(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#264
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#266
   def invert_remove_index(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#368
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#378
   def invert_remove_unique_constraint(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#259
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#261
   def invert_rename_column(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#381
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#391
   def invert_rename_enum(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#391
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#401
   def invert_rename_enum_value(args); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#254
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#256
   def invert_rename_index(args); end
 
   # source://activerecord//lib/active_record/migration/command_recorder.rb#234
@@ -13851,10 +13885,10 @@ class ActiveRecord::Migration::CommandRecorder
   # source://activerecord//lib/active_record/migration/command_recorder.rb#199
   def invert_transaction(args, &block); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#413
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#423
   def method_missing(method, *_arg1, **_arg2, &_arg3); end
 
-  # source://activerecord//lib/active_record/migration/command_recorder.rb#408
+  # source://activerecord//lib/active_record/migration/command_recorder.rb#418
   def respond_to_missing?(method, _); end
 end
 
@@ -14862,42 +14896,42 @@ module ActiveRecord::NestedAttributes
   mixes_in_class_methods GeneratedClassMethods
   mixes_in_class_methods ::ActiveRecord::NestedAttributes::ClassMethods
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#403
+  # source://activerecord//lib/active_record/nested_attributes.rb#405
   def _destroy; end
 
   private
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#616
+  # source://activerecord//lib/active_record/nested_attributes.rb#618
   def allow_destroy?(association_name); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#489
+  # source://activerecord//lib/active_record/nested_attributes.rb#491
   def assign_nested_attributes_for_collection_association(association_name, attributes_collection); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#425
+  # source://activerecord//lib/active_record/nested_attributes.rb#427
   def assign_nested_attributes_for_one_to_one_association(association_name, attributes); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#578
+  # source://activerecord//lib/active_record/nested_attributes.rb#580
   def assign_to_or_mark_for_destruction(record, attributes, allow_destroy); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#600
+  # source://activerecord//lib/active_record/nested_attributes.rb#602
   def call_reject_if(association_name, attributes); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#558
+  # source://activerecord//lib/active_record/nested_attributes.rb#560
   def check_record_limit!(limit, attributes_collection); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#626
+  # source://activerecord//lib/active_record/nested_attributes.rb#628
   def find_record_by_id(klass, records, id); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#584
+  # source://activerecord//lib/active_record/nested_attributes.rb#586
   def has_destroy_flag?(hash); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#620
+  # source://activerecord//lib/active_record/nested_attributes.rb#622
   def raise_nested_attributes_record_not_found!(association_name, record_id); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#591
+  # source://activerecord//lib/active_record/nested_attributes.rb#593
   def reject_new_record?(association_name, attributes); end
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#612
+  # source://activerecord//lib/active_record/nested_attributes.rb#614
   def will_be_destroyed?(association_name, attributes); end
 
   module GeneratedClassMethods
@@ -14912,24 +14946,24 @@ module ActiveRecord::NestedAttributes
   end
 end
 
-# source://activerecord//lib/active_record/nested_attributes.rb#301
+# source://activerecord//lib/active_record/nested_attributes.rb#302
 module ActiveRecord::NestedAttributes::ClassMethods
-  # source://activerecord//lib/active_record/nested_attributes.rb#351
+  # source://activerecord//lib/active_record/nested_attributes.rb#353
   def accepts_nested_attributes_for(*attr_names); end
 
   private
 
-  # source://activerecord//lib/active_record/nested_attributes.rb#386
+  # source://activerecord//lib/active_record/nested_attributes.rb#388
   def generate_association_writer(association_name, type); end
 end
 
-# source://activerecord//lib/active_record/nested_attributes.rb#302
+# source://activerecord//lib/active_record/nested_attributes.rb#303
 ActiveRecord::NestedAttributes::ClassMethods::REJECT_ALL_BLANK_PROC = T.let(T.unsafe(nil), Proc)
 
 # source://activerecord//lib/active_record/nested_attributes.rb#9
 class ActiveRecord::NestedAttributes::TooManyRecords < ::ActiveRecord::ActiveRecordError; end
 
-# source://activerecord//lib/active_record/nested_attributes.rb#410
+# source://activerecord//lib/active_record/nested_attributes.rb#412
 ActiveRecord::NestedAttributes::UNASSIGNABLE_KEYS = T.let(T.unsafe(nil), Array)
 
 # source://activerecord//lib/active_record/errors.rb#335
@@ -15084,13 +15118,13 @@ module ActiveRecord::Persistence
   # source://activerecord//lib/active_record/persistence.rb#487
   def becomes(klass); end
 
-  # source://activerecord//lib/active_record/persistence.rb#509
+  # source://activerecord//lib/active_record/persistence.rb#510
   def becomes!(klass); end
 
-  # source://activerecord//lib/active_record/persistence.rb#686
+  # source://activerecord//lib/active_record/persistence.rb#687
   def decrement(attribute, by = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#696
+  # source://activerecord//lib/active_record/persistence.rb#697
   def decrement!(attribute, by = T.unsafe(nil), touch: T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/persistence.rb#439
@@ -15105,10 +15139,10 @@ module ActiveRecord::Persistence
   # source://activerecord//lib/active_record/persistence.rb#355
   def destroyed?; end
 
-  # source://activerecord//lib/active_record/persistence.rb#656
+  # source://activerecord//lib/active_record/persistence.rb#657
   def increment(attribute, by = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#672
+  # source://activerecord//lib/active_record/persistence.rb#673
   def increment!(attribute, by = T.unsafe(nil), touch: T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/persistence.rb#338
@@ -15123,7 +15157,7 @@ module ActiveRecord::Persistence
   # source://activerecord//lib/active_record/persistence.rb#350
   def previously_persisted?; end
 
-  # source://activerecord//lib/active_record/persistence.rb#773
+  # source://activerecord//lib/active_record/persistence.rb#774
   def reload(options = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/persistence.rb#390
@@ -15132,87 +15166,87 @@ module ActiveRecord::Persistence
   # source://activerecord//lib/active_record/persistence.rb#423
   def save!(**options, &block); end
 
-  # source://activerecord//lib/active_record/persistence.rb#712
+  # source://activerecord//lib/active_record/persistence.rb#713
   def toggle(attribute); end
 
-  # source://activerecord//lib/active_record/persistence.rb#721
+  # source://activerecord//lib/active_record/persistence.rb#722
   def toggle!(attribute); end
 
-  # source://activerecord//lib/active_record/persistence.rb#824
+  # source://activerecord//lib/active_record/persistence.rb#825
   def touch(*names, time: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#564
+  # source://activerecord//lib/active_record/persistence.rb#565
   def update(attributes); end
 
-  # source://activerecord//lib/active_record/persistence.rb#575
+  # source://activerecord//lib/active_record/persistence.rb#576
   def update!(attributes); end
 
-  # source://activerecord//lib/active_record/persistence.rb#531
+  # source://activerecord//lib/active_record/persistence.rb#532
   def update_attribute(name, value); end
 
-  # source://activerecord//lib/active_record/persistence.rb#553
+  # source://activerecord//lib/active_record/persistence.rb#554
   def update_attribute!(name, value); end
 
-  # source://activerecord//lib/active_record/persistence.rb#585
+  # source://activerecord//lib/active_record/persistence.rb#586
   def update_column(name, value, touch: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#619
+  # source://activerecord//lib/active_record/persistence.rb#620
   def update_columns(attributes); end
 
   private
 
-  # source://activerecord//lib/active_record/persistence.rb#951
+  # source://activerecord//lib/active_record/persistence.rb#952
   def _create_record(attribute_names = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#901
+  # source://activerecord//lib/active_record/persistence.rb#902
   def _delete_row; end
 
-  # source://activerecord//lib/active_record/persistence.rb#857
+  # source://activerecord//lib/active_record/persistence.rb#858
   def _find_record(options); end
 
-  # source://activerecord//lib/active_record/persistence.rb#868
+  # source://activerecord//lib/active_record/persistence.rb#869
   def _in_memory_query_constraints_hash; end
 
-  # source://activerecord//lib/active_record/persistence.rb#883
+  # source://activerecord//lib/active_record/persistence.rb#884
   def _query_constraints_hash; end
 
-  # source://activerecord//lib/active_record/persistence.rb#988
+  # source://activerecord//lib/active_record/persistence.rb#989
   def _raise_readonly_record_error; end
 
-  # source://activerecord//lib/active_record/persistence.rb#980
+  # source://activerecord//lib/active_record/persistence.rb#981
   def _raise_record_not_destroyed; end
 
-  # source://activerecord//lib/active_record/persistence.rb#992
+  # source://activerecord//lib/active_record/persistence.rb#993
   def _raise_record_not_touched_error; end
 
-  # source://activerecord//lib/active_record/persistence.rb#905
+  # source://activerecord//lib/active_record/persistence.rb#906
   def _touch_row(attribute_names, time); end
 
-  # source://activerecord//lib/active_record/persistence.rb#931
+  # source://activerecord//lib/active_record/persistence.rb#932
   def _update_record(attribute_names = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#915
+  # source://activerecord//lib/active_record/persistence.rb#916
   def _update_row(attribute_names, attempted_action = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/persistence.rb#878
+  # source://activerecord//lib/active_record/persistence.rb#879
   def apply_scoping?(options); end
 
-  # source://activerecord//lib/active_record/persistence.rb#922
+  # source://activerecord//lib/active_record/persistence.rb#923
   def create_or_update(**_arg0, &block); end
 
-  # source://activerecord//lib/active_record/persistence.rb#894
+  # source://activerecord//lib/active_record/persistence.rb#895
   def destroy_associations; end
 
-  # source://activerecord//lib/active_record/persistence.rb#897
+  # source://activerecord//lib/active_record/persistence.rb#898
   def destroy_row; end
 
-  # source://activerecord//lib/active_record/persistence.rb#845
+  # source://activerecord//lib/active_record/persistence.rb#846
   def init_internals; end
 
-  # source://activerecord//lib/active_record/persistence.rb#851
+  # source://activerecord//lib/active_record/persistence.rb#852
   def strict_loaded_associations; end
 
-  # source://activerecord//lib/active_record/persistence.rb#976
+  # source://activerecord//lib/active_record/persistence.rb#977
   def verify_readonly_attribute(name); end
 end
 
@@ -15714,16 +15748,16 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#260
   def all; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1135
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1163
   def and(other); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1143
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1171
   def and!(other); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1530
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1558
   def annotate(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1536
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1564
   def annotate!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15732,16 +15766,16 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def annotate_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1595
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1623
   def arel(aliases = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1599
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1627
   def construct_join_dependency(associations, join_type); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1347
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1375
   def create_with(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1351
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1379
   def create_with!(value); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15750,10 +15784,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def create_with_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1411
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1439
   def distinct(value = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1416
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1444
   def distinct!(value = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15774,16 +15808,16 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def eager_load_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1575
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1603
   def excluding(*records); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1588
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1616
   def excluding!(records); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1457
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1485
   def extending(*modules, &block); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1465
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1493
   def extending!(*modules, &block); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15798,10 +15832,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#341
   def extract_associated(association); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1392
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1420
   def from(value, subquery_name = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1396
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1424
   def from!(value, subquery_name = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15822,10 +15856,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def group_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1197
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1225
   def having(opts, *rest); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1201
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1229
   def having!(opts, *rest); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15849,16 +15883,16 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def includes_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1101
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1129
   def invert_where; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1105
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1133
   def invert_where!; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#868
+  # source://activerecord//lib/active_record/relation/query_methods.rb#896
   def joins(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#873
+  # source://activerecord//lib/active_record/relation/query_methods.rb#901
   def joins!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15867,13 +15901,13 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def joins_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#887
+  # source://activerecord//lib/active_record/relation/query_methods.rb#915
   def left_joins(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#883
+  # source://activerecord//lib/active_record/relation/query_methods.rb#911
   def left_outer_joins(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#889
+  # source://activerecord//lib/active_record/relation/query_methods.rb#917
   def left_outer_joins!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15882,10 +15916,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def left_outer_joins_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1211
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1239
   def limit(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1215
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1243
   def limit!(value); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15894,10 +15928,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def limit_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1239
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1267
   def lock(locks = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1243
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1271
   def lock!(locks = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15906,19 +15940,19 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def lock_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1282
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1310
   def none; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1286
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1314
   def none!; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1294
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1322
   def null_relation?; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1228
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1256
   def offset(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1232
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1260
   def offset!(value); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15927,10 +15961,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def offset_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1486
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1514
   def optimizer_hints(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1491
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1519
   def optimizer_hints!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15939,10 +15973,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def optimizer_hints_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1167
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1195
   def or(other); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1179
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1207
   def or!(other); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#656
@@ -15969,10 +16003,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def preload_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1310
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1338
   def readonly(value = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1314
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1342
   def readonly!(value = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -15999,10 +16033,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#599
   def regroup!(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#752
+  # source://activerecord//lib/active_record/relation/query_methods.rb#760
   def reorder(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#760
+  # source://activerecord//lib/active_record/relation/query_methods.rb#768
   def reorder!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16017,10 +16051,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#548
   def reselect!(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1499
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1527
   def reverse_order; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1503
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1531
   def reverse_order!; end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16029,7 +16063,7 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def reverse_order_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1061
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1089
   def rewhere(conditions); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#413
@@ -16041,10 +16075,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def select_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1514
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1542
   def skip_preloading!; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1509
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1537
   def skip_query_cache!(value = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16053,10 +16087,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def skip_query_cache_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1325
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1353
   def strict_loading(value = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1329
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1357
   def strict_loading!(value = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16065,16 +16099,19 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def strict_loading_value=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1121
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1149
   def structurally_compatible?(other); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1542
+  # source://activerecord//lib/active_record/relation/query_methods.rb#848
+  def table_name_qualified_unscope_values; end
+
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1570
   def uniq!(name); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#806
+  # source://activerecord//lib/active_record/relation/query_methods.rb#814
   def unscope(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#811
+  # source://activerecord//lib/active_record/relation/query_methods.rb#819
   def unscope!(*args); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16083,10 +16120,10 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def unscope_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1033
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1061
   def where(*args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1043
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1071
   def where!(opts, *rest); end
 
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
@@ -16113,149 +16150,155 @@ module ActiveRecord::QueryMethods
   # source://activerecord//lib/active_record/relation/query_methods.rb#173
   def with_values=(value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1586
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1614
   def without(*records); end
 
   protected
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1662
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1690
   def arel_columns(columns); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1657
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1685
   def async!; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1655
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1683
   def build_having_clause(opts, rest = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1606
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1634
   def build_subquery(subquery_alias, select_value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1614
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1642
   def build_where_clause(opts, rest = T.unsafe(nil)); end
 
   private
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2048
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2076
   def _reverse_order_columns; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1986
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2014
   def arel_column(field); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2245
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2295
   def arel_column_aliases_from_hash(fields); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1974
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2002
   def arel_column_with_table(table_name, column_name); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1958
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1986
   def arel_columns_from_hash(fields); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1746
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1774
   def assert_modifiable!; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1678
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1706
   def async; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1750
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1778
   def build_arel(aliases); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1702
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1730
   def build_bound_sql_literal(statement, values); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2174
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2202
   def build_case_for_value_position(column, values, filter: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1774
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1802
   def build_cast_value(name, value); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1778
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1806
   def build_from; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1820
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1848
   def build_join_buckets; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1735
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1763
   def build_join_dependencies; end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1876
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1904
   def build_joins(join_sources, aliases = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1682
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1710
   def build_named_bound_sql_literal(statement, values); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2066
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2094
   def build_order(arel); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1898
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1926
   def build_select(arel); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1908
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1936
   def build_with(arel); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1924
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1952
   def build_with_expression_from_value(value, nested = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1950
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1978
   def build_with_join_node(name, kind = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1918
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1946
   def build_with_value_from_hash(hash); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2224
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2277
+  def cast_values_for_in_order_of(values, type_caster); end
+
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2256
   def check_if_method_has_arguments!(method_name, args, message = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2135
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2163
   def column_references(order_args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2055
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2083
   def does_not_support_reverse?(order); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1729
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1757
   def each_join_dependencies(join_dependencies = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2160
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2188
   def extract_table_name_from(string); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2088
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2116
   def flattened_args(args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1722
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1750
   def lookup_table_klass_from_join_dependencies(table_name); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2164
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2192
   def order_column(field); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2092
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2120
   def preprocess_order_args(order_args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2235
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2267
   def process_select_args(fields); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2265
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2315
   def process_with_args(args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2184
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2236
+  def qualify_attribute_with_table_name(attr); end
+
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2212
   def resolve_arel_attributes(attrs); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2013
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2041
   def reverse_sql_order(order_query); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2129
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2157
   def sanitize_order_arguments(order_args); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1805
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1833
   def select_association_list(associations, stashed_joins = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#1793
+  # source://activerecord//lib/active_record/relation/query_methods.rb#1821
   def select_named_joins(join_names, stashed_joins = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2277
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2327
   def structurally_incompatible_values_for(other); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2007
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2035
   def table_name_matches?(from); end
 
-  # source://activerecord//lib/active_record/relation/query_methods.rb#2074
+  # source://activerecord//lib/active_record/relation/query_methods.rb#2102
   def validate_order_args(args); end
 end
 
@@ -16274,13 +16317,13 @@ ActiveRecord::QueryMethods::FROZEN_EMPTY_ARRAY = T.let(T.unsafe(nil), Array)
 # source://activerecord//lib/active_record/relation/query_methods.rb#160
 ActiveRecord::QueryMethods::FROZEN_EMPTY_HASH = T.let(T.unsafe(nil), Hash)
 
-# source://activerecord//lib/active_record/relation/query_methods.rb#2272
+# source://activerecord//lib/active_record/relation/query_methods.rb#2322
 ActiveRecord::QueryMethods::STRUCTURAL_VALUE_METHODS = T.let(T.unsafe(nil), Array)
 
-# source://activerecord//lib/active_record/relation/query_methods.rb#2071
+# source://activerecord//lib/active_record/relation/query_methods.rb#2099
 ActiveRecord::QueryMethods::VALID_DIRECTIONS = T.let(T.unsafe(nil), Set)
 
-# source://activerecord//lib/active_record/relation/query_methods.rb#768
+# source://activerecord//lib/active_record/relation/query_methods.rb#776
 ActiveRecord::QueryMethods::VALID_UNSCOPING_VALUES = T.let(T.unsafe(nil), Set)
 
 # source://activerecord//lib/active_record/relation/query_methods.rb#14
@@ -16305,10 +16348,10 @@ end
 
 # source://activerecord//lib/active_record/querying.rb#4
 module ActiveRecord::Querying
-  # source://activerecord//lib/active_record/querying.rb#71
+  # source://activerecord//lib/active_record/querying.rb#83
   def _load_from_sql(result_set, &block); end
 
-  # source://activerecord//lib/active_record/querying.rb#67
+  # source://activerecord//lib/active_record/querying.rb#79
   def _query_by_sql(connection, sql, binds = T.unsafe(nil), preparable: T.unsafe(nil), async: T.unsafe(nil), allow_retry: T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/querying.rb#24
@@ -16326,10 +16369,10 @@ module ActiveRecord::Querying
   # source://activerecord//lib/active_record/querying.rb#24
   def async_count(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/querying.rb#116
+  # source://activerecord//lib/active_record/querying.rb#128
   def async_count_by_sql(sql); end
 
-  # source://activerecord//lib/active_record/querying.rb#59
+  # source://activerecord//lib/active_record/querying.rb#71
   def async_find_by_sql(sql, binds = T.unsafe(nil), preparable: T.unsafe(nil), allow_retry: T.unsafe(nil), &block); end
 
   # source://activerecord//lib/active_record/querying.rb#24
@@ -16359,7 +16402,7 @@ module ActiveRecord::Querying
   # source://activerecord//lib/active_record/querying.rb#24
   def count(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/querying.rb#109
+  # source://activerecord//lib/active_record/querying.rb#121
   def count_by_sql(sql); end
 
   # source://activerecord//lib/active_record/querying.rb#24
@@ -16425,7 +16468,7 @@ module ActiveRecord::Querying
   # source://activerecord//lib/active_record/querying.rb#24
   def find_by!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/querying.rb#51
+  # source://activerecord//lib/active_record/querying.rb#63
   def find_by_sql(sql, binds = T.unsafe(nil), preparable: T.unsafe(nil), allow_retry: T.unsafe(nil), &block); end
 
   # source://activerecord//lib/active_record/querying.rb#24
@@ -16653,7 +16696,7 @@ module ActiveRecord::Querying
   # source://activerecord//lib/active_record/querying.rb#24
   def where(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/querying.rb#24
+  # source://activerecord//lib/active_record/querying.rb#33
   def with(*_arg0, **_arg1, &_arg2); end
 
   # source://activerecord//lib/active_record/querying.rb#24
@@ -17484,34 +17527,34 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#77
   def initialize(model, table: T.unsafe(nil), predicate_builder: T.unsafe(nil), values: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1273
+  # source://activerecord//lib/active_record/relation.rb#1281
   def ==(other); end
 
-  # source://activerecord//lib/active_record/relation.rb#562
+  # source://activerecord//lib/active_record/relation.rb#566
   def _exec_scope(*_arg0, **_arg1, &_arg2); end
 
-  # source://activerecord//lib/active_record/relation.rb#1327
+  # source://activerecord//lib/active_record/relation.rb#1335
   def alias_tracker(joins = T.unsafe(nil), aliases = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#401
+  # source://activerecord//lib/active_record/relation.rb#404
   def any?(*args); end
 
   # source://activerecord//lib/active_record/relation.rb#102
   def bind_attribute(name, value); end
 
-  # source://activerecord//lib/active_record/relation.rb#1294
+  # source://activerecord//lib/active_record/relation.rb#1302
   def blank?; end
 
   # source://activerecord//lib/active_record/relation.rb#133
   def build(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#448
+  # source://activerecord//lib/active_record/relation.rb#452
   def cache_key(timestamp_column = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#529
+  # source://activerecord//lib/active_record/relation.rb#533
   def cache_key_with_version; end
 
-  # source://activerecord//lib/active_record/relation.rb#475
+  # source://activerecord//lib/active_record/relation.rb#479
   def cache_version(timestamp_column = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/relation.rb#154
@@ -17526,31 +17569,31 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#293
   def create_or_find_by!(attributes, &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1077
+  # source://activerecord//lib/active_record/relation.rb#1081
   def delete(id_or_array); end
 
-  # source://activerecord//lib/active_record/relation.rb#1033
+  # source://activerecord//lib/active_record/relation.rb#1037
   def delete_all; end
 
-  # source://activerecord//lib/active_record/relation.rb#1139
+  # source://activerecord//lib/active_record/relation.rb#1147
   def delete_by(*args); end
 
-  # source://activerecord//lib/active_record/relation.rb#1103
+  # source://activerecord//lib/active_record/relation.rb#1111
   def destroy(id); end
 
-  # source://activerecord//lib/active_record/relation.rb#1011
+  # source://activerecord//lib/active_record/relation.rb#1015
   def destroy_all; end
 
-  # source://activerecord//lib/active_record/relation.rb#1126
+  # source://activerecord//lib/active_record/relation.rb#1134
   def destroy_by(*args); end
 
-  # source://activerecord//lib/active_record/relation.rb#1258
+  # source://activerecord//lib/active_record/relation.rb#1266
   def eager_loading?; end
 
   # source://activerecord//lib/active_record/relation.rb#372
   def empty?; end
 
-  # source://activerecord//lib/active_record/relation.rb#1319
+  # source://activerecord//lib/active_record/relation.rb#1327
   def empty_scope?; end
 
   # source://activerecord//lib/active_record/relation.rb#358
@@ -17577,34 +17620,34 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#186
   def first_or_initialize(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1323
+  # source://activerecord//lib/active_record/relation.rb#1331
   def has_limit_or_offset?; end
 
-  # source://activerecord//lib/active_record/relation.rb#664
+  # source://activerecord//lib/active_record/relation.rb#668
   def insert(attributes, returning: T.unsafe(nil), unique_by: T.unsafe(nil), record_timestamps: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#753
+  # source://activerecord//lib/active_record/relation.rb#757
   def insert!(attributes, returning: T.unsafe(nil), record_timestamps: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#743
+  # source://activerecord//lib/active_record/relation.rb#747
   def insert_all(attributes, returning: T.unsafe(nil), unique_by: T.unsafe(nil), record_timestamps: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#810
+  # source://activerecord//lib/active_record/relation.rb#814
   def insert_all!(attributes, returning: T.unsafe(nil), record_timestamps: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1310
+  # source://activerecord//lib/active_record/relation.rb#1318
   def inspect; end
 
-  # source://activerecord//lib/active_record/relation.rb#1268
+  # source://activerecord//lib/active_record/relation.rb#1276
   def joined_includes_values; end
 
   # source://activerecord//lib/active_record/relation.rb#73
   def klass; end
 
-  # source://activerecord//lib/active_record/relation.rb#1199
+  # source://activerecord//lib/active_record/relation.rb#1207
   def load(&block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1158
+  # source://activerecord//lib/active_record/relation.rb#1166
   def load_async; end
 
   # source://activerecord//lib/active_record/relation.rb#71
@@ -17616,7 +17659,7 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#75
   def locked?; end
 
-  # source://activerecord//lib/active_record/relation.rb#423
+  # source://activerecord//lib/active_record/relation.rb#427
   def many?; end
 
   # source://activerecord//lib/active_record/relation.rb#71
@@ -17625,40 +17668,40 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#125
   def new(attributes = T.unsafe(nil), &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#388
+  # source://activerecord//lib/active_record/relation.rb#389
   def none?(*args); end
 
-  # source://activerecord//lib/active_record/relation.rb#414
+  # source://activerecord//lib/active_record/relation.rb#418
   def one?(*args); end
 
   # source://activerecord//lib/active_record/relation.rb#71
   def predicate_builder; end
 
-  # source://activerecord//lib/active_record/relation.rb#1341
+  # source://activerecord//lib/active_record/relation.rb#1349
   def preload_associations(records); end
 
-  # source://activerecord//lib/active_record/relation.rb#1284
+  # source://activerecord//lib/active_record/relation.rb#1292
   def pretty_print(pp); end
 
-  # source://activerecord//lib/active_record/relation.rb#1298
+  # source://activerecord//lib/active_record/relation.rb#1306
   def readonly?; end
 
   # source://activerecord//lib/active_record/relation.rb#352
   def records; end
 
-  # source://activerecord//lib/active_record/relation.rb#1209
+  # source://activerecord//lib/active_record/relation.rb#1217
   def reload; end
 
-  # source://activerecord//lib/active_record/relation.rb#1214
+  # source://activerecord//lib/active_record/relation.rb#1222
   def reset; end
 
-  # source://activerecord//lib/active_record/relation.rb#1189
+  # source://activerecord//lib/active_record/relation.rb#1197
   def scheduled?; end
 
-  # source://activerecord//lib/active_record/relation.rb#1251
+  # source://activerecord//lib/active_record/relation.rb#1259
   def scope_for_create; end
 
-  # source://activerecord//lib/active_record/relation.rb#551
+  # source://activerecord//lib/active_record/relation.rb#555
   def scoping(all_queries: T.unsafe(nil), &block); end
 
   # source://activerecord//lib/active_record/relation.rb#363
@@ -17673,7 +17716,7 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#71
   def table; end
 
-  # source://activerecord//lib/active_record/relation.rb#1177
+  # source://activerecord//lib/active_record/relation.rb#1185
   def then(&block); end
 
   # source://activerecord//lib/active_record/relation.rb#350
@@ -17682,101 +17725,101 @@ class ActiveRecord::Relation
   # source://activerecord//lib/active_record/relation.rb#347
   def to_ary; end
 
-  # source://activerecord//lib/active_record/relation.rb#1230
+  # source://activerecord//lib/active_record/relation.rb#1238
   def to_sql; end
 
-  # source://activerecord//lib/active_record/relation.rb#991
+  # source://activerecord//lib/active_record/relation.rb#995
   def touch_all(*names, time: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#641
+  # source://activerecord//lib/active_record/relation.rb#645
   def update(id = T.unsafe(nil), attributes); end
 
-  # source://activerecord//lib/active_record/relation.rb#649
+  # source://activerecord//lib/active_record/relation.rb#653
   def update!(id = T.unsafe(nil), attributes); end
 
-  # source://activerecord//lib/active_record/relation.rb#598
+  # source://activerecord//lib/active_record/relation.rb#602
   def update_all(updates); end
 
-  # source://activerecord//lib/active_record/relation.rb#948
+  # source://activerecord//lib/active_record/relation.rb#952
   def update_counters(counters); end
 
-  # source://activerecord//lib/active_record/relation.rb#820
+  # source://activerecord//lib/active_record/relation.rb#824
   def upsert(attributes, **kwargs); end
 
-  # source://activerecord//lib/active_record/relation.rb#932
+  # source://activerecord//lib/active_record/relation.rb#936
   def upsert_all(attributes, on_duplicate: T.unsafe(nil), update_only: T.unsafe(nil), returning: T.unsafe(nil), unique_by: T.unsafe(nil), record_timestamps: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1302
+  # source://activerecord//lib/active_record/relation.rb#1310
   def values; end
 
-  # source://activerecord//lib/active_record/relation.rb#1306
+  # source://activerecord//lib/active_record/relation.rb#1314
   def values_for_queries; end
 
-  # source://activerecord//lib/active_record/relation.rb#1247
+  # source://activerecord//lib/active_record/relation.rb#1255
   def where_values_hash(relation_table_name = T.unsafe(nil)); end
 
   protected
 
-  # source://activerecord//lib/active_record/relation.rb#1351
+  # source://activerecord//lib/active_record/relation.rb#1359
   def load_records(records); end
 
   private
 
-  # source://activerecord//lib/active_record/relation.rb#1377
+  # source://activerecord//lib/active_record/relation.rb#1385
   def _create(attributes, &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1381
+  # source://activerecord//lib/active_record/relation.rb#1389
   def _create!(attributes, &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1416
+  # source://activerecord//lib/active_record/relation.rb#1424
   def _increment_attribute(attribute, value = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1373
+  # source://activerecord//lib/active_record/relation.rb#1381
   def _new(attributes, &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1385
+  # source://activerecord//lib/active_record/relation.rb#1393
   def _scoping(scope, registry, all_queries = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1401
+  # source://activerecord//lib/active_record/relation.rb#1409
   def _substitute_values(values); end
 
-  # source://activerecord//lib/active_record/relation.rb#1357
+  # source://activerecord//lib/active_record/relation.rb#1365
   def already_in_scope?(registry); end
 
-  # source://activerecord//lib/active_record/relation.rb#453
+  # source://activerecord//lib/active_record/relation.rb#457
   def compute_cache_key(timestamp_column = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#482
+  # source://activerecord//lib/active_record/relation.rb#486
   def compute_cache_version(timestamp_column); end
 
-  # source://activerecord//lib/active_record/relation.rb#1365
+  # source://activerecord//lib/active_record/relation.rb#1373
   def current_scope_restoring_block(&block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1447
+  # source://activerecord//lib/active_record/relation.rb#1455
   def exec_main_query(async: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/relation.rb#1423
+  # source://activerecord//lib/active_record/relation.rb#1431
   def exec_queries(&block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1361
+  # source://activerecord//lib/active_record/relation.rb#1369
   def global_scope?(registry); end
 
   # source://activerecord//lib/active_record/relation.rb#97
   def initialize_copy(other); end
 
-  # source://activerecord//lib/active_record/relation.rb#1479
+  # source://activerecord//lib/active_record/relation.rb#1487
   def instantiate_records(rows, &block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1522
+  # source://activerecord//lib/active_record/relation.rb#1530
   def limited_count; end
 
-  # source://activerecord//lib/active_record/relation.rb#1498
+  # source://activerecord//lib/active_record/relation.rb#1506
   def references_eager_loaded_tables?; end
 
-  # source://activerecord//lib/active_record/relation.rb#1490
+  # source://activerecord//lib/active_record/relation.rb#1498
   def skip_query_cache_if_necessary(&block); end
 
-  # source://activerecord//lib/active_record/relation.rb#1515
+  # source://activerecord//lib/active_record/relation.rb#1523
   def tables_in_string(string); end
 end
 
@@ -17890,7 +17933,7 @@ class ActiveRecord::Relation::Merger
 
   private
 
-  # source://activerecord//lib/active_record/relation/merger.rb#176
+  # source://activerecord//lib/active_record/relation/merger.rb#178
   def merge_clauses; end
 
   # source://activerecord//lib/active_record/relation/merger.rb#117
@@ -17908,10 +17951,10 @@ class ActiveRecord::Relation::Merger
   # source://activerecord//lib/active_record/relation/merger.rb#84
   def merge_select_values; end
 
-  # source://activerecord//lib/active_record/relation/merger.rb#168
+  # source://activerecord//lib/active_record/relation/merger.rb#170
   def merge_single_values; end
 
-  # source://activerecord//lib/active_record/relation/merger.rb#186
+  # source://activerecord//lib/active_record/relation/merger.rb#188
   def replace_from_clause?; end
 end
 
@@ -17959,13 +18002,13 @@ end
 # source://activerecord//lib/active_record/relation.rb#59
 ActiveRecord::Relation::SINGLE_VALUE_METHODS = T.let(T.unsafe(nil), Array)
 
-# source://activerecord//lib/active_record/relation.rb#1331
+# source://activerecord//lib/active_record/relation.rb#1339
 class ActiveRecord::Relation::StrictLoadingScope
   class << self
-    # source://activerecord//lib/active_record/relation.rb#1332
+    # source://activerecord//lib/active_record/relation.rb#1340
     def empty_scope?; end
 
-    # source://activerecord//lib/active_record/relation.rb#1336
+    # source://activerecord//lib/active_record/relation.rb#1344
     def strict_loading_value; end
   end
 end
@@ -19053,19 +19096,19 @@ module ActiveRecord::Store
 
   private
 
-  # source://activerecord//lib/active_record/store.rb#215
+  # source://activerecord//lib/active_record/store.rb#217
   def read_store_attribute(store_attribute, key); end
 
-  # source://activerecord//lib/active_record/store.rb#225
+  # source://activerecord//lib/active_record/store.rb#227
   def store_accessor_for(store_attribute); end
 
-  # source://activerecord//lib/active_record/store.rb#220
+  # source://activerecord//lib/active_record/store.rb#222
   def write_store_attribute(store_attribute, key, value); end
 end
 
 # source://activerecord//lib/active_record/store.rb#105
 module ActiveRecord::Store::ClassMethods
-  # source://activerecord//lib/active_record/store.rb#197
+  # source://activerecord//lib/active_record/store.rb#199
   def _store_accessors_module; end
 
   # source://activerecord//lib/active_record/store.rb#106
@@ -19074,67 +19117,67 @@ module ActiveRecord::Store::ClassMethods
   # source://activerecord//lib/active_record/store.rb#112
   def store_accessor(store_attribute, *keys, prefix: T.unsafe(nil), suffix: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/store.rb#205
+  # source://activerecord//lib/active_record/store.rb#207
   def stored_attributes; end
 end
 
-# source://activerecord//lib/active_record/store.rb#233
+# source://activerecord//lib/active_record/store.rb#235
 class ActiveRecord::Store::HashAccessor
   class << self
-    # source://activerecord//lib/active_record/store.rb#234
+    # source://activerecord//lib/active_record/store.rb#236
     def get(store_object, key); end
 
-    # source://activerecord//lib/active_record/store.rb#250
+    # source://activerecord//lib/active_record/store.rb#252
     def prepare(object, attribute); end
 
-    # source://activerecord//lib/active_record/store.rb#240
+    # source://activerecord//lib/active_record/store.rb#242
     def read(object, attribute, key); end
 
-    # source://activerecord//lib/active_record/store.rb#245
+    # source://activerecord//lib/active_record/store.rb#247
     def write(object, attribute, key, value); end
   end
 end
 
-# source://activerecord//lib/active_record/store.rb#289
+# source://activerecord//lib/active_record/store.rb#291
 class ActiveRecord::Store::IndifferentCoder
-  # source://activerecord//lib/active_record/store.rb#290
+  # source://activerecord//lib/active_record/store.rb#292
   def initialize(attr_name, coder_or_class_name); end
 
-  # source://activerecord//lib/active_record/store.rb#299
+  # source://activerecord//lib/active_record/store.rb#301
   def dump(obj); end
 
-  # source://activerecord//lib/active_record/store.rb#303
+  # source://activerecord//lib/active_record/store.rb#305
   def load(yaml); end
 
   private
 
-  # source://activerecord//lib/active_record/store.rb#319
+  # source://activerecord//lib/active_record/store.rb#321
   def as_regular_hash(obj); end
 
   class << self
-    # source://activerecord//lib/active_record/store.rb#307
+    # source://activerecord//lib/active_record/store.rb#309
     def as_indifferent_hash(obj); end
   end
 end
 
-# source://activerecord//lib/active_record/store.rb#276
+# source://activerecord//lib/active_record/store.rb#278
 class ActiveRecord::Store::IndifferentHashAccessor < ::ActiveRecord::Store::HashAccessor
   class << self
-    # source://activerecord//lib/active_record/store.rb#277
+    # source://activerecord//lib/active_record/store.rb#279
     def prepare(object, attribute); end
   end
 end
 
-# source://activerecord//lib/active_record/store.rb#262
+# source://activerecord//lib/active_record/store.rb#264
 class ActiveRecord::Store::StringKeyedHashAccessor < ::ActiveRecord::Store::HashAccessor
   class << self
-    # source://activerecord//lib/active_record/store.rb#263
+    # source://activerecord//lib/active_record/store.rb#265
     def get(store_object, key); end
 
-    # source://activerecord//lib/active_record/store.rb#267
+    # source://activerecord//lib/active_record/store.rb#269
     def read(object, attribute, key); end
 
-    # source://activerecord//lib/active_record/store.rb#271
+    # source://activerecord//lib/active_record/store.rb#273
     def write(object, attribute, key, value); end
   end
 end
@@ -19160,6 +19203,16 @@ class ActiveRecord::StructuredEventSubscriber < ::ActiveSupport::StructuredEvent
 
   # source://activerecord//lib/active_record/structured_event_subscriber.rb#60
   def type_casted_binds(casted_binds); end
+
+  class << self
+    private
+
+    # source://activerecord//lib/active_record/structured_event_subscriber.rb#19
+    def __class_attr_debug_methods; end
+
+    # source://activerecord//lib/active_record/structured_event_subscriber.rb#19
+    def __class_attr_debug_methods=(new_value); end
+  end
 end
 
 # source://activerecord//lib/active_record/structured_event_subscriber.rb#7
@@ -19269,13 +19322,16 @@ class ActiveRecord::Tasks::AbstractTasks
   # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#47
   def establish_connection(config = T.unsafe(nil)); end
 
+  # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#68
+  def filter_sensitive_args(args); end
+
   # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#55
   def run_cmd(cmd, *args, **opts); end
 
   # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#59
   def run_cmd_error(cmd, args); end
 
-  # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#66
+  # source://activerecord//lib/active_record/tasks/abstract_tasks.rb#73
   def with_temporary_pool(db_config, migration_class, clobber: T.unsafe(nil)); end
 
   class << self
@@ -19644,7 +19700,7 @@ end
 # source://activerecord//lib/active_record/test_databases.rb#6
 module ActiveRecord::TestDatabases
   class << self
-    # source://activerecord//lib/active_record/test_databases.rb#19
+    # source://activerecord//lib/active_record/test_databases.rb#23
     def create_and_load_schema(i, env_name:); end
   end
 end
@@ -19668,28 +19724,28 @@ module ActiveRecord::TestFixtures
 
   private
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#325
+  # source://activerecord//lib/active_record/test_fixtures.rb#334
   def access_fixture(fs_name, *fixture_names); end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#317
+  # source://activerecord//lib/active_record/test_fixtures.rb#326
   def active_record_fixture(fixture_set_name, *fixture_names); end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#285
+  # source://activerecord//lib/active_record/test_fixtures.rb#294
   def instantiate_fixtures; end
 
   # source://activerecord//lib/active_record/test_fixtures.rb#184
   def invalidate_already_loaded_fixtures; end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#281
+  # source://activerecord//lib/active_record/test_fixtures.rb#290
   def load_fixtures(config); end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#297
+  # source://activerecord//lib/active_record/test_fixtures.rb#306
   def load_instances?; end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#301
+  # source://activerecord//lib/active_record/test_fixtures.rb#310
   def method_missing(method, *_arg1, **_arg2, &_arg3); end
 
-  # source://activerecord//lib/active_record/test_fixtures.rb#309
+  # source://activerecord//lib/active_record/test_fixtures.rb#318
   def respond_to_missing?(method, include_private = T.unsafe(nil)); end
 
   # source://activerecord//lib/active_record/test_fixtures.rb#123
@@ -20089,66 +20145,66 @@ module ActiveRecord::Transactions
   # source://activerecord//lib/active_record/transactions.rb#16
   def _new_record_before_last_commit=(_arg0); end
 
-  # source://activerecord//lib/active_record/transactions.rb#392
+  # source://activerecord//lib/active_record/transactions.rb#395
   def before_committed!; end
 
-  # source://activerecord//lib/active_record/transactions.rb#400
+  # source://activerecord//lib/active_record/transactions.rb#403
   def committed!(should_run_callbacks: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/transactions.rb#376
+  # source://activerecord//lib/active_record/transactions.rb#379
   def destroy; end
 
-  # source://activerecord//lib/active_record/transactions.rb#412
+  # source://activerecord//lib/active_record/transactions.rb#415
   def rolledback!(force_restore_state: T.unsafe(nil), should_run_callbacks: T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/transactions.rb#380
+  # source://activerecord//lib/active_record/transactions.rb#383
   def save(**_arg0); end
 
-  # source://activerecord//lib/active_record/transactions.rb#384
+  # source://activerecord//lib/active_record/transactions.rb#387
   def save!(**_arg0); end
 
-  # source://activerecord//lib/active_record/transactions.rb#388
+  # source://activerecord//lib/active_record/transactions.rb#391
   def touch(*_arg0, **_arg1); end
 
-  # source://activerecord//lib/active_record/transactions.rb#372
+  # source://activerecord//lib/active_record/transactions.rb#375
   def transaction(**options, &block); end
 
-  # source://activerecord//lib/active_record/transactions.rb#447
+  # source://activerecord//lib/active_record/transactions.rb#450
   def trigger_transactional_callbacks?; end
 
-  # source://activerecord//lib/active_record/transactions.rb#428
+  # source://activerecord//lib/active_record/transactions.rb#431
   def with_transaction_returning_status; end
 
   private
 
-  # source://activerecord//lib/active_record/transactions.rb#453
+  # source://activerecord//lib/active_record/transactions.rb#456
   def _committed_already_called; end
 
-  # source://activerecord//lib/active_record/transactions.rb#453
+  # source://activerecord//lib/active_record/transactions.rb#456
   def _trigger_destroy_callback; end
 
-  # source://activerecord//lib/active_record/transactions.rb#453
+  # source://activerecord//lib/active_record/transactions.rb#456
   def _trigger_update_callback; end
 
-  # source://activerecord//lib/active_record/transactions.rb#536
+  # source://activerecord//lib/active_record/transactions.rb#539
   def add_to_transaction(ensure_finalize = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/transactions.rb#484
+  # source://activerecord//lib/active_record/transactions.rb#487
   def clear_transaction_record_state; end
 
-  # source://activerecord//lib/active_record/transactions.rb#542
+  # source://activerecord//lib/active_record/transactions.rb#545
   def has_transactional_callbacks?; end
 
-  # source://activerecord//lib/active_record/transactions.rb#455
+  # source://activerecord//lib/active_record/transactions.rb#458
   def init_internals; end
 
-  # source://activerecord//lib/active_record/transactions.rb#464
+  # source://activerecord//lib/active_record/transactions.rb#467
   def remember_transaction_record_state; end
 
-  # source://activerecord//lib/active_record/transactions.rb#491
+  # source://activerecord//lib/active_record/transactions.rb#494
   def restore_transaction_record_state(force_restore_state = T.unsafe(nil)); end
 
-  # source://activerecord//lib/active_record/transactions.rb#521
+  # source://activerecord//lib/active_record/transactions.rb#524
   def transaction_include_any_action?(actions); end
 end
 
@@ -20195,14 +20251,14 @@ module ActiveRecord::Transactions::ClassMethods
 
   private
 
-  # source://activerecord//lib/active_record/transactions.rb#364
+  # source://activerecord//lib/active_record/transactions.rb#367
   def assert_valid_transaction_action(actions); end
 
-  # source://activerecord//lib/active_record/transactions.rb#342
-  def prepend_option; end
+  # source://activerecord//lib/active_record/transactions.rb#359
+  def enforced_prepend_option(position, options); end
 
-  # source://activerecord//lib/active_record/transactions.rb#350
-  def set_options_for_callbacks!(args, enforced_options = T.unsafe(nil)); end
+  # source://activerecord//lib/active_record/transactions.rb#342
+  def set_options_for_callbacks!(position, args, enforced_options = T.unsafe(nil)); end
 end
 
 # source://activerecord//lib/active_record/translation.rb#4

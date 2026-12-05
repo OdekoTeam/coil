@@ -19,7 +19,7 @@ module ActiveJob
     # source://activejob//lib/active_job/gem_version.rb#5
     def gem_version; end
 
-    # source://activejob//lib/active_job/enqueuing.rb#14
+    # source://activejob//lib/active_job.rb#66
     def perform_all_later(*jobs); end
 
     # source://activejob//lib/active_job.rb#60
@@ -874,7 +874,7 @@ end
 # source://activejob//lib/active_job/enqueuing.rb#8
 class ActiveJob::EnqueueError < ::StandardError; end
 
-# source://activejob//lib/active_job/enqueuing.rb#40
+# source://activejob//lib/active_job/enqueuing.rb#10
 module ActiveJob::Enqueuing
   extend ::ActiveSupport::Concern
   include GeneratedInstanceMethods
@@ -882,15 +882,15 @@ module ActiveJob::Enqueuing
   mixes_in_class_methods GeneratedClassMethods
   mixes_in_class_methods ::ActiveJob::Enqueuing::ClassMethods
 
-  # source://activejob//lib/active_job/enqueuing.rb#112
+  # source://activejob//lib/active_job/enqueuing.rb#82
   def enqueue(options = T.unsafe(nil)); end
 
   private
 
-  # source://activejob//lib/active_job/enqueuing.rb#132
+  # source://activejob//lib/active_job/enqueuing.rb#103
   def _raw_enqueue; end
 
-  # source://activejob//lib/active_job/enqueuing.rb#126
+  # source://activejob//lib/active_job/enqueuing.rb#97
   def raw_enqueue; end
 
   module GeneratedClassMethods
@@ -901,14 +901,14 @@ module ActiveJob::Enqueuing
   module GeneratedInstanceMethods; end
 end
 
-# source://activejob//lib/active_job/enqueuing.rb#57
+# source://activejob//lib/active_job/enqueuing.rb#27
 module ActiveJob::Enqueuing::ClassMethods
-  # source://activejob//lib/active_job/enqueuing.rb#81
+  # source://activejob//lib/active_job/enqueuing.rb#51
   def perform_later(*_arg0, **_arg1, &_arg2); end
 
   private
 
-  # source://activejob//lib/active_job/enqueuing.rb#91
+  # source://activejob//lib/active_job/enqueuing.rb#61
   def job_or_instantiate(*args, **_arg1, &_arg2); end
 end
 
@@ -1597,6 +1597,7 @@ ActiveJob::Serializers::OBJECT_SERIALIZER_KEY = T.let(T.unsafe(nil), String)
 
 # source://activejob//lib/active_job/serializers/object_serializer.rb#24
 class ActiveJob::Serializers::ObjectSerializer
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 

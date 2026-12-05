@@ -90,10 +90,10 @@ module Rails; end
 # source://rails-html-sanitizer//lib/rails/html/sanitizer/version.rb#4
 module Rails::HTML; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#194
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#199
 module Rails::HTML4; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#225
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#230
 class Rails::HTML4::FullSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML4
@@ -101,7 +101,7 @@ class Rails::HTML4::FullSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#240
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#245
 class Rails::HTML4::LinkSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML4
@@ -109,7 +109,7 @@ class Rails::HTML4::LinkSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#298
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#303
 class Rails::HTML4::SafeListSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML4
@@ -117,44 +117,44 @@ class Rails::HTML4::SafeListSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 
   class << self
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#145
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#149
     def allowed_attributes; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#145
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#149
     def allowed_attributes=(_arg0); end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#144
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#148
     def allowed_tags; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#144
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#148
     def allowed_tags=(_arg0); end
   end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#195
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#200
 module Rails::HTML4::Sanitizer
   extend ::Rails::HTML4::Sanitizer::VendorMethods
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#196
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#201
 module Rails::HTML4::Sanitizer::VendorMethods
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#197
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#202
   def full_sanitizer; end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#201
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#206
   def link_sanitizer; end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#205
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#210
   def safe_list_sanitizer; end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#209
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#214
   def white_list_sanitizer; end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#306
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#311
 module Rails::HTML5; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#335
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#340
 class Rails::HTML5::FullSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML5
@@ -162,7 +162,7 @@ class Rails::HTML5::FullSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#350
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#355
 class Rails::HTML5::LinkSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML5
@@ -170,7 +170,7 @@ class Rails::HTML5::LinkSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#408
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#413
 class Rails::HTML5::SafeListSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::ComposedSanitize
   include ::Rails::HTML::Concern::Parser::HTML5
@@ -178,123 +178,123 @@ class Rails::HTML5::SafeListSanitizer < ::Rails::HTML::Sanitizer
   include ::Rails::HTML::Concern::Serializer::UTF8Encode
 
   class << self
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#145
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#149
     def allowed_attributes; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#145
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#149
     def allowed_attributes=(_arg0); end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#144
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#148
     def allowed_tags; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#144
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#148
     def allowed_tags=(_arg0); end
   end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#307
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#312
 class Rails::HTML5::Sanitizer
   class << self
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#309
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#314
     def full_sanitizer; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#313
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#318
     def link_sanitizer; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#317
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#322
     def safe_list_sanitizer; end
 
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#321
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#326
     def white_list_sanitizer; end
   end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#33
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#37
 module Rails::HTML::Concern; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#34
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#38
 module Rails::HTML::Concern::ComposedSanitize
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#35
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#39
   def sanitize(html, options = T.unsafe(nil)); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#43
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#47
 module Rails::HTML::Concern::Parser; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#44
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#48
 module Rails::HTML::Concern::Parser::HTML4
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#45
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#49
   def parse_fragment(html); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#50
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#54
 module Rails::HTML::Concern::Parser::HTML5
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#51
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#55
   def parse_fragment(html); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#57
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#61
 module Rails::HTML::Concern::Scrubber; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#58
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#62
 module Rails::HTML::Concern::Scrubber::Full
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#59
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#63
   def scrub(fragment, options = T.unsafe(nil)); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#64
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#68
 module Rails::HTML::Concern::Scrubber::Link
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#65
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#69
   def initialize; end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#72
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#76
   def scrub(fragment, options = T.unsafe(nil)); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#77
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#81
 module Rails::HTML::Concern::Scrubber::SafeList
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#152
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#156
   def initialize(prune: T.unsafe(nil)); end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#169
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#174
   def sanitize_css(style_string); end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#156
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#160
   def scrub(fragment, options = T.unsafe(nil)); end
 
   private
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#178
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#183
   def allowed_attributes(options); end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#174
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#179
   def allowed_tags(options); end
 
   class << self
-    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#142
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#146
     def included(klass); end
   end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#126
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#130
 Rails::HTML::Concern::Scrubber::SafeList::DEFAULT_ALLOWED_ATTRIBUTES = T.let(T.unsafe(nil), Set)
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#79
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#83
 Rails::HTML::Concern::Scrubber::SafeList::DEFAULT_ALLOWED_TAGS = T.let(T.unsafe(nil), Set)
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#184
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#189
 module Rails::HTML::Concern::Serializer; end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#185
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#190
 module Rails::HTML::Concern::Serializer::UTF8Encode
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#186
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#191
   def serialize(fragment); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#418
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#423
 Rails::HTML::FullSanitizer = Rails::HTML4::FullSanitizer
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#419
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#424
 Rails::HTML::LinkSanitizer = Rails::HTML4::LinkSanitizer
 
 # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#49
@@ -350,25 +350,28 @@ class Rails::HTML::PermitScrubber < ::Loofah::Scrubber
   def validate!(var, name); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#420
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#425
 Rails::HTML::SafeListSanitizer = Rails::HTML4::SafeListSanitizer
 
 # source://rails-html-sanitizer//lib/rails/html/sanitizer/version.rb#5
 class Rails::HTML::Sanitizer
   extend ::Rails::HTML4::Sanitizer::VendorMethods
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#18
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#22
   def sanitize(html, options = T.unsafe(nil)); end
 
   private
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#28
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#32
   def properly_encode(fragment, options); end
 
-  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#23
+  # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#27
   def remove_xpaths(node, xpaths); end
 
   class << self
+    # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#17
+    def allowed_uri?(uri_string); end
+
     # source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#13
     def best_supported_vendor; end
 
@@ -380,25 +383,25 @@ end
 # source://rails-html-sanitizer//lib/rails/html/sanitizer/version.rb#6
 Rails::HTML::Sanitizer::VERSION = T.let(T.unsafe(nil), String)
 
-# source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#195
+# source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#183
 class Rails::HTML::TargetScrubber < ::Rails::HTML::PermitScrubber
-  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#196
+  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#184
   def allowed_node?(node); end
 
-  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#200
+  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#188
   def scrub_attribute?(name); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#210
+# source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#198
 class Rails::HTML::TextOnlyScrubber < ::Loofah::Scrubber
-  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#211
+  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#199
   def initialize; end
 
-  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#215
+  # source://rails-html-sanitizer//lib/rails/html/scrubbers.rb#203
   def scrub(node); end
 end
 
-# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#421
+# source://rails-html-sanitizer//lib/rails/html/sanitizer.rb#426
 Rails::HTML::WhiteListSanitizer = Rails::HTML4::SafeListSanitizer
 
 # source://rails-html-sanitizer//lib/rails-html-sanitizer.rb#11

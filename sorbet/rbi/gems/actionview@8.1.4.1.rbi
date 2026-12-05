@@ -22,17 +22,17 @@ module ActionView
     # source://actionview//lib/action_view/deprecator.rb#4
     def deprecator; end
 
-    # source://actionview//lib/action_view.rb#97
+    # source://actionview//lib/action_view.rb#110
     def eager_load!; end
 
     # source://actionview//lib/action_view/gem_version.rb#5
     def gem_version; end
 
-    # source://actionview//lib/action_view.rb#94
+    # source://actionview//lib/action_view.rb#95
     def render_tracker; end
 
-    # source://actionview//lib/action_view.rb#94
-    def render_tracker=(_arg0); end
+    # source://actionview//lib/action_view.rb#97
+    def render_tracker=(value); end
 
     # source://actionview//lib/action_view/version.rb#7
     def version; end
@@ -1628,16 +1628,16 @@ class ActionView::Helpers::FormBuilder
   # source://actionview//lib/action_view/helpers/form_helper.rb#2473
   def checkbox(method, options = T.unsafe(nil), checked_value = T.unsafe(nil), unchecked_value = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#914
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#919
   def collection_check_boxes(method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#911
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#916
   def collection_checkboxes(method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#924
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#929
   def collection_radio_buttons(method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#863
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#868
   def collection_select(method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_helper.rb#2024
@@ -1688,7 +1688,7 @@ class ActionView::Helpers::FormBuilder
   # source://actionview//lib/action_view/helpers/form_helper.rb#2557
   def file_field(method, options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#875
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#880
   def grouped_collection_select(method, collection, group_method, group_label_method, option_key_method, option_value_method, options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_helper.rb#2518
@@ -1751,7 +1751,7 @@ class ActionView::Helpers::FormBuilder
   # source://actionview//lib/action_view/helpers/form_helper.rb#2024
   def search_field(method, options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#851
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#856
   def select(method, choices = T.unsafe(nil), options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
   # source://actionview//lib/action_view/helpers/form_helper.rb#2589
@@ -1775,7 +1775,7 @@ class ActionView::Helpers::FormBuilder
   # source://actionview//lib/action_view/helpers/date_helper.rb#1273
   def time_select(method, options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#887
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#892
   def time_zone_select(method, priority_zones = T.unsafe(nil), options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_helper.rb#1716
@@ -1790,7 +1790,7 @@ class ActionView::Helpers::FormBuilder
   # source://actionview//lib/action_view/helpers/form_helper.rb#2024
   def week_field(method, options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#899
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#904
   def weekday_select(method, options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
   private
@@ -2007,13 +2007,13 @@ module ActionView::Helpers::FormOptionsHelper
   include ::ActionView::Helpers::TextHelper
   extend ::ActionView::Helpers::SanitizeHelper::ClassMethods
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#787
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#792
   def collection_check_boxes(object, method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#784
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#789
   def collection_checkboxes(object, method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#700
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#705
   def collection_radio_buttons(object, method, collection, value_method, text_method, options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#198
@@ -2022,28 +2022,28 @@ module ActionView::Helpers::FormOptionsHelper
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#257
   def grouped_collection_select(object, method, collection, group_method, group_label_method, option_key_method, option_value_method, options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#535
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#540
   def grouped_options_for_select(grouped_options, selected_key = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#461
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#466
   def option_groups_from_collection_for_select(collection, group_method, group_label_method, option_key_method, option_value_method, selected_key = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#357
   def options_for_select(container, selected = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#400
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#405
   def options_from_collection_for_select(collection, value_method, text_method, selected = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#158
   def select(object, method, choices = T.unsafe(nil), options = T.unsafe(nil), html_options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#580
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#585
   def time_zone_options_for_select(selected = T.unsafe(nil), priority_zones = T.unsafe(nil), model = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#291
   def time_zone_select(object, method, priority_zones = T.unsafe(nil), options = T.unsafe(nil), html_options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#613
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#618
   def weekday_options_for_select(selected = T.unsafe(nil), index_as_value: T.unsafe(nil), day_format: T.unsafe(nil), beginning_of_week: T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/form_options_helper.rb#297
@@ -2051,25 +2051,25 @@ module ActionView::Helpers::FormOptionsHelper
 
   private
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#812
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#817
   def extract_selected_and_disabled(selected); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#823
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#828
   def extract_values_from_collection(collection, value_method, selected); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#790
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#795
   def option_html_attributes(element); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#798
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#803
   def option_text_and_value(option); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#808
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#813
   def option_value_selected?(value, selected); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#837
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#842
   def prompt_text(prompt); end
 
-  # source://actionview//lib/action_view/helpers/form_options_helper.rb#833
+  # source://actionview//lib/action_view/helpers/form_options_helper.rb#838
   def value_for_collection(item, value); end
 end
 
@@ -2345,66 +2345,66 @@ module ActionView::Helpers::RenderingHelper
   def render(options = T.unsafe(nil), locals = T.unsafe(nil), &block); end
 end
 
-# source://actionview//lib/action_view/helpers/sanitize_helper.rb#11
+# source://actionview//lib/action_view/helpers/sanitize_helper.rb#12
 module ActionView::Helpers::SanitizeHelper
   extend ::ActiveSupport::Concern
 
   mixes_in_class_methods ::ActionView::Helpers::SanitizeHelper::ClassMethods
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#117
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#121
   def sanitize(html, options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#122
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#126
   def sanitize_css(style); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#12
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#13
   def sanitizer_vendor; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#12
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#13
   def sanitizer_vendor=(val); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#156
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#161
   def strip_links(html); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#139
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#143
   def strip_tags(html); end
 
   class << self
-    # source://actionview//lib/action_view/helpers/sanitize_helper.rb#12
+    # source://actionview//lib/action_view/helpers/sanitize_helper.rb#13
     def sanitizer_vendor; end
 
-    # source://actionview//lib/action_view/helpers/sanitize_helper.rb#12
+    # source://actionview//lib/action_view/helpers/sanitize_helper.rb#13
     def sanitizer_vendor=(val); end
   end
 end
 
-# source://actionview//lib/action_view/helpers/sanitize_helper.rb#160
+# source://actionview//lib/action_view/helpers/sanitize_helper.rb#165
 module ActionView::Helpers::SanitizeHelper::ClassMethods
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#181
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#186
   def full_sanitizer; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#161
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#166
   def full_sanitizer=(_arg0); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#191
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#196
   def link_sanitizer; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#161
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#166
   def link_sanitizer=(_arg0); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#201
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#206
   def safe_list_sanitizer; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#161
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#166
   def safe_list_sanitizer=(_arg0); end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#171
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#176
   def sanitized_allowed_attributes; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#167
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#172
   def sanitized_allowed_tags; end
 
-  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#163
+  # source://actionview//lib/action_view/helpers/sanitize_helper.rb#168
   def sanitizer_vendor; end
 end
 
@@ -2413,40 +2413,40 @@ module ActionView::Helpers::TagHelper
   include ::ActionView::Helpers::CaptureHelper
   include ::ActionView::Helpers::OutputSafetyHelper
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#558
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#567
   def cdata_section(content); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#543
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#552
   def class_names(*args); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#516
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#525
   def content_tag(name, content_or_options_with_block = T.unsafe(nil), options = T.unsafe(nil), escape = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#570
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#579
   def escape_once(html); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#479
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#488
   def tag(name = T.unsafe(nil), options = T.unsafe(nil), open = T.unsafe(nil), escape = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#538
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#547
   def token_list(*args); end
 
   private
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#580
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#589
   def build_tag_values(*args); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#575
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#584
   def ensure_valid_html5_tag_name(name); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#600
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#609
   def tag_builder; end
 
   class << self
-    # source://actionview//lib/action_view/helpers/tag_helper.rb#598
+    # source://actionview//lib/action_view/helpers/tag_helper.rb#607
     def build_tag_values(*args); end
 
-    # source://actionview//lib/action_view/helpers/tag_helper.rb#578
+    # source://actionview//lib/action_view/helpers/tag_helper.rb#587
     def ensure_valid_html5_tag_name(name); end
   end
 end
@@ -2866,25 +2866,25 @@ class ActionView::Helpers::TagHelper::TagBuilder
 
   private
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#291
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#300
   def boolean_tag_option(key); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#324
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#333
   def method_missing(called, *args, escape: T.unsafe(nil), **options, &block); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#312
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#321
   def prefix_tag_option(prefix, key, value, escape); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#320
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#329
   def respond_to_missing?(*args); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#287
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#296
   def self_closing_tag_string(name, options, escape = T.unsafe(nil), tag_suffix = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#295
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#304
   def tag_option(key, value, escape); end
 
-  # source://actionview//lib/action_view/helpers/tag_helper.rb#281
+  # source://actionview//lib/action_view/helpers/tag_helper.rb#290
   def tag_string(name, content = T.unsafe(nil), options, escape: T.unsafe(nil), &block); end
 
   class << self
@@ -3036,22 +3036,22 @@ module ActionView::Helpers::Tags::CollectionHelpers
   # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#47
   def default_html_options_for_collection(item, value); end
 
-  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#107
+  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#117
   def hidden_field; end
 
-  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#113
+  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#123
   def hidden_field_name; end
 
   # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#40
   def instantiate_builder(builder_class, item, value, text, html_options); end
 
-  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#75
+  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#85
   def render_collection; end
 
-  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#86
+  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#96
   def render_collection_for(builder_class, &block); end
 
-  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#71
+  # source://actionview//lib/action_view/helpers/tags/collection_helpers.rb#75
   def sanitize_attribute_name(value); end
 end
 
@@ -3450,77 +3450,77 @@ module ActionView::Helpers::TextHelper
   # source://actionview//lib/action_view/helpers/text_helper.rb#63
   def concat(string); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#461
+  # source://actionview//lib/action_view/helpers/text_helper.rb#477
   def current_cycle(name = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#437
+  # source://actionview//lib/action_view/helpers/text_helper.rb#453
   def cycle(first_value, *values); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#235
+  # source://actionview//lib/action_view/helpers/text_helper.rb#251
   def excerpt(text, phrase, options = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#174
+  # source://actionview//lib/action_view/helpers/text_helper.rb#181
   def highlight(text, phrases, options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#297
+  # source://actionview//lib/action_view/helpers/text_helper.rb#313
   def pluralize(count, singular, plural_arg = T.unsafe(nil), plural: T.unsafe(nil), locale: T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#484
+  # source://actionview//lib/action_view/helpers/text_helper.rb#500
   def reset_cycle(name = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/text_helper.rb#67
   def safe_concat(string); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#383
+  # source://actionview//lib/action_view/helpers/text_helper.rb#399
   def simple_format(text, html_options = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # source://actionview//lib/action_view/helpers/text_helper.rb#122
   def truncate(text, options = T.unsafe(nil), &block); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#327
+  # source://actionview//lib/action_view/helpers/text_helper.rb#343
   def word_wrap(text, line_width: T.unsafe(nil), break_sequence: T.unsafe(nil)); end
 
   private
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#547
+  # source://actionview//lib/action_view/helpers/text_helper.rb#563
   def cut_excerpt_part(part_position, part, separator, options); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#529
+  # source://actionview//lib/action_view/helpers/text_helper.rb#545
   def get_cycle(name); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#534
+  # source://actionview//lib/action_view/helpers/text_helper.rb#550
   def set_cycle(name, cycle_object); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#539
+  # source://actionview//lib/action_view/helpers/text_helper.rb#555
   def split_paragraphs(text); end
 end
 
-# source://actionview//lib/action_view/helpers/text_helper.rb#489
+# source://actionview//lib/action_view/helpers/text_helper.rb#505
 class ActionView::Helpers::TextHelper::Cycle
-  # source://actionview//lib/action_view/helpers/text_helper.rb#492
+  # source://actionview//lib/action_view/helpers/text_helper.rb#508
   def initialize(first_value, *values); end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#501
+  # source://actionview//lib/action_view/helpers/text_helper.rb#517
   def current_value; end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#497
+  # source://actionview//lib/action_view/helpers/text_helper.rb#513
   def reset; end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#505
+  # source://actionview//lib/action_view/helpers/text_helper.rb#521
   def to_s; end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#490
+  # source://actionview//lib/action_view/helpers/text_helper.rb#506
   def values; end
 
   private
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#512
+  # source://actionview//lib/action_view/helpers/text_helper.rb#528
   def next_index; end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#516
+  # source://actionview//lib/action_view/helpers/text_helper.rb#532
   def previous_index; end
 
-  # source://actionview//lib/action_view/helpers/text_helper.rb#520
+  # source://actionview//lib/action_view/helpers/text_helper.rb#536
   def step_index(n); end
 end
 
@@ -4709,7 +4709,7 @@ class ActionView::StreamingFlow < ::ActionView::OutputFlow
   def inside_fiber?; end
 end
 
-# source://actionview//lib/action_view/renderer/streaming_template_renderer.rb#12
+# source://actionview//lib/action_view/renderer/streaming_template_renderer.rb#9
 class ActionView::StreamingTemplateRenderer < ::ActionView::TemplateRenderer
   # source://actionview//lib/action_view/renderer/streaming_template_renderer.rb#51
   def render_template(view, template, layout_name = T.unsafe(nil), locals = T.unsafe(nil)); end
@@ -4765,6 +4765,14 @@ class ActionView::StructuredEventSubscriber < ::ActiveSupport::StructuredEventSu
   class << self
     # source://actionview//lib/action_view/structured_event_subscriber.rb#88
     def attach_to(*_arg0); end
+
+    private
+
+    # source://actionview//lib/action_view/structured_event_subscriber.rb#22
+    def __class_attr_debug_methods; end
+
+    # source://actionview//lib/action_view/structured_event_subscriber.rb#22
+    def __class_attr_debug_methods=(new_value); end
   end
 end
 
@@ -4878,7 +4886,7 @@ class ActionView::Template
 
   private
 
-  # source://actionview//lib/action_view/template.rb#506
+  # source://actionview//lib/action_view/template.rb#507
   def compile(mod); end
 
   # source://actionview//lib/action_view/template.rb#424
@@ -4890,25 +4898,25 @@ class ActionView::Template
   # source://actionview//lib/action_view/template.rb#411
   def find_node_by_id(node, node_id); end
 
-  # source://actionview//lib/action_view/template.rb#555
+  # source://actionview//lib/action_view/template.rb#556
   def handle_render_error(view, e); end
 
-  # source://actionview//lib/action_view/template.rb#580
+  # source://actionview//lib/action_view/template.rb#581
   def identifier_method_name; end
 
-  # source://actionview//lib/action_view/template.rb#584
+  # source://actionview//lib/action_view/template.rb#585
   def instrument(action, &block); end
 
-  # source://actionview//lib/action_view/template.rb#592
+  # source://actionview//lib/action_view/template.rb#593
   def instrument_payload; end
 
-  # source://actionview//lib/action_view/template.rb#588
+  # source://actionview//lib/action_view/template.rb#589
   def instrument_render_template(&block); end
 
-  # source://actionview//lib/action_view/template.rb#567
+  # source://actionview//lib/action_view/template.rb#568
   def locals_code; end
 
-  # source://actionview//lib/action_view/template.rb#547
+  # source://actionview//lib/action_view/template.rb#548
   def offset; end
 
   class << self
@@ -5238,7 +5246,7 @@ class ActionView::Template::Handlers::Raw
   def call(template, source); end
 end
 
-# source://actionview//lib/action_view/template/inline.rb#7
+# source://actionview//lib/action_view/template/inline.rb#5
 class ActionView::Template::Inline < ::ActionView::Template
   # source://actionview//lib/action_view/template/inline.rb#16
   def compile(mod); end
@@ -5253,7 +5261,7 @@ ActionView::Template::LEADING_ENCODING_REGEXP = T.let(T.unsafe(nil), Regexp)
 # source://actionview//lib/action_view/template.rb#197
 ActionView::Template::NONE = T.let(T.unsafe(nil), Object)
 
-# source://actionview//lib/action_view/template.rb#564
+# source://actionview//lib/action_view/template.rb#565
 ActionView::Template::RUBY_RESERVED_KEYWORDS = T.let(T.unsafe(nil), Array)
 
 # source://actionview//lib/action_view/template/raw_file.rb#6
@@ -5577,35 +5585,35 @@ class ActionView::TestCase < ::ActiveSupport::TestCase
   extend ::ActiveSupport::Testing::ConstantLookup::ClassMethods
   extend ::ActionView::TestCase::Behavior::ClassMethods
 
-  # source://actionview//lib/action_view/test_case.rb#444
+  # source://actionview//lib/action_view/test_case.rb#459
   def _helper_methods; end
 
-  # source://actionview//lib/action_view/test_case.rb#444
+  # source://actionview//lib/action_view/test_case.rb#459
   def _helper_methods=(_arg0); end
 
-  # source://actionview//lib/action_view/test_case.rb#444
+  # source://actionview//lib/action_view/test_case.rb#459
   def _helper_methods?; end
 
   # source://actionview//lib/action_view/test_case.rb#251
   def _run_setup_callbacks(&block); end
 
-  # source://actionview//lib/action_view/test_case.rb#444
+  # source://actionview//lib/action_view/test_case.rb#459
   def debug_missing_translation; end
 
-  # source://actionview//lib/action_view/test_case.rb#444
+  # source://actionview//lib/action_view/test_case.rb#459
   def debug_missing_translation=(val); end
 
   class << self
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def _helper_methods; end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def _helper_methods=(value); end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def _helper_methods?; end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def _helpers; end
 
     # source://actionview//lib/action_view/test_case.rb#249
@@ -5617,10 +5625,10 @@ class ActionView::TestCase < ::ActiveSupport::TestCase
     # source://actionview//lib/action_view/test_case.rb#249
     def content_class?; end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def debug_missing_translation; end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def debug_missing_translation=(val); end
 
     private
@@ -5631,10 +5639,10 @@ class ActionView::TestCase < ::ActiveSupport::TestCase
     # source://actionview//lib/action_view/test_case.rb#251
     def __class_attr___callbacks=(new_value); end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def __class_attr__helper_methods; end
 
-    # source://actionview//lib/action_view/test_case.rb#444
+    # source://actionview//lib/action_view/test_case.rb#459
     def __class_attr__helper_methods=(new_value); end
 
     # source://actionview//lib/action_view/test_case.rb#249
@@ -5680,7 +5688,7 @@ module ActionView::TestCase::Behavior
   mixes_in_class_methods ::ActiveSupport::Testing::ConstantLookup::ClassMethods
   mixes_in_class_methods ::ActionView::TestCase::Behavior::ClassMethods
 
-  # source://actionview//lib/action_view/test_case.rb#295
+  # source://actionview//lib/action_view/test_case.rb#305
   def _routes; end
 
   # source://actionview//lib/action_view/test_case.rb#281
@@ -5710,7 +5718,7 @@ module ActionView::TestCase::Behavior
   # source://actionview//lib/action_view/test_case.rb#112
   def rendered=(_arg0); end
 
-  # source://actionview//lib/action_view/test_case.rb#291
+  # source://actionview//lib/action_view/test_case.rb#301
   def rendered_views; end
 
   # source://actionview//lib/action_view/test_case.rb#63
@@ -5724,25 +5732,28 @@ module ActionView::TestCase::Behavior
 
   private
 
-  # source://actionview//lib/action_view/test_case.rb#401
+  # source://actionview//lib/action_view/test_case.rb#426
+  def _reset_rendered; end
+
+  # source://actionview//lib/action_view/test_case.rb#412
   def _user_defined_ivars; end
 
-  # source://actionview//lib/action_view/test_case.rb#364
+  # source://actionview//lib/action_view/test_case.rb#374
   def _view; end
 
-  # source://actionview//lib/action_view/test_case.rb#329
+  # source://actionview//lib/action_view/test_case.rb#339
   def document_root_element; end
 
-  # source://actionview//lib/action_view/test_case.rb#415
+  # source://actionview//lib/action_view/test_case.rb#430
   def method_missing(selector, *_arg1, **_arg2, &_arg3); end
 
-  # source://actionview//lib/action_view/test_case.rb#431
+  # source://actionview//lib/action_view/test_case.rb#446
   def respond_to_missing?(name, include_private = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/test_case.rb#353
+  # source://actionview//lib/action_view/test_case.rb#363
   def view; end
 
-  # source://actionview//lib/action_view/test_case.rb#409
+  # source://actionview//lib/action_view/test_case.rb#420
   def view_assigns; end
 
   module GeneratedClassMethods
@@ -5793,22 +5804,22 @@ module ActionView::TestCase::Behavior::ClassMethods
   def include_helper_modules!; end
 end
 
-# source://actionview//lib/action_view/test_case.rb#366
+# source://actionview//lib/action_view/test_case.rb#376
 ActionView::TestCase::Behavior::INTERNAL_IVARS = T.let(T.unsafe(nil), Array)
 
-# source://actionview//lib/action_view/test_case.rb#333
+# source://actionview//lib/action_view/test_case.rb#343
 module ActionView::TestCase::Behavior::Locals
-  # source://actionview//lib/action_view/test_case.rb#336
+  # source://actionview//lib/action_view/test_case.rb#346
   def render(options = T.unsafe(nil), local_assigns = T.unsafe(nil)); end
 
-  # source://actionview//lib/action_view/test_case.rb#334
+  # source://actionview//lib/action_view/test_case.rb#344
   def rendered_views; end
 
-  # source://actionview//lib/action_view/test_case.rb#334
+  # source://actionview//lib/action_view/test_case.rb#344
   def rendered_views=(_arg0); end
 end
 
-# source://actionview//lib/action_view/test_case.rb#299
+# source://actionview//lib/action_view/test_case.rb#309
 class ActionView::TestCase::Behavior::RenderedViewContent < ::String
   # source://actionview//lib/action_view/test_case.rb#199
   def html; end
@@ -5817,25 +5828,25 @@ class ActionView::TestCase::Behavior::RenderedViewContent < ::String
   def json; end
 end
 
-# source://actionview//lib/action_view/test_case.rb#302
+# source://actionview//lib/action_view/test_case.rb#312
 class ActionView::TestCase::Behavior::RenderedViewsCollection
-  # source://actionview//lib/action_view/test_case.rb#303
+  # source://actionview//lib/action_view/test_case.rb#313
   def initialize; end
 
-  # source://actionview//lib/action_view/test_case.rb#307
+  # source://actionview//lib/action_view/test_case.rb#317
   def add(view, locals); end
 
-  # source://actionview//lib/action_view/test_case.rb#312
+  # source://actionview//lib/action_view/test_case.rb#322
   def locals_for(view); end
 
-  # source://actionview//lib/action_view/test_case.rb#316
+  # source://actionview//lib/action_view/test_case.rb#326
   def rendered_views; end
 
-  # source://actionview//lib/action_view/test_case.rb#320
+  # source://actionview//lib/action_view/test_case.rb#330
   def view_rendered?(view, expected_locals); end
 end
 
-# source://actionview//lib/action_view/test_case.rb#444
+# source://actionview//lib/action_view/test_case.rb#459
 module ActionView::TestCase::HelperMethods
   # source://actionview//lib/action_view/test_case.rb#263
   def _test_case; end
@@ -6044,12 +6055,4 @@ class ActionView::WrongEncodingError < ::ActionView::EncodingError
   def message; end
 end
 
-module ERB::Escape
-  private
-
-  def html_escape(_arg0); end
-
-  class << self
-    def html_escape(_arg0); end
-  end
-end
+module ERB::Escape; end

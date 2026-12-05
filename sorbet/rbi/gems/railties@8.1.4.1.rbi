@@ -23,7 +23,7 @@ module Rails
     # source://railties//lib/rails.rb#42
     def application=(_arg0); end
 
-    # source://railties//lib/rails.rb#133
+    # source://railties//lib/rails.rb#186
     def autoloaders; end
 
     # source://railties//lib/rails.rb#55
@@ -96,25 +96,25 @@ class Rails::Application < ::Rails::Engine
   # source://railties//lib/rails/application.rb#100
   def autoloaders; end
 
-  # source://railties//lib/rails/application.rb#560
+  # source://railties//lib/rails/application.rb#556
   def build_middleware_stack; end
 
-  # source://railties//lib/rails/application.rb#453
+  # source://railties//lib/rails/application.rb#449
   def config; end
 
-  # source://railties//lib/rails/application.rb#457
+  # source://railties//lib/rails/application.rb#453
   def config=(_arg0); end
 
-  # source://railties//lib/rails/application.rb#290
+  # source://railties//lib/rails/application.rb#286
   def config_for(name, env: T.unsafe(nil)); end
 
-  # source://railties//lib/rails/application.rb#373
+  # source://railties//lib/rails/application.rb#369
   def console(&blk); end
 
-  # source://railties//lib/rails/application.rb#497
+  # source://railties//lib/rails/application.rb#493
   def credentials; end
 
-  # source://railties//lib/rails/application.rb#458
+  # source://railties//lib/rails/application.rb#454
   def credentials=(_arg0); end
 
   # source://railties//lib/rails/application.rb#102
@@ -123,67 +123,67 @@ class Rails::Application < ::Rails::Engine
   # source://railties//lib/rails/application.rb#102
   def default_url_options=(arg); end
 
-  # source://railties//lib/rails/application.rb#246
+  # source://railties//lib/rails/application.rb#242
   def deprecators; end
 
-  # source://railties//lib/rails/application.rb#555
+  # source://railties//lib/rails/application.rb#551
   def eager_load!; end
 
-  # source://railties//lib/rails/application.rb#516
+  # source://railties//lib/rails/application.rb#512
   def encrypted(path, key_path: T.unsafe(nil), env_key: T.unsafe(nil)); end
 
-  # source://railties//lib/rails/application.rb#319
+  # source://railties//lib/rails/application.rb#315
   def env_config; end
 
   # source://railties//lib/rails/application.rb#100
   def executor; end
 
-  # source://railties//lib/rails/application.rb#379
+  # source://railties//lib/rails/application.rb#375
   def generators(&blk); end
 
-  # source://railties//lib/rails/application.rb#529
+  # source://railties//lib/rails/application.rb#525
   def helpers_paths; end
 
-  # source://railties//lib/rails/application.rb#440
+  # source://railties//lib/rails/application.rb#436
   def initialize!(group = T.unsafe(nil)); end
 
   # source://railties//lib/rails/application.rb#132
   def initialized?; end
 
-  # source://railties//lib/rails/application.rb#361
+  # source://railties//lib/rails/application.rb#357
   def initializer(name, opts = T.unsafe(nil), &block); end
 
-  # source://railties//lib/rails/application.rb#447
+  # source://railties//lib/rails/application.rb#443
   def initializers; end
 
-  # source://railties//lib/rails/application.rb#390
+  # source://railties//lib/rails/application.rb#386
   def isolate_namespace(mod); end
 
-  # source://railties//lib/rails/application.rb#174
+  # source://railties//lib/rails/application.rb#170
   def key_generator(secret_key_base = T.unsafe(nil)); end
 
-  # source://railties//lib/rails/application.rb#549
+  # source://railties//lib/rails/application.rb#545
   def load_generators(app = T.unsafe(nil)); end
 
-  # source://railties//lib/rails/application.rb#238
+  # source://railties//lib/rails/application.rb#234
   def message_verifier(verifier_name); end
 
-  # source://railties//lib/rails/application.rb#210
+  # source://railties//lib/rails/application.rb#206
   def message_verifiers; end
 
-  # source://railties//lib/rails/application.rb#545
+  # source://railties//lib/rails/application.rb#541
   def migration_railties; end
 
   # source://railties//lib/rails/application.rb#139
   def name; end
 
-  # source://railties//lib/rails/application.rb#354
+  # source://railties//lib/rails/application.rb#350
   def rake_tasks(&block); end
 
   # source://railties//lib/rails/application.rb#158
   def reload_routes!; end
 
-  # source://railties//lib/rails/application.rb#166
+  # source://railties//lib/rails/application.rb#162
   def reload_routes_unless_loaded; end
 
   # source://railties//lib/rails/application.rb#100
@@ -192,16 +192,16 @@ class Rails::Application < ::Rails::Engine
   # source://railties//lib/rails/application.rb#100
   def reloaders; end
 
-  # source://railties//lib/rails/application.rb#416
+  # source://railties//lib/rails/application.rb#412
   def require_environment!; end
 
-  # source://railties//lib/rails/application.rb#421
+  # source://railties//lib/rails/application.rb#417
   def routes_reloader; end
 
   # source://railties//lib/rails/application.rb#143
   def run_load_hooks!; end
 
-  # source://railties//lib/rails/application.rb#367
+  # source://railties//lib/rails/application.rb#363
   def runner(&blk); end
 
   # source://railties//lib/rails/application.rb#98
@@ -213,63 +213,63 @@ class Rails::Application < ::Rails::Engine
   # source://railties//lib/rails/application.rb#99
   def sandbox?; end
 
-  # source://railties//lib/rails/application.rb#479
+  # source://railties//lib/rails/application.rb#475
   def secret_key_base; end
 
-  # source://railties//lib/rails/application.rb#385
+  # source://railties//lib/rails/application.rb#381
   def server(&blk); end
 
-  # source://railties//lib/rails/application.rb#525
+  # source://railties//lib/rails/application.rb#521
   def to_app; end
 
-  # source://railties//lib/rails/application.rb#428
+  # source://railties//lib/rails/application.rb#424
   def watchable_args; end
 
   protected
 
-  # source://railties//lib/rails/application.rb#628
+  # source://railties//lib/rails/application.rb#624
   def default_middleware_stack; end
 
-  # source://railties//lib/rails/application.rb#633
+  # source://railties//lib/rails/application.rb#629
   def ensure_generator_templates_added; end
 
-  # source://railties//lib/rails/application.rb#594
+  # source://railties//lib/rails/application.rb#590
   def ordered_railties; end
 
-  # source://railties//lib/rails/application.rb#616
+  # source://railties//lib/rails/application.rb#612
   def railties_initializers(current); end
 
-  # source://railties//lib/rails/application.rb#583
+  # source://railties//lib/rails/application.rb#579
   def run_console_blocks(app); end
 
-  # source://railties//lib/rails/application.rb#573
+  # source://railties//lib/rails/application.rb#569
   def run_generators_blocks(app); end
 
-  # source://railties//lib/rails/application.rb#578
+  # source://railties//lib/rails/application.rb#574
   def run_runner_blocks(app); end
 
-  # source://railties//lib/rails/application.rb#588
+  # source://railties//lib/rails/application.rb#584
   def run_server_blocks(app); end
 
-  # source://railties//lib/rails/application.rb#562
+  # source://railties//lib/rails/application.rb#558
   def run_tasks_blocks(app); end
 
   private
 
-  # source://railties//lib/rails/application.rb#646
+  # source://railties//lib/rails/application.rb#642
   def build_middleware; end
 
-  # source://railties//lib/rails/application.rb#639
+  # source://railties//lib/rails/application.rb#635
   def build_request(env); end
 
-  # source://railties//lib/rails/application.rb#650
+  # source://railties//lib/rails/application.rb#646
   def coerce_same_site_protection(protection); end
 
-  # source://railties//lib/rails/application.rb#654
+  # source://railties//lib/rails/application.rb#650
   def filter_parameters; end
 
   class << self
-    # source://railties//lib/rails/application.rb#409
+    # source://railties//lib/rails/application.rb#405
     def add_lib_to_load_path!(root); end
 
     # source://railties//lib/rails/application.rb#82
@@ -741,90 +741,87 @@ end
 # source://railties//lib/rails/application.rb#104
 Rails::Application::INITIAL_VARIABLES = T.let(T.unsafe(nil), Array)
 
-# source://railties//lib/rails/application/routes_reloader.rb#6
+# source://railties//lib/rails/application/routes_reloader.rb#7
 class Rails::Application::RoutesReloader
   include ::ActiveSupport::Callbacks
   extend ::ActiveSupport::Callbacks::ClassMethods
   extend ::ActiveSupport::DescendantsTracker
 
-  # source://railties//lib/rails/application/routes_reloader.rb#14
-  def initialize; end
+  # source://railties//lib/rails/application/routes_reloader.rb#15
+  def initialize(file_watcher: T.unsafe(nil)); end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#7
+  # source://railties//lib/rails/application/routes_reloader.rb#8
   def __callbacks; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#10
+  # source://railties//lib/rails/application/routes_reloader.rb#11
   def eager_load; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#10
+  # source://railties//lib/rails/application/routes_reloader.rb#11
   def eager_load=(_arg0); end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#31
+  # source://railties//lib/rails/application/routes_reloader.rb#43
   def execute; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#12
+  # source://railties//lib/rails/application/routes_reloader.rb#13
   def execute_if_updated(*_arg0, **_arg1, &_arg2); end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#36
+  # source://railties//lib/rails/application/routes_reloader.rb#50
   def execute_unless_loaded; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#9
+  # source://railties//lib/rails/application/routes_reloader.rb#10
   def external_routes; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#9
+  # source://railties//lib/rails/application/routes_reloader.rb#26
   def loaded; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#11
-  def loaded=(_arg0); end
-
-  # source://railties//lib/rails/application/routes_reloader.rb#9
+  # source://railties//lib/rails/application/routes_reloader.rb#10
   def paths; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#22
+  # source://railties//lib/rails/application/routes_reloader.rb#30
   def reload!; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#9
+  # source://railties//lib/rails/application/routes_reloader.rb#10
   def route_sets; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#11
-  def run_after_load_paths=(_arg0); end
-
   # source://railties//lib/rails/application/routes_reloader.rb#12
+  def run_once_after_load_paths=(_arg0); end
+
+  # source://railties//lib/rails/application/routes_reloader.rb#13
   def updated?(*_arg0, **_arg1, &_arg2); end
 
   private
 
-  # source://railties//lib/rails/application/routes_reloader.rb#55
+  # source://railties//lib/rails/application/routes_reloader.rb#92
   def clear!; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#71
+  # source://railties//lib/rails/application/routes_reloader.rb#111
   def finalize!; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#62
+  # source://railties//lib/rails/application/routes_reloader.rb#99
   def load_paths; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#75
+  # source://railties//lib/rails/application/routes_reloader.rb#115
   def revert; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#67
-  def run_after_load_paths; end
+  # source://railties//lib/rails/application/routes_reloader.rb#104
+  def run_after_load_paths_callback; end
 
-  # source://railties//lib/rails/application/routes_reloader.rb#45
+  # source://railties//lib/rails/application/routes_reloader.rb#82
   def updater; end
 
   class << self
-    # source://railties//lib/rails/application/routes_reloader.rb#7
+    # source://railties//lib/rails/application/routes_reloader.rb#8
     def __callbacks; end
 
-    # source://railties//lib/rails/application/routes_reloader.rb#7
+    # source://railties//lib/rails/application/routes_reloader.rb#8
     def __callbacks=(value); end
 
     private
 
-    # source://railties//lib/rails/application/routes_reloader.rb#7
+    # source://railties//lib/rails/application/routes_reloader.rb#8
     def __class_attr___callbacks; end
 
-    # source://railties//lib/rails/application/routes_reloader.rb#7
+    # source://railties//lib/rails/application/routes_reloader.rb#8
     def __class_attr___callbacks=(new_value); end
   end
 end
@@ -1479,37 +1476,73 @@ end
 
 # source://railties//lib/rails/engine/lazy_route_set.rb#11
 class Rails::Engine::LazyRouteSet < ::ActionDispatch::Routing::RouteSet
-  # source://railties//lib/rails/engine/lazy_route_set.rb#41
+  # source://railties//lib/rails/engine/lazy_route_set.rb#74
   def initialize(config = T.unsafe(nil)); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#58
+  # source://railties//lib/rails/engine/lazy_route_set.rb#91
   def call(req); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#68
+  # source://railties//lib/rails/engine/lazy_route_set.rb#125
+  def define_mounted_helper(name, script_namer = T.unsafe(nil)); end
+
+  # source://railties//lib/rails/engine/lazy_route_set.rb#101
   def draw(&block); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#48
+  # source://railties//lib/rails/engine/lazy_route_set.rb#81
   def generate_extras(options, recall = T.unsafe(nil)); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#54
+  # source://railties//lib/rails/engine/lazy_route_set.rb#87
   def generate_url_helpers(supports_path); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#63
+  # source://railties//lib/rails/engine/lazy_route_set.rb#121
+  def mounted_helpers; end
+
+  # source://railties//lib/rails/engine/lazy_route_set.rb#96
   def polymorphic_mappings; end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#73
+  # source://railties//lib/rails/engine/lazy_route_set.rb#106
   def recognize_path(path, environment = T.unsafe(nil)); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#78
+  # source://railties//lib/rails/engine/lazy_route_set.rb#111
   def recognize_path_with_request(*_arg0, **_arg1, &_arg2); end
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#83
+  # source://railties//lib/rails/engine/lazy_route_set.rb#116
   def routes; end
 
   private
 
-  # source://railties//lib/rails/engine/lazy_route_set.rb#89
+  # source://railties//lib/rails/engine/lazy_route_set.rb#136
   def method_missing_module; end
+end
+
+# source://railties//lib/rails/engine/lazy_route_set.rb#45
+module Rails::Engine::LazyRouteSet::MountedHelpers
+  extend ::ActiveSupport::Concern
+  include GeneratedInstanceMethods
+  include ::ActionDispatch::Routing::UrlFor
+  include ::ActionDispatch::Routing::RouteSet::MountedHelpers
+
+  mixes_in_class_methods GeneratedClassMethods
+
+  private
+
+  # source://railties//lib/rails/engine/lazy_route_set.rb#51
+  def method_missing(method_name, *_arg1, **_arg2, &_arg3); end
+
+  # source://railties//lib/rails/engine/lazy_route_set.rb#64
+  def respond_to_missing?(method_name, include_private = T.unsafe(nil)); end
+
+  module GeneratedClassMethods
+    def default_url_options; end
+    def default_url_options=(value); end
+    def default_url_options?; end
+  end
+
+  module GeneratedInstanceMethods
+    def default_url_options; end
+    def default_url_options=(value); end
+    def default_url_options?; end
+  end
 end
 
 # source://railties//lib/rails/engine/lazy_route_set.rb#12

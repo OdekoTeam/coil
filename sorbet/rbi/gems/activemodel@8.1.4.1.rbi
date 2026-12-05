@@ -346,24 +346,24 @@ module ActiveModel::AttributeMethods
   # source://activemodel//lib/active_model/attribute_methods.rb#507
   def method_missing(method, *_arg1, **_arg2, &_arg3); end
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#528
+  # source://activemodel//lib/active_model/attribute_methods.rb#536
   def respond_to?(method, include_private_methods = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#527
+  # source://activemodel//lib/active_model/attribute_methods.rb#531
   def respond_to_without_attributes?(*_arg0); end
 
   private
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#556
+  # source://activemodel//lib/active_model/attribute_methods.rb#564
   def _read_attribute(attr); end
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#541
+  # source://activemodel//lib/active_model/attribute_methods.rb#549
   def attribute_method?(attr_name); end
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#547
+  # source://activemodel//lib/active_model/attribute_methods.rb#555
   def matched_attribute_method(method_name); end
 
-  # source://activemodel//lib/active_model/attribute_methods.rb#552
+  # source://activemodel//lib/active_model/attribute_methods.rb#560
   def missing_attribute(attr_name, stack); end
 
   module GeneratedClassMethods
@@ -383,15 +383,15 @@ module ActiveModel::AttributeMethods
   end
 end
 
-# source://activemodel//lib/active_model/attribute_methods.rb#560
+# source://activemodel//lib/active_model/attribute_methods.rb#568
 module ActiveModel::AttributeMethods::AttrNames
   class << self
-    # source://activemodel//lib/active_model/attribute_methods.rb#577
+    # source://activemodel//lib/active_model/attribute_methods.rb#585
     def define_attribute_accessor_method(owner, attr_name, writer: T.unsafe(nil)); end
   end
 end
 
-# source://activemodel//lib/active_model/attribute_methods.rb#561
+# source://activemodel//lib/active_model/attribute_methods.rb#569
 ActiveModel::AttributeMethods::AttrNames::DEF_SAFE_NAME = T.let(T.unsafe(nil), Regexp)
 
 # source://activemodel//lib/active_model/attribute_methods.rb#68
@@ -962,6 +962,9 @@ module ActiveModel::Attributes::Normalization
   # source://activemodel//lib/active_model/attributes/normalization.rb#140
   def normalize_changed_in_place_attributes; end
 
+  # source://activemodel//lib/active_model/attributes/normalization.rb#147
+  def normalized_attribute_changed_in_place?(attribute); end
+
   module GeneratedClassMethods
     def __callbacks; end
     def __callbacks=(value); end
@@ -997,53 +1000,53 @@ module ActiveModel::Attributes::Normalization::ClassMethods
   def normalizes(*names, with:, apply_to_nil: T.unsafe(nil)); end
 end
 
-# source://activemodel//lib/active_model/attributes/normalization.rb#146
+# source://activemodel//lib/active_model/attributes/normalization.rb#151
 class ActiveModel::Attributes::Normalization::NormalizedValueType
   include ::ActiveModel::Type::SerializeCastValue
   extend ::ActiveModel::Type::SerializeCastValue::ClassMethods
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#152
+  # source://activemodel//lib/active_model/attributes/normalization.rb#157
   def initialize(cast_type:, normalizer:, normalize_nil:); end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#171
+  # source://activemodel//lib/active_model/attributes/normalization.rb#176
   def ==(other); end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#159
+  # source://activemodel//lib/active_model/attributes/normalization.rb#164
   def cast(value); end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#149
+  # source://activemodel//lib/active_model/attributes/normalization.rb#154
   def cast_type; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#177
+  # source://activemodel//lib/active_model/attributes/normalization.rb#182
   def eql?(other); end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#179
+  # source://activemodel//lib/active_model/attributes/normalization.rb#184
   def hash; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#183
+  # source://activemodel//lib/active_model/attributes/normalization.rb#188
   def inspect; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#149
+  # source://activemodel//lib/active_model/attributes/normalization.rb#154
   def normalize_nil; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#150
+  # source://activemodel//lib/active_model/attributes/normalization.rb#155
   def normalize_nil?; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#149
+  # source://activemodel//lib/active_model/attributes/normalization.rb#154
   def normalizer; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#163
+  # source://activemodel//lib/active_model/attributes/normalization.rb#168
   def serialize(value); end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#167
+  # source://activemodel//lib/active_model/attributes/normalization.rb#172
   def serialize_cast_value(value); end
 
   private
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#189
+  # source://activemodel//lib/active_model/attributes/normalization.rb#194
   def instance_variables_to_inspect; end
 
-  # source://activemodel//lib/active_model/attributes/normalization.rb#191
+  # source://activemodel//lib/active_model/attributes/normalization.rb#196
   def normalize(value); end
 end
 
@@ -1354,19 +1357,19 @@ class ActiveModel::Errors
   # source://activemodel//lib/active_model/errors.rb#114
   def initialize(base); end
 
-  # source://activemodel//lib/active_model/errors.rb#226
+  # source://activemodel//lib/active_model/errors.rb#227
   def [](attribute); end
 
-  # source://activemodel//lib/active_model/errors.rb#339
+  # source://activemodel//lib/active_model/errors.rb#340
   def add(attribute, type = T.unsafe(nil), **options); end
 
-  # source://activemodel//lib/active_model/errors.rb#369
+  # source://activemodel//lib/active_model/errors.rb#370
   def added?(attribute, type = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/errors.rb#244
+  # source://activemodel//lib/active_model/errors.rb#245
   def as_json(options = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/errors.rb#234
+  # source://activemodel//lib/active_model/errors.rb#235
   def attribute_names; end
 
   # source://activemodel//lib/active_model/errors.rb#100
@@ -1375,10 +1378,10 @@ class ActiveModel::Errors
   # source://activemodel//lib/active_model/errors.rb#135
   def copy!(other); end
 
-  # source://activemodel//lib/active_model/errors.rb#212
+  # source://activemodel//lib/active_model/errors.rb#213
   def delete(attribute, type = T.unsafe(nil), **options); end
 
-  # source://activemodel//lib/active_model/errors.rb#273
+  # source://activemodel//lib/active_model/errors.rb#274
   def details; end
 
   # source://activemodel//lib/active_model/errors.rb#100
@@ -1390,64 +1393,64 @@ class ActiveModel::Errors
   # source://activemodel//lib/active_model/errors.rb#104
   def errors; end
 
-  # source://activemodel//lib/active_model/errors.rb#448
+  # source://activemodel//lib/active_model/errors.rb#449
   def full_message(attribute, message); end
 
-  # source://activemodel//lib/active_model/errors.rb#412
+  # source://activemodel//lib/active_model/errors.rb#413
   def full_messages; end
 
-  # source://activemodel//lib/active_model/errors.rb#427
+  # source://activemodel//lib/active_model/errors.rb#428
   def full_messages_for(attribute); end
 
-  # source://activemodel//lib/active_model/errors.rb#476
+  # source://activemodel//lib/active_model/errors.rb#477
   def generate_message(attribute, type = T.unsafe(nil), options = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/errors.rb#286
+  # source://activemodel//lib/active_model/errors.rb#287
   def group_by_attribute; end
 
-  # source://activemodel//lib/active_model/errors.rb#204
+  # source://activemodel//lib/active_model/errors.rb#205
   def has_key?(attribute); end
 
   # source://activemodel//lib/active_model/errors.rb#151
   def import(error, override_options = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/errors.rb#199
+  # source://activemodel//lib/active_model/errors.rb#200
   def include?(attribute); end
 
-  # source://activemodel//lib/active_model/errors.rb#480
+  # source://activemodel//lib/active_model/errors.rb#481
   def inspect; end
 
-  # source://activemodel//lib/active_model/errors.rb#205
+  # source://activemodel//lib/active_model/errors.rb#206
   def key?(attribute); end
 
-  # source://activemodel//lib/active_model/errors.rb#171
+  # source://activemodel//lib/active_model/errors.rb#172
   def merge!(other); end
 
-  # source://activemodel//lib/active_model/errors.rb#265
+  # source://activemodel//lib/active_model/errors.rb#266
   def messages; end
 
-  # source://activemodel//lib/active_model/errors.rb#441
+  # source://activemodel//lib/active_model/errors.rb#442
   def messages_for(attribute); end
 
   # source://activemodel//lib/active_model/errors.rb#105
   def objects; end
 
-  # source://activemodel//lib/active_model/errors.rb#392
+  # source://activemodel//lib/active_model/errors.rb#393
   def of_kind?(attribute, type = T.unsafe(nil)); end
 
   # source://activemodel//lib/active_model/errors.rb#100
   def size(*_arg0, **_arg1, &_arg2); end
 
-  # source://activemodel//lib/active_model/errors.rb#415
+  # source://activemodel//lib/active_model/errors.rb#416
   def to_a; end
 
-  # source://activemodel//lib/active_model/errors.rb#253
+  # source://activemodel//lib/active_model/errors.rb#254
   def to_hash(full_messages = T.unsafe(nil)); end
 
   # source://activemodel//lib/active_model/errors.rb#100
   def uniq!(*_arg0, **_arg1, &_arg2); end
 
-  # source://activemodel//lib/active_model/errors.rb#186
+  # source://activemodel//lib/active_model/errors.rb#187
   def where(attribute, type = T.unsafe(nil), **options); end
 
   private
@@ -1455,11 +1458,11 @@ class ActiveModel::Errors
   # source://activemodel//lib/active_model/errors.rb#119
   def initialize_dup(other); end
 
-  # source://activemodel//lib/active_model/errors.rb#487
+  # source://activemodel//lib/active_model/errors.rb#488
   def normalize_arguments(attribute, type, **options); end
 end
 
-# source://activemodel//lib/active_model/errors.rb#262
+# source://activemodel//lib/active_model/errors.rb#263
 ActiveModel::Errors::EMPTY_ARRAY = T.let(T.unsafe(nil), Array)
 
 # source://activemodel//lib/active_model/forbidden_attributes_protection.rb#18
@@ -1872,6 +1875,7 @@ end
 
 # source://activemodel//lib/active_model/attribute_mutation_tracker.rb#156
 class ActiveModel::NullMutationTracker
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 
@@ -1910,7 +1914,7 @@ class ActiveModel::NullMutationTracker
   end
 end
 
-# source://activemodel//lib/active_model/errors.rb#520
+# source://activemodel//lib/active_model/errors.rb#521
 class ActiveModel::RangeError < ::RangeError; end
 
 # source://activemodel//lib/active_model/secure_password.rb#6
@@ -1949,20 +1953,20 @@ ActiveModel::SecurePassword::MAX_PASSWORD_LENGTH_ALLOWED = T.let(T.unsafe(nil), 
 # source://activemodel//lib/active_model/serialization.rb#69
 module ActiveModel::Serialization
   # source://activemodel//lib/active_model/serialization.rb#167
-  def read_attribute_for_serialization(*_arg0); end
+  def read_attribute_for_serialization(key); end
 
   # source://activemodel//lib/active_model/serialization.rb#125
   def serializable_hash(options = T.unsafe(nil)); end
 
   private
 
-  # source://activemodel//lib/active_model/serialization.rb#170
+  # source://activemodel//lib/active_model/serialization.rb#172
   def attribute_names_for_serialization; end
 
-  # source://activemodel//lib/active_model/serialization.rb#184
+  # source://activemodel//lib/active_model/serialization.rb#186
   def serializable_add_includes(options = T.unsafe(nil)); end
 
-  # source://activemodel//lib/active_model/serialization.rb#174
+  # source://activemodel//lib/active_model/serialization.rb#176
   def serializable_attributes(attribute_names); end
 end
 
@@ -1998,7 +2002,7 @@ module ActiveModel::Serializers::JSON
   end
 end
 
-# source://activemodel//lib/active_model/errors.rb#514
+# source://activemodel//lib/active_model/errors.rb#515
 class ActiveModel::StrictValidationFailed < ::StandardError; end
 
 # source://activemodel//lib/active_model/translation.rb#22
@@ -2154,30 +2158,30 @@ end
 # source://activemodel//lib/active_model/type/date.rb#51
 ActiveModel::Type::Date::ISO_DATE = T.let(T.unsafe(nil), Regexp)
 
-# source://activemodel//lib/active_model/type/date_time.rb#42
+# source://activemodel//lib/active_model/type/date_time.rb#39
 class ActiveModel::Type::DateTime < ::ActiveModel::Type::Value
   include ::ActiveModel::Type::Helpers::Timezone
   include ::ActiveModel::Type::Helpers::AcceptsMultiparameterTime::InstanceMethods
   include ::ActiveModel::Type::Helpers::TimeValue
 
-  # source://activemodel//lib/active_model/type/date_time.rb#53
+  # source://activemodel//lib/active_model/type/date_time.rb#50
   def mutable?; end
 
-  # source://activemodel//lib/active_model/type/date_time.rb#49
+  # source://activemodel//lib/active_model/type/date_time.rb#46
   def type; end
 
   private
 
-  # source://activemodel//lib/active_model/type/date_time.rb#62
+  # source://activemodel//lib/active_model/type/date_time.rb#59
   def cast_value(value); end
 
-  # source://activemodel//lib/active_model/type/date_time.rb#75
+  # source://activemodel//lib/active_model/type/date_time.rb#72
   def fallback_string_to_time(string); end
 
-  # source://activemodel//lib/active_model/type/date_time.rb#71
+  # source://activemodel//lib/active_model/type/date_time.rb#68
   def microseconds(time); end
 
-  # source://activemodel//lib/active_model/type/date_time.rb#87
+  # source://activemodel//lib/active_model/type/date_time.rb#84
   def value_from_multiparameter_assignment(values_hash); end
 end
 
@@ -2383,16 +2387,16 @@ class ActiveModel::Type::Integer < ::ActiveModel::Type::Value
 
   private
 
-  # source://activemodel//lib/active_model/type/integer.rb#124
+  # source://activemodel//lib/active_model/type/integer.rb#132
   def _limit; end
 
   # source://activemodel//lib/active_model/type/integer.rb#112
   def cast_value(value); end
 
-  # source://activemodel//lib/active_model/type/integer.rb#116
+  # source://activemodel//lib/active_model/type/integer.rb#124
   def max_value; end
 
-  # source://activemodel//lib/active_model/type/integer.rb#120
+  # source://activemodel//lib/active_model/type/integer.rb#128
   def min_value; end
 
   # source://activemodel//lib/active_model/type/integer.rb#104
@@ -2572,15 +2576,15 @@ class ActiveModel::Type::Value
   def cast_value(value); end
 end
 
-# source://activemodel//lib/active_model/errors.rb#535
+# source://activemodel//lib/active_model/errors.rb#536
 class ActiveModel::UnknownAttributeError < ::NoMethodError
-  # source://activemodel//lib/active_model/errors.rb#538
+  # source://activemodel//lib/active_model/errors.rb#539
   def initialize(record, attribute); end
 
-  # source://activemodel//lib/active_model/errors.rb#536
+  # source://activemodel//lib/active_model/errors.rb#537
   def attribute; end
 
-  # source://activemodel//lib/active_model/errors.rb#536
+  # source://activemodel//lib/active_model/errors.rb#537
   def record; end
 end
 
@@ -2602,21 +2606,21 @@ ActiveModel::VERSION::STRING = T.let(T.unsafe(nil), String)
 # source://activemodel//lib/active_model/gem_version.rb#12
 ActiveModel::VERSION::TINY = T.let(T.unsafe(nil), Integer)
 
-# source://activemodel//lib/active_model/validations.rb#491
+# source://activemodel//lib/active_model/validations.rb#493
 class ActiveModel::ValidationContext
-  # source://activemodel//lib/active_model/validations.rb#492
+  # source://activemodel//lib/active_model/validations.rb#494
   def context; end
 
-  # source://activemodel//lib/active_model/validations.rb#492
+  # source://activemodel//lib/active_model/validations.rb#494
   def context=(_arg0); end
 end
 
-# source://activemodel//lib/active_model/validations.rb#481
+# source://activemodel//lib/active_model/validations.rb#483
 class ActiveModel::ValidationError < ::StandardError
-  # source://activemodel//lib/active_model/validations.rb#484
+  # source://activemodel//lib/active_model/validations.rb#486
   def initialize(model); end
 
-  # source://activemodel//lib/active_model/validations.rb#482
+  # source://activemodel//lib/active_model/validations.rb#484
   def model; end
 end
 
@@ -2645,7 +2649,7 @@ module ActiveModel::Validations
   def invalid?(context = T.unsafe(nil)); end
 
   # source://activemodel//lib/active_model/validations.rb#439
-  def read_attribute_for_validation(*_arg0); end
+  def read_attribute_for_validation(key); end
 
   # source://activemodel//lib/active_model/validations.rb#363
   def valid?(context = T.unsafe(nil)); end
@@ -2659,27 +2663,27 @@ module ActiveModel::Validations
   # source://activemodel//lib/active_model/validations/with.rb#144
   def validates_with(*args, &block); end
 
-  # source://activemodel//lib/active_model/validations.rb#442
+  # source://activemodel//lib/active_model/validations.rb#444
   def validation_context; end
 
   private
 
-  # source://activemodel//lib/active_model/validations.rb#451
+  # source://activemodel//lib/active_model/validations.rb#453
   def context_for_validation; end
 
-  # source://activemodel//lib/active_model/validations.rb#455
+  # source://activemodel//lib/active_model/validations.rb#457
   def init_internals; end
 
   # source://activemodel//lib/active_model/validations.rb#312
   def initialize_dup(other); end
 
-  # source://activemodel//lib/active_model/validations.rb#466
+  # source://activemodel//lib/active_model/validations.rb#468
   def raise_validation_error; end
 
-  # source://activemodel//lib/active_model/validations.rb#461
+  # source://activemodel//lib/active_model/validations.rb#463
   def run_validations!; end
 
-  # source://activemodel//lib/active_model/validations.rb#447
+  # source://activemodel//lib/active_model/validations.rb#449
   def validation_context=(context); end
 
   module GeneratedClassMethods
