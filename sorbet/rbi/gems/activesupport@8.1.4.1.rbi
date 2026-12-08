@@ -238,10 +238,10 @@ class ActiveSupport::BacktraceCleaner
   # source://activesupport//lib/active_support/backtrace_cleaner.rb#57
   def filter(backtrace, kind = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/backtrace_cleaner.rb#94
+  # source://activesupport//lib/active_support/backtrace_cleaner.rb#129
   def first_clean_frame(kind = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/backtrace_cleaner.rb#113
+  # source://activesupport//lib/active_support/backtrace_cleaner.rb#141
   def first_clean_location(kind = T.unsafe(nil)); end
 
   # source://activesupport//lib/active_support/backtrace_cleaner.rb#177
@@ -608,86 +608,86 @@ class ActiveSupport::Cache::Entry
   end
 end
 
-# source://activesupport//lib/active_support/cache/file_store.rb#12
+# source://activesupport//lib/active_support/cache/file_store.rb#13
 class ActiveSupport::Cache::FileStore < ::ActiveSupport::Cache::Store
-  # source://activesupport//lib/active_support/cache/file_store.rb#20
+  # source://activesupport//lib/active_support/cache/file_store.rb#21
   def initialize(cache_path, **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#13
+  # source://activesupport//lib/active_support/cache/file_store.rb#14
   def cache_path; end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#40
+  # source://activesupport//lib/active_support/cache/file_store.rb#41
   def cleanup(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#33
+  # source://activesupport//lib/active_support/cache/file_store.rb#34
   def clear(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#80
+  # source://activesupport//lib/active_support/cache/file_store.rb#81
   def decrement(name, amount = T.unsafe(nil), **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#89
+  # source://activesupport//lib/active_support/cache/file_store.rb#90
   def delete_matched(matcher, options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#60
+  # source://activesupport//lib/active_support/cache/file_store.rb#61
   def increment(name, amount = T.unsafe(nil), **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#101
+  # source://activesupport//lib/active_support/cache/file_store.rb#102
   def inspect; end
 
   private
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#195
+  # source://activesupport//lib/active_support/cache/file_store.rb#196
   def delete_empty_directories(dir); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#131
+  # source://activesupport//lib/active_support/cache/file_store.rb#132
   def delete_entry(key, **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#204
+  # source://activesupport//lib/active_support/cache/file_store.rb#205
   def ensure_cache_path(path); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#189
+  # source://activesupport//lib/active_support/cache/file_store.rb#190
   def file_path_key(path); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#148
+  # source://activesupport//lib/active_support/cache/file_store.rb#149
   def lock_file(file_name, &block); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#222
+  # source://activesupport//lib/active_support/cache/file_store.rb#223
   def modify_value(name, amount, options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#162
+  # source://activesupport//lib/active_support/cache/file_store.rb#163
   def normalize_key(key, options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#106
+  # source://activesupport//lib/active_support/cache/file_store.rb#107
   def read_entry(key, **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#113
+  # source://activesupport//lib/active_support/cache/file_store.rb#114
   def read_serialized_entry(key, **_arg1); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#208
+  # source://activesupport//lib/active_support/cache/file_store.rb#209
   def search_dir(dir, &callback); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#120
+  # source://activesupport//lib/active_support/cache/file_store.rb#121
   def write_entry(key, entry, **options); end
 
-  # source://activesupport//lib/active_support/cache/file_store.rb#124
+  # source://activesupport//lib/active_support/cache/file_store.rb#125
   def write_serialized_entry(key, payload, **options); end
 
   class << self
-    # source://activesupport//lib/active_support/cache/file_store.rb#26
+    # source://activesupport//lib/active_support/cache/file_store.rb#27
     def supports_cache_versioning?; end
   end
 end
 
-# source://activesupport//lib/active_support/cache/file_store.rb#15
+# source://activesupport//lib/active_support/cache/file_store.rb#16
 ActiveSupport::Cache::FileStore::DIR_FORMATTER = T.let(T.unsafe(nil), String)
 
-# source://activesupport//lib/active_support/cache/file_store.rb#16
+# source://activesupport//lib/active_support/cache/file_store.rb#17
 ActiveSupport::Cache::FileStore::FILENAME_MAX_SIZE = T.let(T.unsafe(nil), Integer)
 
-# source://activesupport//lib/active_support/cache/file_store.rb#17
+# source://activesupport//lib/active_support/cache/file_store.rb#18
 ActiveSupport::Cache::FileStore::FILEPATH_MAX_SIZE = T.let(T.unsafe(nil), Integer)
 
-# source://activesupport//lib/active_support/cache/file_store.rb#18
+# source://activesupport//lib/active_support/cache/file_store.rb#19
 ActiveSupport::Cache::FileStore::GITKEEP_FILES = T.let(T.unsafe(nil), Array)
 
 # source://activesupport//lib/active_support/cache/memory_store.rb#28
@@ -1759,7 +1759,7 @@ module ActiveSupport::CompareWithRange
   # source://activesupport//lib/active_support/core_ext/range/compare_range.rb#16
   def ===(value); end
 
-  # source://activesupport//lib/active_support/core_ext/range/compare_range.rb#41
+  # source://activesupport//lib/active_support/core_ext/range/compare_range.rb#35
   def include?(value); end
 end
 
@@ -3181,7 +3181,7 @@ end
 # source://activesupport//lib/active_support/core_ext/enumerable.rb#25
 ActiveSupport::EnumerableCoreExt::SoleItemExpectedError = Enumerable::SoleItemExpectedError
 
-# source://activesupport//lib/active_support/environment_inquirer.rb#9
+# source://activesupport//lib/active_support/environment_inquirer.rb#7
 class ActiveSupport::EnvironmentInquirer < ::ActiveSupport::StringInquirer
   # source://activesupport//lib/active_support/environment_inquirer.rb#15
   def initialize(env); end
@@ -3698,7 +3698,7 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#197
   def assoc(key); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#390
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#391
   def compact; end
 
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#334
@@ -3728,6 +3728,9 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#267
   def fetch_values(*indices, &block); end
 
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#341
+  def filter(*args, &block); end
+
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#172
   def has_key?(key); end
 
@@ -3755,7 +3758,7 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#89
   def regular_writer(_arg0, _arg1); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#342
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#343
   def reject(*args, &block); end
 
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#312
@@ -3770,10 +3773,10 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#337
   def select(*args, &block); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#380
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#381
   def slice(*keys); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#385
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#386
   def slice!(*keys); end
 
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#115
@@ -3782,7 +3785,7 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#332
   def symbolize_keys; end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#395
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#396
   def to_hash; end
 
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#333
@@ -3791,16 +3794,16 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#335
   def to_options!; end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#401
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#402
   def to_proc; end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#354
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#355
   def transform_keys(hash = T.unsafe(nil), &block); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#366
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#367
   def transform_keys!(hash = T.unsafe(nil), &block); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#347
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#348
   def transform_values(&block); end
 
   # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#148
@@ -3823,22 +3826,22 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
 
   private
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#406
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#407
   def cast(other); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#410
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#411
   def convert_key(key); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#414
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#415
   def convert_value(value, conversion: T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#427
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#428
   def convert_value_to_hash(value); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#438
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#439
   def copy_defaults(target); end
 
-  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#447
+  # source://activesupport//lib/active_support/hash_with_indifferent_access.rb#448
   def update_with_single_argument(other_hash, block); end
 
   class << self
@@ -3847,7 +3850,7 @@ class ActiveSupport::HashWithIndifferentAccess < ::Hash
   end
 end
 
-# source://activesupport//lib/active_support/hash_with_indifferent_access.rb#352
+# source://activesupport//lib/active_support/hash_with_indifferent_access.rb#353
 ActiveSupport::HashWithIndifferentAccess::NOT_GIVEN = T.let(T.unsafe(nil), Object)
 
 # source://activesupport//lib/active_support/html_safe_translation.rb#4
@@ -3906,13 +3909,13 @@ module ActiveSupport::Inflector
   # source://activesupport//lib/active_support/inflector/inflections.rb#283
   def inflections(locale = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/inflector/methods.rb#334
+  # source://activesupport//lib/active_support/inflector/methods.rb#335
   def ordinal(number); end
 
-  # source://activesupport//lib/active_support/inflector/methods.rb#347
+  # source://activesupport//lib/active_support/inflector/methods.rb#348
   def ordinalize(number); end
 
-  # source://activesupport//lib/active_support/inflector/transliterate.rb#123
+  # source://activesupport//lib/active_support/inflector/transliterate.rb#131
   def parameterize(string, separator: T.unsafe(nil), preserve_case: T.unsafe(nil), locale: T.unsafe(nil)); end
 
   # source://activesupport//lib/active_support/inflector/methods.rb#33
@@ -3941,11 +3944,8 @@ module ActiveSupport::Inflector
 
   private
 
-  # source://activesupport//lib/active_support/inflector/methods.rb#376
+  # source://activesupport//lib/active_support/inflector/methods.rb#360
   def apply_inflections(word, rules, locale = T.unsafe(nil)); end
-
-  # source://activesupport//lib/active_support/inflector/methods.rb#357
-  def const_regexp(camel_cased_word); end
 end
 
 # source://activesupport//lib/active_support/inflector/transliterate.rb#8
@@ -4147,15 +4147,15 @@ module ActiveSupport::JSON
     # source://activesupport//lib/active_support/json/encoding.rb#47
     def encode(value, options = T.unsafe(nil)); end
 
-    # source://activesupport//lib/active_support/json/decoding.rb#33
+    # source://activesupport//lib/active_support/json/decoding.rb#37
     def load(json, options = T.unsafe(nil)); end
 
-    # source://activesupport//lib/active_support/json/decoding.rb#45
+    # source://activesupport//lib/active_support/json/decoding.rb#49
     def parse_error; end
 
     private
 
-    # source://activesupport//lib/active_support/json/decoding.rb#50
+    # source://activesupport//lib/active_support/json/decoding.rb#54
     def convert_dates_from(data); end
   end
 end
@@ -4169,40 +4169,40 @@ ActiveSupport::JSON::DATE_REGEX = T.let(T.unsafe(nil), Regexp)
 # source://activesupport//lib/active_support/json/encoding.rb#59
 module ActiveSupport::JSON::Encoding
   class << self
-    # source://activesupport//lib/active_support/json/encoding.rb#241
+    # source://activesupport//lib/active_support/json/encoding.rb#251
     def encode_without_escape(value); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#237
+    # source://activesupport//lib/active_support/json/encoding.rb#247
     def encode_without_options(value); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#214
+    # source://activesupport//lib/active_support/json/encoding.rb#224
     def escape_html_entities_in_json; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#214
+    # source://activesupport//lib/active_support/json/encoding.rb#224
     def escape_html_entities_in_json=(_arg0); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#221
+    # source://activesupport//lib/active_support/json/encoding.rb#231
     def escape_js_separators_in_json; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#221
+    # source://activesupport//lib/active_support/json/encoding.rb#231
     def escape_js_separators_in_json=(_arg0); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#229
+    # source://activesupport//lib/active_support/json/encoding.rb#239
     def json_encoder; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#231
+    # source://activesupport//lib/active_support/json/encoding.rb#241
     def json_encoder=(encoder); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#225
+    # source://activesupport//lib/active_support/json/encoding.rb#235
     def time_precision; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#225
+    # source://activesupport//lib/active_support/json/encoding.rb#235
     def time_precision=(_arg0); end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#210
+    # source://activesupport//lib/active_support/json/encoding.rb#220
     def use_standard_json_time_format; end
 
-    # source://activesupport//lib/active_support/json/encoding.rb#210
+    # source://activesupport//lib/active_support/json/encoding.rb#220
     def use_standard_json_time_format=(_arg0); end
   end
 end
@@ -4218,10 +4218,10 @@ ActiveSupport::JSON::Encoding::HTML_ENTITIES_REGEX = T.let(T.unsafe(nil), Regexp
 
 # source://activesupport//lib/active_support/json/encoding.rb#150
 class ActiveSupport::JSON::Encoding::JSONGemCoderEncoder
-  # source://activesupport//lib/active_support/json/encoding.rb#173
+  # source://activesupport//lib/active_support/json/encoding.rb#183
   def initialize(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/json/encoding.rb#185
+  # source://activesupport//lib/active_support/json/encoding.rb#195
   def encode(value); end
 end
 
@@ -5578,10 +5578,10 @@ end
 
 # source://activesupport//lib/active_support/number_helper/number_converter.rb#12
 class ActiveSupport::NumberHelper::NumberConverter
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#124
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#127
   def initialize(number, options); end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#130
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#133
   def execute; end
 
   # source://activesupport//lib/active_support/number_helper/number_converter.rb#14
@@ -5610,32 +5610,32 @@ class ActiveSupport::NumberHelper::NumberConverter
 
   private
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#149
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#152
   def default_format_options; end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#174
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#177
   def default_value(key); end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#145
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#148
   def format_options; end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#155
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#158
   def i18n_format_options; end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#141
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#144
   def options; end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#170
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#173
   def translate_in_locale(key, **i18n_options); end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#166
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#169
   def translate_number_value_with_default(key, **i18n_options); end
 
-  # source://activesupport//lib/active_support/number_helper/number_converter.rb#178
+  # source://activesupport//lib/active_support/number_helper/number_converter.rb#181
   def valid_bigdecimal; end
 
   class << self
-    # source://activesupport//lib/active_support/number_helper/number_converter.rb#120
+    # source://activesupport//lib/active_support/number_helper/number_converter.rb#123
     def convert(number, options); end
 
     # source://activesupport//lib/active_support/number_helper/number_converter.rb#14
@@ -5701,15 +5701,15 @@ end
 
 # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#7
 class ActiveSupport::NumberHelper::NumberToDelimitedConverter < ::ActiveSupport::NumberHelper::NumberConverter
-  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#12
+  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#10
   def convert; end
 
   private
 
-  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#40
+  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#39
   def delimiter_pattern; end
 
-  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#17
+  # source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#15
   def parts; end
 
   class << self
@@ -5722,9 +5722,6 @@ class ActiveSupport::NumberHelper::NumberToDelimitedConverter < ::ActiveSupport:
     def __class_attr_validate_float=(new_value); end
   end
 end
-
-# source://activesupport//lib/active_support/number_helper/number_to_delimited_converter.rb#10
-ActiveSupport::NumberHelper::NumberToDelimitedConverter::DEFAULT_DELIMITER_REGEX = T.let(T.unsafe(nil), Regexp)
 
 # source://activesupport//lib/active_support/number_helper/number_to_human_converter.rb#7
 class ActiveSupport::NumberHelper::NumberToHumanConverter < ::ActiveSupport::NumberHelper::NumberConverter
@@ -5845,20 +5842,17 @@ class ActiveSupport::NumberHelper::NumberToPhoneConverter < ::ActiveSupport::Num
   # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#31
   def convert_without_area_code(number); end
 
-  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#47
+  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#43
   def country_code(code); end
 
-  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#43
+  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#39
   def delimiter; end
 
-  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#51
+  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#47
   def phone_ext(ext); end
 
-  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#55
+  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#51
   def regexp_pattern(default_pattern); end
-
-  # source://activesupport//lib/active_support/number_helper/number_to_phone_converter.rb#39
-  def start_with_delimiter?(number); end
 end
 
 # source://activesupport//lib/active_support/number_helper/number_to_rounded_converter.rb#7
@@ -6477,17 +6471,17 @@ class ActiveSupport::SecureCompareRotator::InvalidMatch < ::StandardError; end
 module ActiveSupport::SecurityUtils
   private
 
-  # source://activesupport//lib/active_support/security_utils.rb#11
+  # source://activesupport//lib/active_support/security_utils.rb#10
   def fixed_length_secure_compare(a, b); end
 
-  # source://activesupport//lib/active_support/security_utils.rb#33
+  # source://activesupport//lib/active_support/security_utils.rb#32
   def secure_compare(a, b); end
 
   class << self
-    # source://activesupport//lib/active_support/security_utils.rb#25
+    # source://activesupport//lib/active_support/security_utils.rb#24
     def fixed_length_secure_compare(a, b); end
 
-    # source://activesupport//lib/active_support/security_utils.rb#36
+    # source://activesupport//lib/active_support/security_utils.rb#35
     def secure_compare(a, b); end
   end
 end
@@ -8283,9 +8277,6 @@ class BigDecimal < ::Numeric
 
   # source://activesupport//lib/active_support/core_ext/object/json.rb#134
   def as_json(options = T.unsafe(nil)); end
-
-  # source://activesupport//lib/active_support/core_ext/big_decimal/conversions.rb#8
-  def to_s(format = T.unsafe(nil)); end
 end
 
 # source://activesupport//lib/active_support/core_ext/class/attribute.rb#6
@@ -8687,7 +8678,7 @@ end
 class DateTime < ::Date
   include ::DateAndTime::Compatibility
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#208
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#209
   def <=>(other); end
 
   # source://activesupport//lib/active_support/core_ext/date_time/acts_like.rb#8
@@ -8699,49 +8690,49 @@ class DateTime < ::Date
   # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#82
   def advance(options); end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#109
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#110
   def ago(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/object/json.rb#221
   def as_json(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#127
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#128
   def at_beginning_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#149
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#150
   def at_beginning_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#161
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#162
   def at_beginning_of_minute; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#143
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#144
   def at_end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#155
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#156
   def at_end_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#167
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#168
   def at_end_of_minute; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#135
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#136
   def at_midday; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#137
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#138
   def at_middle_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#126
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#127
   def at_midnight; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#136
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#137
   def at_noon; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#122
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#123
   def beginning_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#146
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#147
   def beginning_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#158
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#159
   def beginning_of_minute; end
 
   # source://activesupport//lib/active_support/core_ext/date_time/blank.rb#11
@@ -8753,49 +8744,49 @@ class DateTime < ::Date
   # source://activesupport//lib/active_support/core_ext/date_time/conversions.rb#61
   def default_inspect; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#140
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#141
   def end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#152
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#153
   def end_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#164
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#165
   def end_of_minute; end
 
   # source://activesupport//lib/active_support/core_ext/date_time/conversions.rb#53
   def formatted_offset(colon = T.unsafe(nil), alternate_utc_string = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#192
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#193
   def getgm; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#178
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#179
   def getlocal(utc_offset = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#193
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#194
   def getutc; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#194
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#195
   def gmtime; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#119
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#120
   def in(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/date_time/conversions.rb#62
   def inspect; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#170
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#171
   def localtime(utc_offset = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#133
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#134
   def midday; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#130
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#131
   def middle_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#125
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#126
   def midnight; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#134
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#135
   def noon; end
 
   # source://activesupport//lib/active_support/core_ext/date_time/conversions.rb#96
@@ -8813,7 +8804,7 @@ class DateTime < ::Date
   # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#29
   def seconds_until_end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#116
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#117
   def since(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#36
@@ -8837,13 +8828,13 @@ class DateTime < ::Date
   # source://activesupport//lib/active_support/core_ext/date_time/conversions.rb#91
   def usec; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#184
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#185
   def utc; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#197
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#198
   def utc?; end
 
-  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#202
+  # source://activesupport//lib/active_support/core_ext/date_time/calculations.rb#203
   def utc_offset; end
 
   private
@@ -8905,15 +8896,7 @@ Digest::UUID::URL_NAMESPACE = T.let(T.unsafe(nil), String)
 # source://activesupport//lib/active_support/core_ext/digest/uuid.rb#11
 Digest::UUID::X500_NAMESPACE = T.let(T.unsafe(nil), String)
 
-module ERB::Escape
-  private
-
-  def html_escape(_arg0); end
-
-  class << self
-    def html_escape(_arg0); end
-  end
-end
+module ERB::Escape; end
 
 # source://activesupport//lib/active_support/core_ext/erb/util.rb#39
 module ERB::Util
@@ -9204,7 +9187,7 @@ class Hash
   end
 end
 
-# source://activesupport//lib/active_support/hash_with_indifferent_access.rb#464
+# source://activesupport//lib/active_support/hash_with_indifferent_access.rb#465
 HashWithIndifferentAccess = ActiveSupport::HashWithIndifferentAccess
 
 # source://activesupport//lib/active_support/i18n_railtie.rb#9
@@ -9321,16 +9304,7 @@ IO::Buffer::PAGE_SIZE = T.let(T.unsafe(nil), Integer)
 IO::Buffer::PRIVATE = T.let(T.unsafe(nil), Integer)
 IO::Buffer::READONLY = T.let(T.unsafe(nil), Integer)
 IO::Buffer::SHARED = T.let(T.unsafe(nil), Integer)
-
-class IO::ConsoleMode
-  def echo=(_arg0); end
-  def raw(*_arg0); end
-  def raw!(*_arg0); end
-
-  private
-
-  def initialize_copy(_arg0); end
-end
+class IO::ConsoleMode; end
 
 class IO::EAGAINWaitReadable < ::Errno::EAGAIN
   include ::IO::WaitReadable
@@ -9353,12 +9327,6 @@ IO::EWOULDBLOCKWaitWritable = IO::EAGAINWaitWritable
 IO::PRIORITY = T.let(T.unsafe(nil), Integer)
 IO::READABLE = T.let(T.unsafe(nil), Integer)
 IO::WRITABLE = T.let(T.unsafe(nil), Integer)
-
-# source://activesupport//lib/active_support/core_ext/object/json.rb#244
-class IPAddr
-  # source://activesupport//lib/active_support/core_ext/object/json.rb#245
-  def as_json(options = T.unsafe(nil)); end
-end
 
 # source://activesupport//lib/active_support/core_ext/integer/time.rb#6
 class Integer < ::Numeric
@@ -9797,13 +9765,13 @@ class Range
   # source://activesupport//lib/active_support/core_ext/object/json.rb#158
   def as_json(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/range/compare_range.rb#41
+  # source://activesupport//lib/active_support/core_ext/range/compare_range.rb#35
   def include?(value); end
 
   # source://activesupport//lib/active_support/core_ext/range/overlap.rb#39
   def overlaps?(_arg0); end
 
-  # source://activesupport//lib/active_support/core_ext/range/sole.rb#10
+  # source://activesupport//lib/active_support/core_ext/range/sole.rb#12
   def sole; end
 
   # source://activesupport//lib/active_support/core_ext/enumerable.rb#253
@@ -9948,10 +9916,10 @@ class String
   # source://activesupport//lib/active_support/core_ext/string/filters.rb#70
   def truncate(truncate_to, options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/string/filters.rb#101
+  # source://activesupport//lib/active_support/core_ext/string/filters.rb#103
   def truncate_bytes(truncate_to, omission: T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/string/filters.rb#142
+  # source://activesupport//lib/active_support/core_ext/string/filters.rb#144
   def truncate_words(words_count, options = T.unsafe(nil)); end
 
   # source://activesupport//lib/active_support/core_ext/string/inflections.rb#139
@@ -10010,166 +9978,166 @@ class Time
   include ::DateAndTime::Calculations
   include ::DateAndTime::Compatibility
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#298
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#302
   def +(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#308
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#312
   def -(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#338
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#342
   def <=>(other); end
 
   # source://activesupport//lib/active_support/core_ext/time/acts_like.rb#7
   def acts_like_time?; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#194
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#197
   def advance(options); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#220
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#224
   def ago(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/object/json.rb#201
   def as_json(options = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#236
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#240
   def at_beginning_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#263
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#267
   def at_beginning_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#279
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#283
   def at_beginning_of_minute; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#257
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#261
   def at_end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#273
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#277
   def at_end_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#288
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#292
   def at_end_of_minute; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#244
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#248
   def at_midday; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#246
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#250
   def at_middle_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#235
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#239
   def at_midnight; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#245
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#249
   def at_noon; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#231
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#235
   def beginning_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#260
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#264
   def beginning_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#276
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#280
   def beginning_of_minute; end
 
   # source://activesupport//lib/active_support/core_ext/object/blank.rb#192
   def blank?; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#123
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#126
   def change(options); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#322
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#326
   def compare_with_coercion(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#337
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#341
   def compare_without_coercion(_arg0); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#249
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#253
   def end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#266
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#270
   def end_of_hour; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#282
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#286
   def end_of_minute; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#348
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#352
   def eql?(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#342
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#346
   def eql_with_coercion(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#347
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#351
   def eql_without_coercion(_arg0); end
 
   # source://activesupport//lib/active_support/core_ext/time/conversions.rb#69
   def formatted_offset(colon = T.unsafe(nil), alternate_utc_string = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#228
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#232
   def in(seconds); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#242
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#246
   def midday; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#239
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#243
   def middle_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#234
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#238
   def midnight; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#313
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#317
   def minus_with_coercion(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#300
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#304
   def minus_with_duration(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#317
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#321
   def minus_without_coercion(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#307
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#311
   def minus_without_duration(_arg0); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#356
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#360
   def next_day(days = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#366
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#370
   def next_month(months = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#376
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#380
   def next_year(years = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#243
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#247
   def noon; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#290
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#294
   def plus_with_duration(other); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#297
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#301
   def plus_without_duration(_arg0); end
 
   # source://activesupport//lib/active_support/core_ext/object/blank.rb#196
   def present?; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#351
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#355
   def prev_day(days = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#361
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#365
   def prev_month(months = T.unsafe(nil)); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#371
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#375
   def prev_year(years = T.unsafe(nil)); end
 
   # source://activesupport//lib/active_support/core_ext/time/conversions.rb#74
-  def rfc3339(fraction_digits = T.unsafe(nil)); end
+  def rfc3339(*_arg0); end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#107
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#110
   def sec_fraction; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#91
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#94
   def seconds_since_midnight; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#100
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#103
   def seconds_until_end_of_day; end
 
-  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#225
+  # source://activesupport//lib/active_support/core_ext/time/calculations.rb#229
   def since(seconds); end
 
   # source://activesupport//lib/active_support/core_ext/time/conversions.rb#62
@@ -10182,25 +10150,25 @@ class Time
   def to_time; end
 
   class << self
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#18
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#19
     def ===(other); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#60
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#61
     def at(time_or_number, *args, **_arg2); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#45
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#46
     def at_with_coercion(time_or_number, *args, **_arg2); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#59
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#60
     def at_without_coercion(time, subsec = T.unsafe(nil), unit = T.unsafe(nil), in: T.unsafe(nil)); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#39
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#40
     def current; end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#24
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#25
     def days_in_month(month, year = T.unsafe(nil)); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#34
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#35
     def days_in_year(year = T.unsafe(nil)); end
 
     # source://activesupport//lib/active_support/core_ext/time/zones.rb#93
@@ -10209,7 +10177,7 @@ class Time
     # source://activesupport//lib/active_support/core_ext/time/zones.rb#81
     def find_zone!(time_zone); end
 
-    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#69
+    # source://activesupport//lib/active_support/core_ext/time/calculations.rb#72
     def rfc3339(str); end
 
     # source://activesupport//lib/active_support/core_ext/time/zones.rb#61
@@ -10229,7 +10197,7 @@ class Time
   end
 end
 
-# source://activesupport//lib/active_support/core_ext/time/calculations.rb#14
+# source://activesupport//lib/active_support/core_ext/time/calculations.rb#15
 Time::COMMON_YEAR_DAYS_IN_MONTH = T.let(T.unsafe(nil), Array)
 
 # source://activesupport//lib/active_support/core_ext/time/conversions.rb#8

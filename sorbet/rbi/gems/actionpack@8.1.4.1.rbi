@@ -2624,7 +2624,7 @@ class ActionController::InvalidCrossOriginRequest < ::ActionController::ActionCo
 # source://actionpack//lib/action_controller/metal/strong_parameters.rb#84
 class ActionController::InvalidParameterKey < ::ArgumentError; end
 
-# source://actionpack//lib/action_controller/metal/live.rb#91
+# source://actionpack//lib/action_controller/metal/live.rb#93
 module ActionController::Live
   extend ::ActiveSupport::Concern
   include GeneratedInstanceMethods
@@ -2632,30 +2632,30 @@ module ActionController::Live
   mixes_in_class_methods GeneratedClassMethods
   mixes_in_class_methods ::ActionController::Live::ClassMethods
 
-  # source://actionpack//lib/action_controller/metal/live.rb#413
+  # source://actionpack//lib/action_controller/metal/live.rb#423
   def clean_up_thread_locals(*args); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#94
+  # source://actionpack//lib/action_controller/metal/live.rb#96
   def live_streaming_excluded_keys; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#94
+  # source://actionpack//lib/action_controller/metal/live.rb#96
   def live_streaming_excluded_keys=(val); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#404
+  # source://actionpack//lib/action_controller/metal/live.rb#414
   def new_controller_thread; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#307
+  # source://actionpack//lib/action_controller/metal/live.rb#317
   def process(name); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#352
+  # source://actionpack//lib/action_controller/metal/live.rb#362
   def response_body=(body); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#382
+  # source://actionpack//lib/action_controller/metal/live.rb#392
   def send_stream(filename:, disposition: T.unsafe(nil), type: T.unsafe(nil)); end
 
   private
 
-  # source://actionpack//lib/action_controller/metal/live.rb#421
+  # source://actionpack//lib/action_controller/metal/live.rb#431
   def log_error(exception); end
 
   # source://actionpack//lib/action_controller/test_case.rb#34
@@ -2665,13 +2665,13 @@ module ActionController::Live
   def original_new_controller_thread; end
 
   class << self
-    # source://actionpack//lib/action_controller/metal/live.rb#94
+    # source://actionpack//lib/action_controller/metal/live.rb#96
     def live_streaming_excluded_keys; end
 
-    # source://actionpack//lib/action_controller/metal/live.rb#94
+    # source://actionpack//lib/action_controller/metal/live.rb#96
     def live_streaming_excluded_keys=(val); end
 
-    # source://actionpack//lib/action_controller/metal/live.rb#417
+    # source://actionpack//lib/action_controller/metal/live.rb#427
     def live_thread_pool_executor; end
   end
 
@@ -2684,95 +2684,95 @@ module ActionController::Live
   module GeneratedInstanceMethods; end
 end
 
-# source://actionpack//lib/action_controller/metal/live.rb#193
+# source://actionpack//lib/action_controller/metal/live.rb#195
 class ActionController::Live::Buffer < ::ActionDispatch::Response::Buffer
   include ::MonitorMixin
 
-  # source://actionpack//lib/action_controller/metal/live.rb#208
+  # source://actionpack//lib/action_controller/metal/live.rb#210
   def initialize(response); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#256
+  # source://actionpack//lib/action_controller/metal/live.rb#264
   def abort; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#275
+  # source://actionpack//lib/action_controller/metal/live.rb#285
   def call_on_error; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#244
+  # source://actionpack//lib/action_controller/metal/live.rb#252
   def close; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#267
+  # source://actionpack//lib/action_controller/metal/live.rb#277
   def connected?; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#206
+  # source://actionpack//lib/action_controller/metal/live.rb#208
   def ignore_disconnect; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#206
+  # source://actionpack//lib/action_controller/metal/live.rb#208
   def ignore_disconnect=(_arg0); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#271
+  # source://actionpack//lib/action_controller/metal/live.rb#281
   def on_error(&block); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#216
+  # source://actionpack//lib/action_controller/metal/live.rb#218
   def write(string); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#236
+  # source://actionpack//lib/action_controller/metal/live.rb#244
   def writeln(string); end
 
   private
 
-  # source://actionpack//lib/action_controller/metal/live.rb#286
+  # source://actionpack//lib/action_controller/metal/live.rb#296
   def build_queue(queue_size); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#280
+  # source://actionpack//lib/action_controller/metal/live.rb#290
   def each_chunk(&block); end
 
   class << self
-    # source://actionpack//lib/action_controller/metal/live.rb#197
+    # source://actionpack//lib/action_controller/metal/live.rb#199
     def queue_size; end
 
-    # source://actionpack//lib/action_controller/metal/live.rb#197
+    # source://actionpack//lib/action_controller/metal/live.rb#199
     def queue_size=(_arg0); end
   end
 end
 
-# source://actionpack//lib/action_controller/metal/live.rb#100
+# source://actionpack//lib/action_controller/metal/live.rb#102
 module ActionController::Live::ClassMethods
-  # source://actionpack//lib/action_controller/metal/live.rb#101
+  # source://actionpack//lib/action_controller/metal/live.rb#103
   def make_response!(request); end
 end
 
-# source://actionpack//lib/action_controller/metal/live.rb#190
+# source://actionpack//lib/action_controller/metal/live.rb#192
 class ActionController::Live::ClientDisconnected < ::RuntimeError; end
 
-# source://actionpack//lib/action_controller/metal/live.rb#291
+# source://actionpack//lib/action_controller/metal/live.rb#301
 class ActionController::Live::Response < ::ActionDispatch::Response
   private
 
-  # source://actionpack//lib/action_controller/metal/live.rb#293
+  # source://actionpack//lib/action_controller/metal/live.rb#303
   def before_committed; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#300
+  # source://actionpack//lib/action_controller/metal/live.rb#310
   def build_buffer(response, body); end
 end
 
-# source://actionpack//lib/action_controller/metal/live.rb#153
+# source://actionpack//lib/action_controller/metal/live.rb#155
 class ActionController::Live::SSE
-  # source://actionpack//lib/action_controller/metal/live.rb#156
+  # source://actionpack//lib/action_controller/metal/live.rb#158
   def initialize(stream, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#161
+  # source://actionpack//lib/action_controller/metal/live.rb#163
   def close; end
 
-  # source://actionpack//lib/action_controller/metal/live.rb#165
+  # source://actionpack//lib/action_controller/metal/live.rb#167
   def write(object, options = T.unsafe(nil)); end
 
   private
 
-  # source://actionpack//lib/action_controller/metal/live.rb#175
+  # source://actionpack//lib/action_controller/metal/live.rb#177
   def perform_write(json, options); end
 end
 
-# source://actionpack//lib/action_controller/metal/live.rb#154
+# source://actionpack//lib/action_controller/metal/live.rb#156
 ActionController::Live::SSE::PERMITTED_OPTIONS = T.let(T.unsafe(nil), Array)
 
 # source://actionpack//lib/action_controller/test_case.rb#184
@@ -3187,320 +3187,320 @@ end
 class ActionController::Parameters
   include ::ActiveSupport::DeepMergeable
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#287
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#286
   def initialize(parameters = T.unsafe(nil), logging_context = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#301
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#300
   def ==(other); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#797
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#805
   def [](key); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#803
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#811
   def []=(key, value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#263
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#262
   def always_permitted_parameters; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#263
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#262
   def always_permitted_parameters=(val); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def as_json(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#974
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#982
   def compact; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#980
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#988
   def compact!; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#986
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#994
   def compact_blank; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#992
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1000
   def compact_blank!; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#435
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#443
   def converted_arrays; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1092
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1100
   def deep_dup; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1027
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1035
   def deep_merge?(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#924
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#932
   def deep_transform_keys(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#933
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#941
   def deep_transform_keys!(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#942
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#950
   def delete(key, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#970
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#978
   def delete_if(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#841
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#849
   def dig(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#410
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#409
   def each(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
-  def each_key(*_arg0, **_arg1, &_arg2); end
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#424
+  def each_key(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#402
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#401
   def each_pair(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#414
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#413
   def each_value(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def empty?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1086
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1094
   def encode_with(coder); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#309
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#308
   def eql?(other); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#869
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#877
   def except(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def exclude?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#772
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#780
   def expect(*filters); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#786
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#794
   def expect!(*filters); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#879
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#887
   def extract!(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1110
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1118
   def extract_value(key, delimiter: T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#820
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#828
   def fetch(key, *args); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#253
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#252
   def has_key?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#997
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1005
   def has_value?(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#315
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#314
   def hash; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def include?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1068
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1076
   def init_with(coder); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1055
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1063
   def inspect; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#957
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#965
   def keep_if(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#254
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#253
   def key?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def keys(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#255
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#254
   def member?(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1011
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1019
   def merge(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1022
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1030
   def merge!(other_hash, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#668
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#676
   def permit(*filters); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#461
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#469
   def permit!; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#445
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#453
   def permitted?; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#961
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#969
   def reject(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#966
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#974
   def reject!(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#519
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#527
   def require(key); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#529
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#537
   def required(key); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1033
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1041
   def reverse_merge(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1042
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1050
   def reverse_merge!(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#948
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#956
   def select(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#953
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#961
   def select!(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#852
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#860
   def slice(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#858
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#866
   def slice!(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1051
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1059
   def stringify_keys; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#331
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#330
   def to_h(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#351
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#350
   def to_hash; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#384
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#383
   def to_param(*args); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#381
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#380
   def to_query(*args); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#250
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#249
   def to_s(*_arg0, **_arg1, &_arg2); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#395
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#394
   def to_unsafe_h; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#398
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#397
   def to_unsafe_hash; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#906
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#914
   def transform_keys(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#915
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#923
   def transform_keys!(&block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#889
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#897
   def transform_values; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#898
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#906
   def transform_values!; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1001
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1009
   def value?(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#424
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#432
   def values; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1005
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1013
   def values_at(*keys); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1038
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1046
   def with_defaults(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1046
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1054
   def with_defaults!(other_hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#872
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#880
   def without(*keys); end
 
   protected
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1123
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1131
   def each_nested_attribute; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1119
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1127
   def nested_attributes?; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1115
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1123
   def parameters; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1130
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1138
   def permit_filters(filters, on_unpermitted: T.unsafe(nil), explicit_arrays: T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1117
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1125
   def permitted=(_arg0); end
 
   private
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1192
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1200
   def _deep_transform_keys_in_object(object, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1211
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1219
   def _deep_transform_keys_in_object!(object, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1256
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1264
   def array_filter?(filter); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1172
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1180
   def convert_hashes_to_parameters(key, value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1156
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1164
   def convert_parameters_to_hashes(value, using, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1178
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1186
   def convert_value_to_parameters(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1261
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1269
   def each_array_element(object, filter, &block); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1349
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1357
   def hash_filter(params, filter, on_unpermitted: T.unsafe(nil), explicit_arrays: T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1434
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1442
   def initialize_copy(source); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1150
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1158
   def new_instance_with_inherited_permitted_status(hash); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1343
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1351
   def non_scalar?(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1417
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1425
   def permit_any_in_array(array); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1400
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1408
   def permit_any_in_parameters(params); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1379
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1387
   def permit_array_of_hashes(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1375
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1383
   def permit_array_of_scalars(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1385
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1393
   def permit_hash(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1395
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1403
   def permit_hash_or_array(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1361
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1369
   def permit_value(value, filter, on_unpermitted:, explicit_arrays:); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1314
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1322
   def permitted_scalar?(value); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1328
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1336
   def permitted_scalar_filter(params, permitted_key); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1232
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1240
   def specify_numeric_keys?(filter); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1286
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1294
   def unpermitted_keys(params); end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1272
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1280
   def unpermitted_parameters!(params, on_unpermitted: T.unsafe(nil)); end
 
   class << self
@@ -3510,16 +3510,16 @@ class ActionController::Parameters
     # source://actionpack//lib/action_controller/metal/strong_parameters.rb#165
     def action_on_unpermitted_parameters=(val); end
 
-    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#263
+    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#262
     def always_permitted_parameters; end
 
-    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#263
+    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#262
     def always_permitted_parameters=(val); end
 
-    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1059
+    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1067
     def hook_into_yaml_loading; end
 
-    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#266
+    # source://actionpack//lib/action_controller/metal/strong_parameters.rb#265
     def nested_attribute?(key, value); end
 
     # source://actionpack//lib/action_controller/metal/strong_parameters.rb#163
@@ -3530,13 +3530,13 @@ class ActionController::Parameters
   end
 end
 
-# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1347
+# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1355
 ActionController::Parameters::EMPTY_ARRAY = T.let(T.unsafe(nil), Array)
 
-# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1348
+# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1356
 ActionController::Parameters::EMPTY_HASH = T.let(T.unsafe(nil), Hash)
 
-# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1298
+# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1306
 ActionController::Parameters::PERMITTED_SCALAR_TYPES = T.let(T.unsafe(nil), Array)
 
 # source://actionpack//lib/action_controller/metal/params_wrapper.rb#83
@@ -3680,27 +3680,27 @@ module ActionController::Redirecting
   # source://actionpack//lib/action_controller/metal/redirecting.rb#150
   def redirect_to(options = T.unsafe(nil), response_options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#254
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#255
   def url_from(location); end
 
   private
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#260
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#261
   def _allow_other_host; end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#276
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#277
   def _enforce_open_redirect_protection(location, allow_other_host:); end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#317
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#318
   def _ensure_url_is_http_header_safe(url); end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#266
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#267
   def _extract_redirect_to_status(options, response_options); end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#327
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#328
   def _handle_path_relative_redirect(url); end
 
-  # source://actionpack//lib/action_controller/metal/redirecting.rb#304
+  # source://actionpack//lib/action_controller/metal/redirecting.rb#305
   def _url_host_allowed?(url); end
 
   class << self
@@ -3916,13 +3916,13 @@ module ActionController::Rendering
 
   private
 
-  # source://actionpack//lib/action_controller/metal/rendering.rb#233
+  # source://actionpack//lib/action_controller/metal/rendering.rb#240
   def _normalize_options(options); end
 
-  # source://actionpack//lib/action_controller/metal/rendering.rb#247
+  # source://actionpack//lib/action_controller/metal/rendering.rb#254
   def _normalize_text(options); end
 
-  # source://actionpack//lib/action_controller/metal/rendering.rb#256
+  # source://actionpack//lib/action_controller/metal/rendering.rb#263
   def _process_options(options); end
 
   # source://actionpack//lib/action_controller/metal/rendering.rb#202
@@ -4283,12 +4283,12 @@ module ActionController::Streaming
   def _render_template(options); end
 end
 
-# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1508
+# source://actionpack//lib/action_controller/metal/strong_parameters.rb#1516
 module ActionController::StrongParameters
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1511
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1519
   def params; end
 
-  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1526
+  # source://actionpack//lib/action_controller/metal/strong_parameters.rb#1534
   def params=(value); end
 end
 
@@ -4337,6 +4337,16 @@ class ActionController::StructuredEventSubscriber < ::ActiveSupport::StructuredE
 
   # source://actionpack//lib/action_controller/structured_event_subscriber.rb#100
   def fragment_cache(method_name, event); end
+
+  class << self
+    private
+
+    # source://actionpack//lib/action_controller/structured_event_subscriber.rb#81
+    def __class_attr_debug_methods; end
+
+    # source://actionpack//lib/action_controller/structured_event_subscriber.rb#81
+    def __class_attr_debug_methods=(new_value); end
+  end
 end
 
 # source://actionpack//lib/action_controller/structured_event_subscriber.rb#5
@@ -5206,46 +5216,49 @@ ActionDispatch::ContentSecurityPolicy::Request::POLICY_REPORT_ONLY = T.let(T.uns
 
 # source://actionpack//lib/action_dispatch/middleware/cookies.rb#195
 class ActionDispatch::Cookies
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#702
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#717
   def initialize(app); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#706
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#721
   def call(env); end
 end
 
 # source://actionpack//lib/action_dispatch/middleware/cookies.rb#201
 ActionDispatch::Cookies::AUTHENTICATED_ENCRYPTED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#506
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#514
 class ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::ChainedCookieJars
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#509
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#517
   def initialize(parent_jar); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#513
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#521
   def [](name); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#525
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#533
   def []=(name, options); end
+
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#544
+  def upgraded(name); end
 
   protected
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#537
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#549
   def request; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#555
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#567
   def commit(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#548
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#560
   def cookie_metadata(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#540
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#552
   def expiry_options(options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#554
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#566
   def parse(name, data, purpose: T.unsafe(nil)); end
 end
 
@@ -5298,79 +5311,82 @@ class ActionDispatch::Cookies::CookieJar
   # source://actionpack//lib/action_dispatch/middleware/cookies.rb#324
   def initialize(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#345
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#346
   def [](name); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#379
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#380
   def []=(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#441
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#449
   def always_write_cookie; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#441
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#449
   def always_write_cookie=(val); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#425
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#427
   def clear(options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#334
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#335
   def commit!; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#332
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#333
   def committed?; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#404
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#406
   def delete(name, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#418
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#420
   def deleted?(name, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#340
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#341
   def each(&block); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#349
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#350
   def fetch(name, *args, &block); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#356
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#357
   def has_key?(name); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#353
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#354
   def key?(name); end
 
   # source://actionpack//lib/action_dispatch/middleware/cookies.rb#322
   def request; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#359
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#360
   def to_hash(*_arg0); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#373
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#374
   def to_header; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#361
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#362
   def update(other_hash); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#366
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#367
   def update_cookies_from_jar; end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#429
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#431
+  def upgraded(name); end
+
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#435
   def write(response); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#444
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#452
   def escape(string); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#452
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#460
   def handle_options(options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#448
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#456
   def write_cookie?(cookie); end
 
   class << self
-    # source://actionpack//lib/action_dispatch/middleware/cookies.rb#441
+    # source://actionpack//lib/action_dispatch/middleware/cookies.rb#449
     def always_write_cookie; end
 
-    # source://actionpack//lib/action_dispatch/middleware/cookies.rb#441
+    # source://actionpack//lib/action_dispatch/middleware/cookies.rb#449
     def always_write_cookie=(val); end
 
     # source://actionpack//lib/action_dispatch/middleware/cookies.rb#316
@@ -5390,19 +5406,19 @@ ActionDispatch::Cookies::ENCRYPTED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 # source://actionpack//lib/action_dispatch/middleware/cookies.rb#200
 ActionDispatch::Cookies::ENCRYPTED_SIGNED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#650
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#665
 class ActionDispatch::Cookies::EncryptedKeyRotatingCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::SerializedCookieJars
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#653
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#668
   def initialize(parent_jar); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#695
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#710
   def commit(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#687
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#702
   def parse(name, encrypted_message, purpose: T.unsafe(nil)); end
 end
 
@@ -5415,11 +5431,11 @@ ActionDispatch::Cookies::HTTP_HEADER = T.let(T.unsafe(nil), String)
 # source://actionpack//lib/action_dispatch/middleware/cookies.rb#213
 ActionDispatch::Cookies::MAX_COOKIE_SIZE = T.let(T.unsafe(nil), Integer)
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#558
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#570
 class ActionDispatch::Cookies::PermanentCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#560
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#572
   def commit(name, options); end
 end
 
@@ -5432,47 +5448,47 @@ ActionDispatch::Cookies::SIGNED_COOKIE_DIGEST = T.let(T.unsafe(nil), String)
 # source://actionpack//lib/action_dispatch/middleware/cookies.rb#198
 ActionDispatch::Cookies::SIGNED_COOKIE_SALT = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#565
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#577
 module ActionDispatch::Cookies::SerializedCookieJars
   protected
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#569
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#581
   def digest; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#612
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#627
   def check_for_overflow!(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#608
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#623
   def commit(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#594
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#606
   def parse(name, dumped, force_reserialize: T.unsafe(nil), **_arg3); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#588
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#600
   def reserialize?(dumped); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#574
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#586
   def serializer; end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#566
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#578
 ActionDispatch::Cookies::SerializedCookieJars::SERIALIZER = ActiveSupport::MessageEncryptor::NullSerializer
 
-# source://actionpack//lib/action_dispatch/middleware/cookies.rb#621
+# source://actionpack//lib/action_dispatch/middleware/cookies.rb#636
 class ActionDispatch::Cookies::SignedKeyRotatingCookieJar < ::ActionDispatch::Cookies::AbstractCookieJar
   include ::ActionDispatch::Cookies::SerializedCookieJars
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#624
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#639
   def initialize(parent_jar); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#643
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#658
   def commit(name, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#637
+  # source://actionpack//lib/action_dispatch/middleware/cookies.rb#652
   def parse(name, signed_message, purpose: T.unsafe(nil)); end
 end
 
@@ -5986,48 +6002,48 @@ end
 
 # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#22
 class ActionDispatch::HostAuthorization
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#127
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#128
   def initialize(app, hosts, exclude: T.unsafe(nil), response_app: T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#135
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#136
   def call(env); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#151
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#152
   def blocked_hosts(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#163
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#164
   def excluded?(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#167
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#168
   def mark_as_authorized(request); end
 end
 
 # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#23
 ActionDispatch::HostAuthorization::ALLOWED_HOSTS_IN_DEVELOPMENT = T.let(T.unsafe(nil), Array)
 
-# source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#88
+# source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#89
 class ActionDispatch::HostAuthorization::DefaultResponseApp
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#91
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#92
   def call(env); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#122
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#123
   def available_logger(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#114
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#115
   def log_error(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#107
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#108
   def response(format, body); end
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#100
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#101
   def response_body(request); end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#89
+# source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#90
 ActionDispatch::HostAuthorization::DefaultResponseApp::RESPONSE_STATUS = T.let(T.unsafe(nil), Integer)
 
 # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#26
@@ -6055,7 +6071,7 @@ class ActionDispatch::HostAuthorization::Permissions
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#83
+  # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#84
   def extract_hostname(host); end
 
   # source://actionpack//lib/action_dispatch/middleware/host_authorization.rb#61
@@ -6084,25 +6100,25 @@ module ActionDispatch::Http::Cache; end
 
 # source://actionpack//lib/action_dispatch/http/cache.rb#8
 module ActionDispatch::Http::Cache::Request
-  # source://actionpack//lib/action_dispatch/http/cache.rb#67
+  # source://actionpack//lib/action_dispatch/http/cache.rb#71
   def cache_control_directives; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#32
+  # source://actionpack//lib/action_dispatch/http/cache.rb#36
   def etag_matches?(etag); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#45
+  # source://actionpack//lib/action_dispatch/http/cache.rb#49
   def fresh?(response); end
 
   # source://actionpack//lib/action_dispatch/http/cache.rb#14
   def if_modified_since; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#20
+  # source://actionpack//lib/action_dispatch/http/cache.rb#24
   def if_none_match; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#24
+  # source://actionpack//lib/action_dispatch/http/cache.rb#28
   def if_none_match_etags; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#28
+  # source://actionpack//lib/action_dispatch/http/cache.rb#32
   def not_modified?(modified_at); end
 
   # source://actionpack//lib/action_dispatch/http/cache.rb#12
@@ -6120,44 +6136,44 @@ module ActionDispatch::Http::Cache::Request
   end
 end
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#74
+# source://actionpack//lib/action_dispatch/http/cache.rb#78
 class ActionDispatch::Http::Cache::Request::CacheControlDirectives
-  # source://actionpack//lib/action_dispatch/http/cache.rb#75
+  # source://actionpack//lib/action_dispatch/http/cache.rb#79
   def initialize(cache_control_header); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#118
+  # source://actionpack//lib/action_dispatch/http/cache.rb#122
   def max_age; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#124
+  # source://actionpack//lib/action_dispatch/http/cache.rb#128
   def max_stale; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#127
+  # source://actionpack//lib/action_dispatch/http/cache.rb#131
   def max_stale?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#132
+  # source://actionpack//lib/action_dispatch/http/cache.rb#136
   def max_stale_unlimited?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#139
+  # source://actionpack//lib/action_dispatch/http/cache.rb#143
   def min_fresh; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#98
+  # source://actionpack//lib/action_dispatch/http/cache.rb#102
   def no_cache?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#105
+  # source://actionpack//lib/action_dispatch/http/cache.rb#109
   def no_store?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#111
+  # source://actionpack//lib/action_dispatch/http/cache.rb#115
   def no_transform?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#91
+  # source://actionpack//lib/action_dispatch/http/cache.rb#95
   def only_if_cached?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#144
+  # source://actionpack//lib/action_dispatch/http/cache.rb#148
   def stale_if_error; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#147
+  # source://actionpack//lib/action_dispatch/http/cache.rb#151
   def parse_directives(header_value); end
 end
 
@@ -6167,102 +6183,102 @@ ActionDispatch::Http::Cache::Request::HTTP_IF_MODIFIED_SINCE = T.let(T.unsafe(ni
 # source://actionpack//lib/action_dispatch/http/cache.rb#10
 ActionDispatch::Http::Cache::Request::HTTP_IF_NONE_MATCH = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#176
+# source://actionpack//lib/action_dispatch/http/cache.rb#180
 module ActionDispatch::Http::Cache::Response
-  # source://actionpack//lib/action_dispatch/http/cache.rb#177
+  # source://actionpack//lib/action_dispatch/http/cache.rb#181
   def cache_control; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#193
+  # source://actionpack//lib/action_dispatch/http/cache.rb#197
   def date; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#203
+  # source://actionpack//lib/action_dispatch/http/cache.rb#207
   def date=(utc_time); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#199
+  # source://actionpack//lib/action_dispatch/http/cache.rb#203
   def date?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#225
+  # source://actionpack//lib/action_dispatch/http/cache.rb#229
   def etag=(weak_validators); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#237
+  # source://actionpack//lib/action_dispatch/http/cache.rb#241
   def etag?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#179
+  # source://actionpack//lib/action_dispatch/http/cache.rb#183
   def last_modified; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#189
+  # source://actionpack//lib/action_dispatch/http/cache.rb#193
   def last_modified=(utc_time); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#185
+  # source://actionpack//lib/action_dispatch/http/cache.rb#189
   def last_modified?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#233
+  # source://actionpack//lib/action_dispatch/http/cache.rb#237
   def strong_etag=(strong_validators); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#246
+  # source://actionpack//lib/action_dispatch/http/cache.rb#250
   def strong_etag?; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#229
+  # source://actionpack//lib/action_dispatch/http/cache.rb#233
   def weak_etag=(weak_validators); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#240
+  # source://actionpack//lib/action_dispatch/http/cache.rb#244
   def weak_etag?; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#269
+  # source://actionpack//lib/action_dispatch/http/cache.rb#273
   def cache_control_headers; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#263
+  # source://actionpack//lib/action_dispatch/http/cache.rb#267
   def cache_control_segments; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#259
+  # source://actionpack//lib/action_dispatch/http/cache.rb#263
   def generate_strong_etag(validators); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#255
+  # source://actionpack//lib/action_dispatch/http/cache.rb#259
   def generate_weak_etag(validators); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#300
+  # source://actionpack//lib/action_dispatch/http/cache.rb#304
   def handle_conditional_get!; end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#309
+  # source://actionpack//lib/action_dispatch/http/cache.rb#313
   def merge_and_normalize_cache_control!(cache_control); end
 
-  # source://actionpack//lib/action_dispatch/http/cache.rb#287
+  # source://actionpack//lib/action_dispatch/http/cache.rb#291
   def prepare_cache_control!; end
 end
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#251
+# source://actionpack//lib/action_dispatch/http/cache.rb#255
 ActionDispatch::Http::Cache::Response::DATE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#291
+# source://actionpack//lib/action_dispatch/http/cache.rb#295
 ActionDispatch::Http::Cache::Response::DEFAULT_CACHE_CONTROL = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#297
+# source://actionpack//lib/action_dispatch/http/cache.rb#301
 ActionDispatch::Http::Cache::Response::IMMUTABLE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#252
+# source://actionpack//lib/action_dispatch/http/cache.rb#256
 ActionDispatch::Http::Cache::Response::LAST_MODIFIED = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#296
+# source://actionpack//lib/action_dispatch/http/cache.rb#300
 ActionDispatch::Http::Cache::Response::MUST_REVALIDATE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#298
+# source://actionpack//lib/action_dispatch/http/cache.rb#302
 ActionDispatch::Http::Cache::Response::MUST_UNDERSTAND = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#293
+# source://actionpack//lib/action_dispatch/http/cache.rb#297
 ActionDispatch::Http::Cache::Response::NO_CACHE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#292
+# source://actionpack//lib/action_dispatch/http/cache.rb#296
 ActionDispatch::Http::Cache::Response::NO_STORE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#295
+# source://actionpack//lib/action_dispatch/http/cache.rb#299
 ActionDispatch::Http::Cache::Response::PRIVATE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#294
+# source://actionpack//lib/action_dispatch/http/cache.rb#298
 ActionDispatch::Http::Cache::Response::PUBLIC = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/cache.rb#253
+# source://actionpack//lib/action_dispatch/http/cache.rb#257
 ActionDispatch::Http::Cache::Response::SPECIAL_KEYS = T.let(T.unsafe(nil), Set)
 
 # source://actionpack//lib/action_dispatch/http/content_disposition.rb#7
@@ -6454,22 +6470,25 @@ module ActionDispatch::Http::MimeNegotiation
   # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#137
   def variant=(variant); end
 
+  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#218
+  def vary_headers; end
+
   private
 
-  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#238
+  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#248
   def format_from_path_extension; end
 
-  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#223
+  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#233
   def params_readable?; end
 
-  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#234
+  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#244
   def use_accept_header; end
 
-  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#229
+  # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#239
   def valid_accept_header; end
 end
 
-# source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#221
+# source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#231
 ActionDispatch::Http::MimeNegotiation::BROWSER_LIKE_ACCEPTS = T.let(T.unsafe(nil), Regexp)
 
 # source://actionpack//lib/action_dispatch/http/mime_negotiation.rb#12
@@ -7174,10 +7193,10 @@ class ActionDispatch::Journey::Formatter
   # source://actionpack//lib/action_dispatch/journey/formatter.rb#15
   def initialize(routes); end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#110
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#115
   def clear; end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#114
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#119
   def eager_load!; end
 
   # source://actionpack//lib/action_dispatch/journey/formatter.rb#61
@@ -7188,28 +7207,28 @@ class ActionDispatch::Journey::Formatter
 
   private
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#214
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#219
   def build_cache; end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#225
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#230
   def cache; end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#120
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#125
   def extract_parameterized_parts(route, options, recall); end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#147
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#152
   def match_route(name, options); end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#186
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#191
   def missing_keys(route, parts); end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#143
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#148
   def named_routes; end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#169
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#174
   def non_recursive(cache, options); end
 
-  # source://actionpack//lib/action_dispatch/journey/formatter.rb#206
+  # source://actionpack//lib/action_dispatch/journey/formatter.rb#211
   def possibles(cache, options, depth = T.unsafe(nil)); end
 end
 
@@ -8206,10 +8225,7 @@ end
 ActionDispatch::Journey::Scanner::STATIC_TOKENS = T.let(T.unsafe(nil), Array)
 
 # source://actionpack//lib/action_dispatch/journey/scanner.rb#20
-class ActionDispatch::Journey::Scanner::Scanner < ::StringScanner
-  # source://actionpack//lib/action_dispatch/journey/scanner.rb#22
-  def peek_byte; end
-end
+class ActionDispatch::Journey::Scanner::Scanner < ::StringScanner; end
 
 # source://actionpack//lib/action_dispatch/journey/visitors.rb#55
 module ActionDispatch::Journey::Visitors; end
@@ -8821,10 +8837,10 @@ class ActionDispatch::Reloader < ::ActionDispatch::Executor; end
 
 # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#33
 class ActionDispatch::RemoteIp
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#67
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#68
   def initialize(app, ip_spoofing_check = T.unsafe(nil), custom_proxies = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#95
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#96
   def call(env); end
 
   # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#51
@@ -8834,27 +8850,41 @@ class ActionDispatch::RemoteIp
   def proxies; end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#104
+# source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#105
 class ActionDispatch::RemoteIp::GetIp
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#105
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#114
   def initialize(req, check_ip, proxies); end
 
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#129
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#138
   def calculate_ip; end
 
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#174
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#176
   def to_s; end
 
   private
 
   # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#197
+  def check_ip(client_ips, forwarded_ips); end
+
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#228
   def filter_proxies(ips); end
 
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#179
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#181
   def ips_from(header); end
 
-  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#185
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#187
+  def raise_spoofing_error; end
+
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#216
   def sanitize_ips(ips); end
+end
+
+# source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#107
+class ActionDispatch::RemoteIp::GetIp::XForwardedForParser < ::Rack::Request
+  private
+
+  # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#109
+  def forwarded_priority; end
 end
 
 # source://actionpack//lib/action_dispatch/middleware/remote_ip.rb#34
@@ -9558,7 +9588,7 @@ class ActionDispatch::Response
   include ::ActionDispatch::Http::Cache::Response
   include ::MonitorMixin
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#197
+  # source://actionpack//lib/action_dispatch/http/response.rb#198
   def initialize(status = T.unsafe(nil), headers = T.unsafe(nil), body = T.unsafe(nil)); end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#89
@@ -9573,49 +9603,49 @@ class ActionDispatch::Response
   # source://actionpack//lib/action_dispatch/http/response.rb#108
   def _cache_control=(value); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#446
+  # source://actionpack//lib/action_dispatch/http/response.rb#447
   def abort; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#223
+  # source://actionpack//lib/action_dispatch/http/response.rb#224
   def await_commit; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#229
+  # source://actionpack//lib/action_dispatch/http/response.rb#230
   def await_sent; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#369
+  # source://actionpack//lib/action_dispatch/http/response.rb#370
   def body; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#384
+  # source://actionpack//lib/action_dispatch/http/response.rb#385
   def body=(body); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#433
+  # source://actionpack//lib/action_dispatch/http/response.rb#434
   def body_parts; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#339
+  # source://actionpack//lib/action_dispatch/http/response.rb#340
   def charset; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#328
+  # source://actionpack//lib/action_dispatch/http/response.rb#329
   def charset=(charset); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#442
+  # source://actionpack//lib/action_dispatch/http/response.rb#443
   def close; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#350
+  # source://actionpack//lib/action_dispatch/http/response.rb#351
   def code; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#233
+  # source://actionpack//lib/action_dispatch/http/response.rb#234
   def commit!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#257
+  # source://actionpack//lib/action_dispatch/http/response.rb#258
   def committed?; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#308
+  # source://actionpack//lib/action_dispatch/http/response.rb#309
   def content_type; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#289
+  # source://actionpack//lib/action_dispatch/http/response.rb#290
   def content_type=(content_type); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#469
+  # source://actionpack//lib/action_dispatch/http/response.rb#470
   def cookies; end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#102
@@ -9630,16 +9660,16 @@ class ActionDispatch::Response
   # source://actionpack//lib/action_dispatch/http/response.rb#103
   def default_headers=(val); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#221
+  # source://actionpack//lib/action_dispatch/http/response.rb#222
   def delete_header(key); end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#91
   def each(&block); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#219
+  # source://actionpack//lib/action_dispatch/http/response.rb#220
   def get_header(key); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#218
+  # source://actionpack//lib/action_dispatch/http/response.rb#219
   def has_header?(key); end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#87
@@ -9648,16 +9678,16 @@ class ActionDispatch::Response
   # source://actionpack//lib/action_dispatch/http/response.rb#85
   def headers; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#313
+  # source://actionpack//lib/action_dispatch/http/response.rb#314
   def media_type; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#362
+  # source://actionpack//lib/action_dispatch/http/response.rb#363
   def message; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#464
+  # source://actionpack//lib/action_dispatch/http/response.rb#465
   def prepare!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#440
+  # source://actionpack//lib/action_dispatch/http/response.rb#441
   def redirect_url; end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#67
@@ -9666,82 +9696,82 @@ class ActionDispatch::Response
   # source://actionpack//lib/action_dispatch/http/response.rb#67
   def request=(_arg0); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#429
+  # source://actionpack//lib/action_dispatch/http/response.rb#430
   def reset_body!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#345
+  # source://actionpack//lib/action_dispatch/http/response.rb#346
   def response_code; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#424
+  # source://actionpack//lib/action_dispatch/http/response.rb#425
   def send_file(path); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#241
+  # source://actionpack//lib/action_dispatch/http/response.rb#242
   def sending!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#256
+  # source://actionpack//lib/action_dispatch/http/response.rb#257
   def sending?; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#317
+  # source://actionpack//lib/action_dispatch/http/response.rb#318
   def sending_file=(v); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#249
+  # source://actionpack//lib/action_dispatch/http/response.rb#250
   def sent!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#258
+  # source://actionpack//lib/action_dispatch/http/response.rb#259
   def sent?; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#220
+  # source://actionpack//lib/action_dispatch/http/response.rb#221
   def set_header(key, v); end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#70
   def status; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#273
+  # source://actionpack//lib/action_dispatch/http/response.rb#274
   def status=(status); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#365
+  # source://actionpack//lib/action_dispatch/http/response.rb#366
   def status_message; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#195
+  # source://actionpack//lib/action_dispatch/http/response.rb#196
   def stream; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#460
+  # source://actionpack//lib/action_dispatch/http/response.rb#461
   def to_a; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#379
+  # source://actionpack//lib/action_dispatch/http/response.rb#380
   def write(string); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#535
+  # source://actionpack//lib/action_dispatch/http/response.rb#536
   def assign_default_content_type_and_charset!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#513
+  # source://actionpack//lib/action_dispatch/http/response.rb#514
   def before_committed; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#521
+  # source://actionpack//lib/action_dispatch/http/response.rb#522
   def before_sending; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#531
+  # source://actionpack//lib/action_dispatch/http/response.rb#532
   def build_buffer(response, body); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#587
+  # source://actionpack//lib/action_dispatch/http/response.rb#588
   def handle_no_content!; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#493
+  # source://actionpack//lib/action_dispatch/http/response.rb#494
   def parse_content_type(content_type); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#503
+  # source://actionpack//lib/action_dispatch/http/response.rb#504
   def parsed_content_type_header; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#594
+  # source://actionpack//lib/action_dispatch/http/response.rb#595
   def rack_response(status, headers); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#507
+  # source://actionpack//lib/action_dispatch/http/response.rb#508
   def set_content_type(content_type, charset); end
 
   class << self
-    # source://actionpack//lib/action_dispatch/http/response.rb#185
+    # source://actionpack//lib/action_dispatch/http/response.rb#186
     def create(status = T.unsafe(nil), headers = T.unsafe(nil), body = T.unsafe(nil), default_headers: T.unsafe(nil)); end
 
     # source://actionpack//lib/action_dispatch/http/response.rb#102
@@ -9756,7 +9786,7 @@ class ActionDispatch::Response
     # source://actionpack//lib/action_dispatch/http/response.rb#103
     def default_headers=(val); end
 
-    # source://actionpack//lib/action_dispatch/http/response.rb#190
+    # source://actionpack//lib/action_dispatch/http/response.rb#191
     def merge_default_headers(original, default); end
 
     # source://actionpack//lib/action_dispatch/http/response.rb#51
@@ -9769,22 +9799,22 @@ class ActionDispatch::Response::Buffer
   # source://actionpack//lib/action_dispatch/http/response.rb#115
   def initialize(response, buf); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#155
+  # source://actionpack//lib/action_dispatch/http/response.rb#156
   def <<(string); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#167
+  # source://actionpack//lib/action_dispatch/http/response.rb#168
   def abort; end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#140
   def body; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#170
+  # source://actionpack//lib/action_dispatch/http/response.rb#171
   def close; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#175
+  # source://actionpack//lib/action_dispatch/http/response.rb#176
   def closed?; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#157
+  # source://actionpack//lib/action_dispatch/http/response.rb#158
   def each(&block); end
 
   # source://actionpack//lib/action_dispatch/http/response.rb#124
@@ -9798,7 +9828,7 @@ class ActionDispatch::Response::Buffer
 
   private
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#180
+  # source://actionpack//lib/action_dispatch/http/response.rb#181
   def each_chunk(&block); end
 end
 
@@ -9808,53 +9838,53 @@ ActionDispatch::Response::Buffer::BODY_METHODS = T.let(T.unsafe(nil), Hash)
 # source://actionpack//lib/action_dispatch/http/response.rb#98
 ActionDispatch::Response::CONTENT_TYPE = T.let(T.unsafe(nil), String)
 
-# source://actionpack//lib/action_dispatch/http/response.rb#487
+# source://actionpack//lib/action_dispatch/http/response.rb#488
 ActionDispatch::Response::CONTENT_TYPE_PARSER = T.let(T.unsafe(nil), Regexp)
 
-# source://actionpack//lib/action_dispatch/http/response.rb#484
+# source://actionpack//lib/action_dispatch/http/response.rb#485
 class ActionDispatch::Response::ContentTypeHeader < ::Struct
-  # source://actionpack//lib/action_dispatch/http/response.rb#484
+  # source://actionpack//lib/action_dispatch/http/response.rb#485
   def charset; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#484
+  # source://actionpack//lib/action_dispatch/http/response.rb#485
   def charset=(_); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#484
+  # source://actionpack//lib/action_dispatch/http/response.rb#485
   def mime_type; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#484
+  # source://actionpack//lib/action_dispatch/http/response.rb#485
   def mime_type=(_); end
 
   class << self
-    # source://actionpack//lib/action_dispatch/http/response.rb#484
+    # source://actionpack//lib/action_dispatch/http/response.rb#485
     def [](*_arg0); end
 
-    # source://actionpack//lib/action_dispatch/http/response.rb#484
+    # source://actionpack//lib/action_dispatch/http/response.rb#485
     def inspect; end
 
-    # source://actionpack//lib/action_dispatch/http/response.rb#484
+    # source://actionpack//lib/action_dispatch/http/response.rb#485
     def keyword_init?; end
 
-    # source://actionpack//lib/action_dispatch/http/response.rb#484
+    # source://actionpack//lib/action_dispatch/http/response.rb#485
     def members; end
 
-    # source://actionpack//lib/action_dispatch/http/response.rb#484
+    # source://actionpack//lib/action_dispatch/http/response.rb#485
     def new(*_arg0); end
   end
 end
 
-# source://actionpack//lib/action_dispatch/http/response.rb#402
+# source://actionpack//lib/action_dispatch/http/response.rb#403
 class ActionDispatch::Response::FileBody
-  # source://actionpack//lib/action_dispatch/http/response.rb#405
+  # source://actionpack//lib/action_dispatch/http/response.rb#406
   def initialize(path); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#409
+  # source://actionpack//lib/action_dispatch/http/response.rb#410
   def body; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#414
+  # source://actionpack//lib/action_dispatch/http/response.rb#415
   def each; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#403
+  # source://actionpack//lib/action_dispatch/http/response.rb#404
   def to_path; end
 end
 
@@ -9867,40 +9897,40 @@ ActionDispatch::Response::Headers = Rack::Headers
 # source://actionpack//lib/action_dispatch/http/response.rb#100
 ActionDispatch::Response::NO_CONTENT_CODES = T.let(T.unsafe(nil), Array)
 
-# source://actionpack//lib/action_dispatch/http/response.rb#485
+# source://actionpack//lib/action_dispatch/http/response.rb#486
 ActionDispatch::Response::NullContentTypeHeader = T.let(T.unsafe(nil), ActionDispatch::Response::ContentTypeHeader)
 
-# source://actionpack//lib/action_dispatch/http/response.rb#543
+# source://actionpack//lib/action_dispatch/http/response.rb#544
 class ActionDispatch::Response::RackBody
-  # source://actionpack//lib/action_dispatch/http/response.rb#544
+  # source://actionpack//lib/action_dispatch/http/response.rb#545
   def initialize(response); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#556
+  # source://actionpack//lib/action_dispatch/http/response.rb#557
   def body; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#578
+  # source://actionpack//lib/action_dispatch/http/response.rb#579
   def call(*arguments, &block); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#550
+  # source://actionpack//lib/action_dispatch/http/response.rb#551
   def close; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#574
+  # source://actionpack//lib/action_dispatch/http/response.rb#575
   def each(*args, &block); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#562
+  # source://actionpack//lib/action_dispatch/http/response.rb#563
   def respond_to?(method, include_private = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#548
+  # source://actionpack//lib/action_dispatch/http/response.rb#549
   def response; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#570
+  # source://actionpack//lib/action_dispatch/http/response.rb#571
   def to_ary; end
 
-  # source://actionpack//lib/action_dispatch/http/response.rb#582
+  # source://actionpack//lib/action_dispatch/http/response.rb#583
   def to_path; end
 end
 
-# source://actionpack//lib/action_dispatch/http/response.rb#560
+# source://actionpack//lib/action_dispatch/http/response.rb#561
 ActionDispatch::Response::RackBody::BODY_METHODS = T.let(T.unsafe(nil), Hash)
 
 # source://actionpack//lib/action_dispatch/http/response.rb#99
@@ -11593,6 +11623,7 @@ end
 
 # source://actionpack//lib/action_dispatch/middleware/server_timing.rb#9
 class ActionDispatch::ServerTiming::Subscriber
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 
@@ -11633,22 +11664,22 @@ module ActionDispatch::Session
   end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#97
+# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#102
 class ActionDispatch::Session::AbstractSecureStore < ::Rack::Session::Abstract::PersistedSecure
   include ::ActionDispatch::Session::Compatibility
   include ::ActionDispatch::Session::StaleSessionCheck
   include ::ActionDispatch::Session::SessionObject
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#102
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#107
   def generate_sid; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#107
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#112
   def set_cookie(request, response, cookie); end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#86
+# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#91
 class ActionDispatch::Session::AbstractStore < ::Rack::Session::Abstract::Persisted
   include ::ActionDispatch::Session::Compatibility
   include ::ActionDispatch::Session::StaleSessionCheck
@@ -11656,90 +11687,99 @@ class ActionDispatch::Session::AbstractStore < ::Rack::Session::Abstract::Persis
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#92
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#97
   def set_cookie(request, response, cookie); end
 end
 
 # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#26
 class ActionDispatch::Session::CacheStore < ::ActionDispatch::Session::AbstractSecureStore
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#27
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#29
   def initialize(app, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#54
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#59
   def delete_session(env, sid, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#35
-  def find_session(env, sid); end
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#37
+  def find_session(req, sid); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#43
-  def write_session(env, sid, session, options); end
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#47
+  def write_session(req, sid, session, options); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#62
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#67
   def cache_key(id); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#70
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#77
+  def destroyed_since_loaded?(req, sid); end
+
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#85
+  def exist_in_backend?(key); end
+
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#93
   def generate_sid; end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#66
+  # source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#71
   def get_session_with_fallback(sid); end
 end
 
+# source://actionpack//lib/action_dispatch/middleware/session/cache_store.rb#27
+ActionDispatch::Session::CacheStore::LOADED_SESSION_ID = T.let(T.unsafe(nil), String)
+
 # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#22
 module ActionDispatch::Session::Compatibility
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#23
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#25
   def initialize(app, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#28
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#33
   def generate_sid; end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#35
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#40
   def initialize_sid; end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#40
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#45
   def make_request(env); end
 end
 
+# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#23
+ActionDispatch::Session::Compatibility::DEFAULT_SAME_SITE = T.let(T.unsafe(nil), Proc)
+
 # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#52
 class ActionDispatch::Session::CookieStore < ::ActionDispatch::Session::AbstractSecureStore
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#64
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#62
   def initialize(app, options = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#70
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#67
   def delete_session(req, session_id, options); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#77
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#74
   def load_session(req); end
 
   private
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#124
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#121
   def cookie_jar(request); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#86
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#83
   def extract_session_id(req); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#120
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#117
   def get_cookie(req); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#105
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#102
   def persistent_session_id!(data, sid = T.unsafe(nil)); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#116
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#113
   def set_cookie(request, session_id, cookie); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#93
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#90
   def unpacked_cookie_data(req); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#111
+  # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#108
   def write_session(req, sid, session_data, options); end
 end
-
-# source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#62
-ActionDispatch::Session::CookieStore::DEFAULT_SAME_SITE = T.let(T.unsafe(nil), Proc)
 
 # source://actionpack//lib/action_dispatch/middleware/session/cookie_store.rb#53
 class ActionDispatch::Session::CookieStore::SessionId
@@ -11750,15 +11790,15 @@ class ActionDispatch::Session::CookieStore::SessionId
   def cookie_value; end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#71
+# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#76
 module ActionDispatch::Session::SessionObject
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#72
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#77
   def commit_session(req, res); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#81
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#86
   def loaded_session?(session); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#77
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#82
   def prepare_session(req); end
 end
 
@@ -11768,15 +11808,15 @@ class ActionDispatch::Session::SessionRestoreError < ::StandardError
   def initialize; end
 end
 
-# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#45
+# source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#50
 module ActionDispatch::Session::StaleSessionCheck
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#50
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#55
   def extract_session_id(env); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#46
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#51
   def load_session(env); end
 
-  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#54
+  # source://actionpack//lib/action_dispatch/middleware/session/abstract_store.rb#59
   def stale_session_check!; end
 end
 
@@ -11981,6 +12021,7 @@ Mime::ALL = T.let(T.unsafe(nil), Mime::AllType)
 
 # source://actionpack//lib/action_dispatch/http/mime_type.rb#349
 class Mime::AllType < ::Mime::Type
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 
@@ -12035,6 +12076,7 @@ end
 
 # source://actionpack//lib/action_dispatch/http/mime_type.rb#365
 class Mime::NullType
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 

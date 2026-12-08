@@ -322,31 +322,31 @@ class Rack::Directory
   # source://rack//lib/rack/directory.rb#90
   def call(env); end
 
-  # source://rack//lib/rack/directory.rb#110
+  # source://rack//lib/rack/directory.rb#111
   def check_bad_request(path_info); end
 
-  # source://rack//lib/rack/directory.rb#120
+  # source://rack//lib/rack/directory.rb#121
   def check_forbidden(path_info); end
 
-  # source://rack//lib/rack/directory.rb#184
+  # source://rack//lib/rack/directory.rb#185
   def entity_not_found(path_info); end
 
-  # source://rack//lib/rack/directory.rb#200
+  # source://rack//lib/rack/directory.rb#201
   def filesize_format(int); end
 
   # source://rack//lib/rack/directory.rb#97
   def get(env); end
 
-  # source://rack//lib/rack/directory.rb#133
+  # source://rack//lib/rack/directory.rb#134
   def list_directory(path_info, path, script_name); end
 
-  # source://rack//lib/rack/directory.rb#174
+  # source://rack//lib/rack/directory.rb#175
   def list_path(env, path, path_info, script_name); end
 
   # source://rack//lib/rack/directory.rb#80
   def root; end
 
-  # source://rack//lib/rack/directory.rb#166
+  # source://rack//lib/rack/directory.rb#167
   def stat(path); end
 end
 
@@ -370,7 +370,7 @@ class Rack::Directory::DirectoryBody < ::Struct
   def DIR_FILE_escape(htmls); end
 end
 
-# source://rack//lib/rack/directory.rb#192
+# source://rack//lib/rack/directory.rb#193
 Rack::Directory::FILESIZE_FORMAT = T.let(T.unsafe(nil), Array)
 
 # source://rack//lib/rack/constants.rb#22
@@ -1108,7 +1108,7 @@ class Rack::MockResponse::Cookie
   def respond_to_missing?(method_name, include_all = T.unsafe(nil)); end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#9
+# source://rack//lib/rack/multipart/parser.rb#10
 module Rack::Multipart
   class << self
     # source://rack//lib/rack/multipart.rb#72
@@ -1122,23 +1122,23 @@ module Rack::Multipart
   end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#26
+# source://rack//lib/rack/multipart/parser.rb#27
 class Rack::Multipart::BoundaryTooLongError < ::StandardError
   include ::Rack::BadRequest
 end
 
-# source://rack//lib/rack/multipart/parser.rb#33
+# source://rack//lib/rack/multipart/parser.rb#34
 Rack::Multipart::EOL = T.let(T.unsafe(nil), String)
 
-# source://rack//lib/rack/multipart/parser.rb#20
+# source://rack//lib/rack/multipart/parser.rb#21
 class Rack::Multipart::EmptyContentError < ::EOFError
   include ::Rack::BadRequest
 end
 
-# source://rack//lib/rack/multipart/parser.rb#31
+# source://rack//lib/rack/multipart/parser.rb#32
 Rack::Multipart::Error = Rack::Multipart::BoundaryTooLongError
 
-# source://rack//lib/rack/multipart/parser.rb#34
+# source://rack//lib/rack/multipart/parser.rb#35
 Rack::Multipart::FWS = T.let(T.unsafe(nil), Regexp)
 
 # source://rack//lib/rack/multipart/generator.rb#7
@@ -1164,22 +1164,22 @@ class Rack::Multipart::Generator
   def multipart?; end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#35
+# source://rack//lib/rack/multipart/parser.rb#36
 Rack::Multipart::HEADER_VALUE = T.let(T.unsafe(nil), String)
 
-# source://rack//lib/rack/multipart/parser.rb#36
+# source://rack//lib/rack/multipart/parser.rb#37
 Rack::Multipart::MULTIPART = T.let(T.unsafe(nil), Regexp)
 
 # source://rack//lib/rack/multipart.rb#16
 Rack::Multipart::MULTIPART_BOUNDARY = T.let(T.unsafe(nil), String)
 
-# source://rack//lib/rack/multipart/parser.rb#38
+# source://rack//lib/rack/multipart/parser.rb#39
 Rack::Multipart::MULTIPART_CONTENT_DISPOSITION = T.let(T.unsafe(nil), Regexp)
 
-# source://rack//lib/rack/multipart/parser.rb#39
+# source://rack//lib/rack/multipart/parser.rb#40
 Rack::Multipart::MULTIPART_CONTENT_ID = T.let(T.unsafe(nil), Regexp)
 
-# source://rack//lib/rack/multipart/parser.rb#37
+# source://rack//lib/rack/multipart/parser.rb#38
 Rack::Multipart::MULTIPART_CONTENT_TYPE = T.let(T.unsafe(nil), Regexp)
 
 # source://rack//lib/rack/multipart.rb#18
@@ -1187,12 +1187,12 @@ class Rack::Multipart::MissingInputError < ::StandardError
   include ::Rack::BadRequest
 end
 
-# source://rack//lib/rack/multipart/parser.rb#10
+# source://rack//lib/rack/multipart/parser.rb#11
 class Rack::Multipart::MultipartPartLimitError < ::Errno::EMFILE
   include ::Rack::BadRequest
 end
 
-# source://rack//lib/rack/multipart/parser.rb#14
+# source://rack//lib/rack/multipart/parser.rb#15
 class Rack::Multipart::MultipartTotalPartLimitError < ::StandardError
   include ::Rack::BadRequest
 end
@@ -1217,197 +1217,203 @@ class Rack::Multipart::ParamList
   end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#53
+# source://rack//lib/rack/multipart/parser.rb#54
 class Rack::Multipart::Parser
-  # source://rack//lib/rack/multipart/parser.rb#254
+  # source://rack//lib/rack/multipart/parser.rb#314
   def initialize(boundary, tempfile, bufsize, query_parser); end
 
-  # source://rack//lib/rack/multipart/parser.rb#275
+  # source://rack//lib/rack/multipart/parser.rb#335
   def parse(io); end
 
-  # source://rack//lib/rack/multipart/parser.rb#299
+  # source://rack//lib/rack/multipart/parser.rb#359
   def result; end
 
-  # source://rack//lib/rack/multipart/parser.rb#252
+  # source://rack//lib/rack/multipart/parser.rb#312
   def state; end
 
   private
 
-  # source://rack//lib/rack/multipart/parser.rb#534
+  # source://rack//lib/rack/multipart/parser.rb#596
   def consume_boundary; end
 
-  # source://rack//lib/rack/multipart/parser.rb#589
+  # source://rack//lib/rack/multipart/parser.rb#654
   def find_encoding(enc); end
 
-  # source://rack//lib/rack/multipart/parser.rb#358
+  # source://rack//lib/rack/multipart/parser.rb#418
   def handle_consume_token; end
 
-  # source://rack//lib/rack/multipart/parser.rb#604
+  # source://rack//lib/rack/multipart/parser.rb#680
   def handle_dummy_encoding(name, body); end
 
-  # source://rack//lib/rack/multipart/parser.rb#614
+  # source://rack//lib/rack/multipart/parser.rb#690
   def handle_empty_content!(content); end
 
-  # source://rack//lib/rack/multipart/parser.rb#331
+  # source://rack//lib/rack/multipart/parser.rb#391
   def handle_fast_forward; end
 
-  # source://rack//lib/rack/multipart/parser.rb#501
+  # source://rack//lib/rack/multipart/parser.rb#563
   def handle_mime_body; end
 
-  # source://rack//lib/rack/multipart/parser.rb#373
+  # source://rack//lib/rack/multipart/parser.rb#433
   def handle_mime_head; end
 
-  # source://rack//lib/rack/multipart/parser.rb#543
+  # source://rack//lib/rack/multipart/parser.rb#605
   def normalize_filename(filename); end
 
-  # source://rack//lib/rack/multipart/parser.rb#312
+  # source://rack//lib/rack/multipart/parser.rb#372
   def read_data(io, outbuf); end
 
-  # source://rack//lib/rack/multipart/parser.rb#556
+  # source://rack//lib/rack/multipart/parser.rb#667
+  def respect_requested_encoding?(encoding_string); end
+
+  # source://rack//lib/rack/multipart/parser.rb#618
   def tag_multipart_encoding(filename, content_type, name, body); end
 
-  # source://rack//lib/rack/multipart/parser.rb#523
+  # source://rack//lib/rack/multipart/parser.rb#585
   def update_retained_size(size); end
 
   class << self
-    # source://rack//lib/rack/multipart/parser.rb#137
+    # source://rack//lib/rack/multipart/parser.rb#197
     def parse(io, content_length, content_type, tmpfile, bufsize, qp); end
 
-    # source://rack//lib/rack/multipart/parser.rb#122
+    # source://rack//lib/rack/multipart/parser.rb#134
     def parse_boundary(content_type); end
   end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#62
+# source://rack//lib/rack/multipart/parser.rb#63
 Rack::Multipart::Parser::BOUNDARY_START_LIMIT = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#80
+# source://rack//lib/rack/multipart/parser.rb#81
 Rack::Multipart::Parser::BUFFERED_UPLOAD_BYTESIZE_LIMIT = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#54
+# source://rack//lib/rack/multipart/parser.rb#55
 Rack::Multipart::Parser::BUFSIZE = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#90
+# source://rack//lib/rack/multipart/parser.rb#91
 class Rack::Multipart::Parser::BoundedIO
-  # source://rack//lib/rack/multipart/parser.rb#91
+  # source://rack//lib/rack/multipart/parser.rb#92
   def initialize(io, content_length); end
 
-  # source://rack//lib/rack/multipart/parser.rb#97
+  # source://rack//lib/rack/multipart/parser.rb#98
   def read(size, outbuf = T.unsafe(nil)); end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#553
+# source://rack//lib/rack/multipart/parser.rb#615
 Rack::Multipart::Parser::CHARSET = T.let(T.unsafe(nil), String)
 
-# source://rack//lib/rack/multipart/parser.rb#369
+# source://rack//lib/rack/multipart/parser.rb#429
 Rack::Multipart::Parser::CONTENT_DISPOSITION_MAX_BYTES = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#368
+# source://rack//lib/rack/multipart/parser.rb#428
 Rack::Multipart::Parser::CONTENT_DISPOSITION_MAX_PARAMS = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#87
+# source://rack//lib/rack/multipart/parser.rb#88
 Rack::Multipart::Parser::CONTENT_DISPOSITION_QUOTED_ESCAPES_LIMIT = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#161
+# source://rack//lib/rack/multipart/parser.rb#221
 class Rack::Multipart::Parser::Collector
   include ::Enumerable
 
-  # source://rack//lib/rack/multipart/parser.rb#197
+  # source://rack//lib/rack/multipart/parser.rb#257
   def initialize(tempfile); end
 
-  # source://rack//lib/rack/multipart/parser.rb#203
+  # source://rack//lib/rack/multipart/parser.rb#263
   def each; end
 
-  # source://rack//lib/rack/multipart/parser.rb#223
+  # source://rack//lib/rack/multipart/parser.rb#283
   def on_mime_body(mime_index, content); end
 
-  # source://rack//lib/rack/multipart/parser.rb#227
+  # source://rack//lib/rack/multipart/parser.rb#287
   def on_mime_finish(mime_index); end
 
-  # source://rack//lib/rack/multipart/parser.rb#207
+  # source://rack//lib/rack/multipart/parser.rb#267
   def on_mime_head(mime_index, head, filename, content_type, name); end
 
   private
 
-  # source://rack//lib/rack/multipart/parser.rb#232
+  # source://rack//lib/rack/multipart/parser.rb#292
   def check_part_limits; end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#185
+# source://rack//lib/rack/multipart/parser.rb#245
 class Rack::Multipart::Parser::Collector::BufferPart < ::Rack::Multipart::Parser::Collector::MimePart
-  # source://rack//lib/rack/multipart/parser.rb#187
+  # source://rack//lib/rack/multipart/parser.rb#247
   def close; end
 
-  # source://rack//lib/rack/multipart/parser.rb#186
+  # source://rack//lib/rack/multipart/parser.rb#246
   def file?; end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#162
+# source://rack//lib/rack/multipart/parser.rb#222
 class Rack::Multipart::Parser::Collector::MimePart < ::Struct
-  # source://rack//lib/rack/multipart/parser.rb#163
+  # source://rack//lib/rack/multipart/parser.rb#223
   def get_data; end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#190
+# source://rack//lib/rack/multipart/parser.rb#250
 class Rack::Multipart::Parser::Collector::TempfilePart < ::Rack::Multipart::Parser::Collector::MimePart
-  # source://rack//lib/rack/multipart/parser.rb#192
+  # source://rack//lib/rack/multipart/parser.rb#252
   def close; end
 
-  # source://rack//lib/rack/multipart/parser.rb#191
+  # source://rack//lib/rack/multipart/parser.rb#251
   def file?; end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#120
+# source://rack//lib/rack/multipart/parser.rb#121
 Rack::Multipart::Parser::EMPTY = T.let(T.unsafe(nil), Rack::Multipart::Parser::MultipartInfo)
 
-# source://rack//lib/rack/multipart/parser.rb#65
+# source://rack//lib/rack/multipart/parser.rb#648
+Rack::Multipart::Parser::ENCODING_NAMES = T.let(T.unsafe(nil), Set)
+
+# source://rack//lib/rack/multipart/parser.rb#66
 Rack::Multipart::Parser::MIME_HEADER_BYTESIZE_LIMIT = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#119
+# source://rack//lib/rack/multipart/parser.rb#120
 class Rack::Multipart::Parser::MultipartInfo < ::Struct
-  # source://rack//lib/rack/multipart/parser.rb#119
+  # source://rack//lib/rack/multipart/parser.rb#120
   def params; end
 
-  # source://rack//lib/rack/multipart/parser.rb#119
+  # source://rack//lib/rack/multipart/parser.rb#120
   def params=(_); end
 
-  # source://rack//lib/rack/multipart/parser.rb#119
+  # source://rack//lib/rack/multipart/parser.rb#120
   def tmp_files; end
 
-  # source://rack//lib/rack/multipart/parser.rb#119
+  # source://rack//lib/rack/multipart/parser.rb#120
   def tmp_files=(_); end
 
   class << self
-    # source://rack//lib/rack/multipart/parser.rb#119
+    # source://rack//lib/rack/multipart/parser.rb#120
     def [](*_arg0); end
 
-    # source://rack//lib/rack/multipart/parser.rb#119
+    # source://rack//lib/rack/multipart/parser.rb#120
     def inspect; end
 
-    # source://rack//lib/rack/multipart/parser.rb#119
+    # source://rack//lib/rack/multipart/parser.rb#120
     def keyword_init?; end
 
-    # source://rack//lib/rack/multipart/parser.rb#119
+    # source://rack//lib/rack/multipart/parser.rb#120
     def members; end
 
-    # source://rack//lib/rack/multipart/parser.rb#119
+    # source://rack//lib/rack/multipart/parser.rb#120
     def new(*_arg0); end
   end
 end
 
-# source://rack//lib/rack/multipart/parser.rb#370
+# source://rack//lib/rack/multipart/parser.rb#430
 Rack::Multipart::Parser::OBS_UNFOLD = T.let(T.unsafe(nil), Regexp)
 
-# source://rack//lib/rack/multipart/parser.rb#84
+# source://rack//lib/rack/multipart/parser.rb#85
 Rack::Multipart::Parser::PARSER_BYTESIZE_LIMIT = T.let(T.unsafe(nil), Integer)
 
-# source://rack//lib/rack/multipart/parser.rb#595
+# source://rack//lib/rack/multipart/parser.rb#671
 Rack::Multipart::Parser::REENCODE_DUMMY_ENCODINGS = T.let(T.unsafe(nil), Hash)
 
-# source://rack//lib/rack/multipart/parser.rb#56
+# source://rack//lib/rack/multipart/parser.rb#57
 Rack::Multipart::Parser::TEMPFILE_FACTORY = T.let(T.unsafe(nil), Proc)
 
-# source://rack//lib/rack/multipart/parser.rb#55
+# source://rack//lib/rack/multipart/parser.rb#56
 Rack::Multipart::Parser::TEXT_PLAIN = T.let(T.unsafe(nil), String)
 
 # source://rack//lib/rack/multipart/uploaded_file.rb#19
@@ -1425,7 +1431,7 @@ class Rack::Multipart::UploadedFile
   def local_path; end
 
   # source://rack//lib/rack/multipart/uploaded_file.rb#77
-  def method_missing(method_name, *args, &block); end
+  def method_missing(method_name, *args, **_arg2, &block); end
 
   # source://rack//lib/rack/multipart/uploaded_file.rb#23
   def original_filename; end
@@ -1593,7 +1599,7 @@ class Rack::QueryParser
   # source://rack//lib/rack/query_parser.rb#128
   def _normalize_params(params, name, v, depth); end
 
-  # source://rack//lib/rack/query_parser.rb#222
+  # source://rack//lib/rack/query_parser.rb#229
   def each_query_pair(qs, separator, unescaper = T.unsafe(nil)); end
 
   # source://rack//lib/rack/query_parser.rb#210
@@ -1602,7 +1608,7 @@ class Rack::QueryParser
   # source://rack//lib/rack/query_parser.rb#206
   def params_hash_type?(obj); end
 
-  # source://rack//lib/rack/query_parser.rb#253
+  # source://rack//lib/rack/query_parser.rb#267
   def unescape(string, encoding = T.unsafe(nil)); end
 
   class << self
@@ -1618,7 +1624,7 @@ Rack::QueryParser::BYTESIZE_LIMIT = T.let(T.unsafe(nil), Integer)
 Rack::QueryParser::COMMON_SEP = T.let(T.unsafe(nil), Hash)
 
 # source://rack//lib/rack/query_parser.rb#8
-Rack::QueryParser::DEFAULT_SEP = T.let(T.unsafe(nil), Regexp)
+Rack::QueryParser::DEFAULT_SEP = T.let(T.unsafe(nil), String)
 
 # source://rack//lib/rack/query_parser.rb#20
 class Rack::QueryParser::InvalidParameterError < ::ArgumentError
@@ -1633,9 +1639,9 @@ class Rack::QueryParser::ParameterTypeError < ::TypeError
   include ::Rack::BadRequest
 end
 
-# source://rack//lib/rack/query_parser.rb#257
+# source://rack//lib/rack/query_parser.rb#271
 class Rack::QueryParser::Params < ::Hash
-  # source://rack//lib/rack/query_parser.rb#258
+  # source://rack//lib/rack/query_parser.rb#272
   def to_params_hash; end
 end
 
@@ -1860,28 +1866,28 @@ end
 
 # source://rack//lib/rack/request.rb#154
 module Rack::Request::Helpers
-  # source://rack//lib/rack/request.rb#491
+  # source://rack//lib/rack/request.rb#493
   def GET; end
 
-  # source://rack//lib/rack/request.rb#542
+  # source://rack//lib/rack/request.rb#544
   def POST; end
 
-  # source://rack//lib/rack/request.rb#611
+  # source://rack//lib/rack/request.rb#614
   def accept_encoding; end
 
-  # source://rack//lib/rack/request.rb#615
+  # source://rack//lib/rack/request.rb#618
   def accept_language; end
 
   # source://rack//lib/rack/request.rb#271
   def authority; end
 
-  # source://rack//lib/rack/request.rb#594
+  # source://rack//lib/rack/request.rb#596
   def base_url; end
 
   # source://rack//lib/rack/request.rb#195
   def body; end
 
-  # source://rack//lib/rack/request.rb#465
+  # source://rack//lib/rack/request.rb#467
   def content_charset; end
 
   # source://rack//lib/rack/request.rb#204
@@ -1896,25 +1902,25 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#225
   def delete?; end
 
-  # source://rack//lib/rack/request.rb#589
+  # source://rack//lib/rack/request.rb#591
   def delete_param(k); end
 
-  # source://rack//lib/rack/request.rb#477
+  # source://rack//lib/rack/request.rb#479
   def form_data?; end
 
-  # source://rack//lib/rack/request.rb#499
+  # source://rack//lib/rack/request.rb#501
   def form_pairs; end
 
-  # source://rack//lib/rack/request.rb#398
+  # source://rack//lib/rack/request.rb#400
   def forwarded_authority; end
 
-  # source://rack//lib/rack/request.rb#358
+  # source://rack//lib/rack/request.rb#360
   def forwarded_for; end
 
-  # source://rack//lib/rack/request.rb#379
+  # source://rack//lib/rack/request.rb#381
   def forwarded_port; end
 
-  # source://rack//lib/rack/request.rb#607
+  # source://rack//lib/rack/request.rb#610
   def fullpath; end
 
   # source://rack//lib/rack/request.rb#228
@@ -1923,7 +1929,7 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#231
   def head?; end
 
-  # source://rack//lib/rack/request.rb#338
+  # source://rack//lib/rack/request.rb#340
   def host; end
 
   # source://rack//lib/rack/request.rb#323
@@ -1932,10 +1938,10 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#327
   def host_with_port(authority = T.unsafe(nil)); end
 
-  # source://rack//lib/rack/request.rb#346
+  # source://rack//lib/rack/request.rb#348
   def hostname; end
 
-  # source://rack//lib/rack/request.rb#419
+  # source://rack//lib/rack/request.rb#421
   def ip; end
 
   # source://rack//lib/rack/request.rb#237
@@ -1944,25 +1950,25 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#205
   def logger; end
 
-  # source://rack//lib/rack/request.rb#448
+  # source://rack//lib/rack/request.rb#450
   def media_type; end
 
-  # source://rack//lib/rack/request.rb#457
+  # source://rack//lib/rack/request.rb#459
   def media_type_params; end
 
   # source://rack//lib/rack/request.rb#234
   def options?; end
 
-  # source://rack//lib/rack/request.rb#556
+  # source://rack//lib/rack/request.rb#558
   def params; end
 
-  # source://rack//lib/rack/request.rb#486
+  # source://rack//lib/rack/request.rb#488
   def parseable_data?; end
 
   # source://rack//lib/rack/request.rb#240
   def patch?; end
 
-  # source://rack//lib/rack/request.rb#603
+  # source://rack//lib/rack/request.rb#606
   def path; end
 
   # source://rack//lib/rack/request.rb#199
@@ -1971,7 +1977,7 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#200
   def path_info=(s); end
 
-  # source://rack//lib/rack/request.rb#350
+  # source://rack//lib/rack/request.rb#352
   def port; end
 
   # source://rack//lib/rack/request.rb#243
@@ -1980,7 +1986,7 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#246
   def put?; end
 
-  # source://rack//lib/rack/request.rb#562
+  # source://rack//lib/rack/request.rb#564
   def query_parser=(_arg0); end
 
   # source://rack//lib/rack/request.rb#203
@@ -2019,22 +2025,22 @@ module Rack::Request::Helpers
   # source://rack//lib/rack/request.rb#218
   def session_options; end
 
-  # source://rack//lib/rack/request.rb#415
+  # source://rack//lib/rack/request.rb#417
   def ssl?; end
 
   # source://rack//lib/rack/request.rb#249
   def trace?; end
 
-  # source://rack//lib/rack/request.rb#619
+  # source://rack//lib/rack/request.rb#622
   def trusted_proxy?(ip); end
 
   # source://rack//lib/rack/request.rb#252
   def unlink?; end
 
-  # source://rack//lib/rack/request.rb#569
+  # source://rack//lib/rack/request.rb#571
   def update_param(k, v); end
 
-  # source://rack//lib/rack/request.rb#599
+  # source://rack//lib/rack/request.rb#602
   def url; end
 
   # source://rack//lib/rack/request.rb#206
@@ -2045,50 +2051,50 @@ module Rack::Request::Helpers
 
   private
 
-  # source://rack//lib/rack/request.rb#770
+  # source://rack//lib/rack/request.rb#773
   def allowed_scheme(header); end
 
-  # source://rack//lib/rack/request.rb#625
+  # source://rack//lib/rack/request.rb#628
   def default_session; end
 
-  # source://rack//lib/rack/request.rb#682
+  # source://rack//lib/rack/request.rb#685
   def expand_param_pairs(pairs, query_parser = T.unsafe(nil)); end
 
-  # source://rack//lib/rack/request.rb#774
+  # source://rack//lib/rack/request.rb#777
   def forwarded_priority; end
 
-  # source://rack//lib/rack/request.rb#746
+  # source://rack//lib/rack/request.rb#749
   def forwarded_scheme; end
 
-  # source://rack//lib/rack/request.rb#665
+  # source://rack//lib/rack/request.rb#668
   def get_http_forwarded(token); end
 
-  # source://rack//lib/rack/request.rb#641
+  # source://rack//lib/rack/request.rb#644
   def parse_http_accept_header(header); end
 
-  # source://rack//lib/rack/request.rb#677
+  # source://rack//lib/rack/request.rb#680
   def parse_multipart; end
 
-  # source://rack//lib/rack/request.rb#673
+  # source://rack//lib/rack/request.rb#676
   def parse_query(qs, d = T.unsafe(nil)); end
 
-  # source://rack//lib/rack/request.rb#669
+  # source://rack//lib/rack/request.rb#672
   def query_parser; end
 
-  # source://rack//lib/rack/request.rb#735
+  # source://rack//lib/rack/request.rb#738
   def split_authority(authority); end
 
-  # source://rack//lib/rack/request.rb#692
+  # source://rack//lib/rack/request.rb#695
   def split_header(value); end
 
-  # source://rack//lib/rack/request.rb#628
+  # source://rack//lib/rack/request.rb#631
   def wrap_ipv6(host); end
 
-  # source://rack//lib/rack/request.rb#778
+  # source://rack//lib/rack/request.rb#781
   def x_forwarded_proto_priority; end
 end
 
-# source://rack//lib/rack/request.rb#720
+# source://rack//lib/rack/request.rb#723
 Rack::Request::Helpers::AUTHORITY = T.let(T.unsafe(nil), Regexp)
 
 # source://rack//lib/rack/request.rb#173
@@ -2097,7 +2103,7 @@ Rack::Request::Helpers::DEFAULT_PORTS = T.let(T.unsafe(nil), Hash)
 # source://rack//lib/rack/request.rb#158
 Rack::Request::Helpers::FORM_DATA_MEDIA_TYPES = T.let(T.unsafe(nil), Array)
 
-# source://rack//lib/rack/request.rb#741
+# source://rack//lib/rack/request.rb#744
 Rack::Request::Helpers::FORWARDED_SCHEME_HEADERS = T.let(T.unsafe(nil), Hash)
 
 # source://rack//lib/rack/request.rb#181
@@ -2843,7 +2849,7 @@ module Rack::Utils
 end
 
 # source://rack//lib/rack/utils.rb#149
-Rack::Utils::ALLOWED_FORWARED_PARAMS = T.let(T.unsafe(nil), Hash)
+Rack::Utils::ALLOWED_FORWARDED_PARAMS = T.let(T.unsafe(nil), Hash)
 
 # source://rack//lib/rack/utils.rb#25
 Rack::Utils::COMMON_SEP = T.let(T.unsafe(nil), Hash)
@@ -2870,7 +2876,7 @@ class Rack::Utils::Context
 end
 
 # source://rack//lib/rack/utils.rb#24
-Rack::Utils::DEFAULT_SEP = T.let(T.unsafe(nil), Regexp)
+Rack::Utils::DEFAULT_SEP = T.let(T.unsafe(nil), String)
 
 # source://rack//lib/rack/utils.rb#590
 Rack::Utils::HTTP_STATUS_CODES = T.let(T.unsafe(nil), Hash)
